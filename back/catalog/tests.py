@@ -120,3 +120,11 @@ def test_public_views_and_inactive_404(client: Client) -> None:
     assert client.get(cabin_url).status_code == 200
     assert client.get(hidden_url).status_code == 404
     assert client.get(attraction_url).status_code == 200
+
+
+@pytest.mark.django_db
+def test_unified_error_middleware_renders_friendly_page_for_405(client: Client) -> None:
+    resp = client.get(reverse("accounts:logout"))
+    assert resp.status_code == 405
+    assert resp.get("X-Glinna-Error-Rendered") == "1"
+    assert "Ta akcja nie jest dostępna" in resp.content.decode("utf-8")

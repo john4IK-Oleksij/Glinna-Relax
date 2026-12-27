@@ -190,30 +190,22 @@
   const errorPage = document.querySelector("[data-error-page]");
   if (errorPage) {
     const ERROR_MAP = {
-      "400": {
-        title: "Nieprawidłowe zapytanie",
-        desc: "Wygląda na to, że link lub formularz zawiera niepoprawne dane. Spróbuj ponownie ze strony głównej."
-      },
-      "403": {
-        title: "Brak dostępu do tej strefy",
-        desc: "Ta część strony jest zarezerwowana. Zaloguj się na swoje konto lub wróć na stronę główną."
-      },
-      "404": {
-        title: "Zgubiłeś szlak w Puszczy Bukowej",
-        desc: "Strona, której szukasz, nie istnieje lub została przeniesiona. Wróć na stronę główną, aby kontynuować planowanie wypoczynku."
-      },
-      "429": {
-        title: "Zbyt wiele zapytań w krótkim czasie",
-        desc: "Prosimy o chwilę cierpliwości. Odczekaj moment i spróbuj ponownie."
-      },
-      "500": {
-        title: "Chwilowy problem z działaniem strony",
-        desc: "Przepraszamy za niedogodności. Już nad tym pracujemy — spróbuj odświeżyć stronę za kilka minut."
-      },
-      "503": {
-        title: "Strona jest chwilowo niedostępna",
-        desc: "Trwają krótkie prace konserwacyjne. Zapraszamy ponownie za kilka chwil."
-      }
+      "400": { title: "Nieprawidłowe zapytanie", desc: "Wygląda na to, że link lub formularz zawiera niepoprawne dane. Spróbuj ponownie." },
+      "401": { title: "Wymagane logowanie", desc: "Aby przejść dalej, zaloguj się na swoje konto gościa." },
+      "403": { title: "Brak dostępu do tej strefy", desc: "Ta część strony jest zarezerwowana. Zaloguj się lub wróć na stronę główną." },
+      "404": { title: "Zgubiłeś szlak w Puszczy Bukowej", desc: "Strona, której szukasz, nie istnieje lub została przeniesiona." },
+      "405": { title: "Ta akcja nie jest dostępna", desc: "Użyto nieprawidłowego sposobu wywołania tej strony. Wróć na stronę główną." },
+      "408": { title: "Przekroczono czas oczekiwania", desc: "Połączenie trwało zbyt długo. Odśwież stronę i spróbuj ponownie." },
+      "409": { title: "Wybrany termin jest już zajęty", desc: "Ktoś właśnie zarezerwował ten domek. Wybierz inny termin lub domek na mapie." },
+      "410": { title: "Ta oferta nie jest już dostępna", desc: "Strona lub oferta została trwale usunięta. Sprawdź aktualną ofertę na stronie głównej." },
+      "413": { title: "Plik jest zbyt duży", desc: "Przesyłany plik przekracza dozwolony rozmiar. Wybierz mniejszy plik." },
+      "415": { title: "Nieobsługiwany format pliku", desc: "Użyj standardowego formatu pliku (np. JPG, PNG, WebP)." },
+      "422": { title: "Nie udało się przetworzyć danych", desc: "Sprawdź poprawność wprowadzonych informacji w formularzu." },
+      "429": { title: "Zbyt wiele zapytań w krótkim czasie", desc: "Prosimy o chwilę cierpliwości. Odczekaj moment i spróbuj ponownie." },
+      "500": { title: "Chwilowy problem z działaniem strony", desc: "Przepraszamy za niedogodności. Już nad tym pracujemy — spróbuj za kilka minut." },
+      "502": { title: "Chwilowy problem z połączeniem", desc: "Serwer nie odpowiedział na czas. Odśwież stronę za kilka chwil." },
+      "503": { title: "Strona jest chwilowo niedostępna", desc: "Trwają krótkie prace konserwacyjne. Zapraszamy ponownie za kilka minut." },
+      "504": { title: "Zbyt długi czas odpowiedzi", desc: "Serwer potrzebował zbyt wiele czasu na odpowiedź. Spróbuj ponownie za chwilę." }
     };
 
     const params = new URLSearchParams(window.location.search);
