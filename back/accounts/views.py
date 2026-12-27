@@ -22,6 +22,15 @@ class GuestLoginView(LoginView):
     template_name = "accounts/login.html"
     redirect_authenticated_user = True
 
+    def get_success_url(self) -> str:
+        user = self.request.user
+        if user.is_superuser:
+            return "/backstage/"
+        profile, _ = UserProfile.objects.get_or_create(user=user)
+        if profile.role == UserProfile.Role.OWNER:
+            return str(reverse_lazy("accounts:owner_portal"))
+        return str(reverse_lazy("accounts:cabinet"))
+
 
 class GuestLogoutView(LogoutView):
     """POST-only logout with CSRF protection."""
