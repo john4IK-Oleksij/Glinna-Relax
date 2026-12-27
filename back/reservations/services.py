@@ -169,3 +169,55 @@ def expire_pending_reservations() -> int:
         expires_at__isnull=False,
         expires_at__lte=now,
     ).update(status=Reservation.Status.EXPIRED, updated_at=now)
+
+
+@transaction.atomic
+def confirm_reservation(reservation_id: int) -> Reservation:
+    """Confirms a reservation and enqueues the guest confirmation email + PDF voucher."""
+    from .mailer import enqueue_reservation_email
+
+    res = Reservation.objects.select_for_update().select_related("cabin").get(pk=reservation_id)
+    res.status = Reservation.Status.CONFIRMED
+    res.expires_at = None
+    res.save(update_fields=["status", "expires_at", "updated_at"])
+
+    transaction.on_commit(
+        lambda: enqueue_reservation_email(
+            reservation=res,
+            recipient_email=res.guest_email,
+            subject=f"Potwierdzenie rezerwacji {res.reference_code} — Glinna",
+            body=(
+                f"Dzień dobry {res.guest_name},\n\n"
+                f"Twoja rezerwacja domku {res.cabin.name} ({res.check_in} -> {res.check_out}) "
+                f"została potwierdzona. W załączniku przesyłamy voucher PDF.\n\n"
+                f"Do zobaczenia w Glinnej przy Puszczy Bukowej!"
+            ),
+            attach_voucher=True,
+        )
+    )
+    return res
+
+
+@transaction.atomic
+def cancel_reservation(reservation_id: int) -> Reservation:
+    """Cancels a reservation and enqueues a cancellation notice."""
+    from .mailer import enqueue_reservation_email
+
+    res = Reservation.objects.select_for_update().select_related("cabin").get(pk=reservation_id)
+    res.status = Reservation.Status.CANCELLED
+    res.expires_at = None
+    res.save(update_fields=["status", "expires_at", "updated_at"])
+
+    transaction.on_commit(
+        lambda: enqueue_reservation_email(
+            reservation=res,
+            recipient_email=res.guest_email,
+            subject=f"Anulowanie rezerwacji {res.reference_code} — Glinna",
+            body=(
+                f"Dzień dobry {res.guest_name},\n\n"
+                f"Twoja rezerwacja {res.reference_code} została anulowana."
+            ),
+            attach_voucher=False,
+        )
+    )
+    return res

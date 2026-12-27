@@ -112,3 +112,35 @@ class Reservation(models.Model):
 
     def __str__(self) -> str:
         return f"{self.reference_code} ({self.cabin.name}: {self.check_in} -> {self.check_out})"
+
+
+class EmailOutbox(models.Model):
+    """Reliable transactional email queue (supports PDF voucher attachment)."""
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "Oczekuje"
+        SENT = "sent", "Wysłano"
+        FAILED = "failed", "Błąd"
+
+    reservation = models.ForeignKey(
+        Reservation,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="emails",
+    )
+    recipient_email = models.EmailField()
+    subject = models.CharField(max_length=255)
+    body = models.TextField()
+    attach_voucher = models.BooleanField(default=False)
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.PENDING)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    last_error = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    sent_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"[{self.status}] {self.recipient_email}: {self.subject}"

@@ -153,3 +153,68 @@ def test_availability_api_and_expire_command_and_idor(client: Client) -> None:
     assert res.status == Reservation.Status.EXPIRED
     resp_after = client.get(api_url, {"check_in": "2026-09-02", "check_out": "2026-09-03"})
     assert resp_after.json()["cabins"][0]["available"] is True
+
+
+@pytest.mark.django_db(transaction=True)
+def test_owner_confirm_queues_pdf_voucher_email_and_voucher_idor(
+    client: Client,
+    mailoutbox: list,
+) -> None:
+    from reservations.mailer import clean_email_subject
+    from reservations.models import EmailOutbox
+
+    assert clean_email_subject("Hello\r\nBcc: evil@example.com") == "Hello Bcc: evil@example.com"
+
+    ephemeral_pw = secrets.token_urlsafe(16)
+    guest = User.objects.create_user(username="voucher_guest", password=ephemeral_pw)
+    other = User.objects.create_user(username="voucher_other", password=ephemeral_pw)
+    owner = User.objects.create_user(username="voucher_owner", password=ephemeral_pw)
+    UserProfile.objects.create(user=guest, role=UserProfile.Role.GUEST)
+    UserProfile.objects.create(user=other, role=UserProfile.Role.GUEST)
+    UserProfile.objects.create(user=owner, role=UserProfile.Role.OWNER)
+
+    cabin = Cabin.objects.create(
+        slug="domek-voucher",
+        name="Domek 1 (balia)",
+        short_description="Z balią",
+        base_price_per_night=Decimal("500.00"),
+    )
+    res = create_reservation(
+        cabin_id=cabin.pk,
+        check_in=date(2026, 10, 1),
+        check_out=date(2026, 10, 3),
+        guests_count=2,
+        guest_name="Jan Voucher",
+        guest_email="voucher@example.com",
+        guest_phone="+48500111222",
+        guest=guest,
+    )
+
+    confirm_url = reverse("reservations:owner_confirm", args=[res.public_id])
+    # Guest cannot confirm (403)
+    client.force_login(guest)
+    assert client.post(confirm_url).status_code == 403
+
+    # Owner confirms -> EmailOutbox row created -> process_emails sends with PDF attachment
+    client.force_login(owner)
+    assert client.post(confirm_url).status_code == 302
+    assert EmailOutbox.objects.filter(reservation=res, attach_voucher=True).count() == 1
+
+    call_command("process_emails")
+    assert len(mailoutbox) == 1
+    assert mailoutbox[0].to == ["voucher@example.com"]
+    assert len(mailoutbox[0].attachments) == 1
+    filename, content, mimetype = mailoutbox[0].attachments[0]
+    assert filename.endswith(".pdf")
+    assert mimetype == "application/pdf"
+    assert content.startswith(b"%PDF-")
+
+    # Voucher download IDOR check
+    voucher_url = reverse("reservations:voucher", args=[res.public_id])
+    client.force_login(other)
+    assert client.get(voucher_url).status_code == 404
+    client.force_login(guest)
+    pdf_resp = client.get(voucher_url)
+    assert pdf_resp.status_code == 200
+    assert pdf_resp["Content-Type"] == "application/pdf"
+    assert pdf_resp.content.startswith(b"%PDF-")
