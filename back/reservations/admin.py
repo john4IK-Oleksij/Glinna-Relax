@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Reservation
+from .models import EmailOutbox, Reservation
 
 
 @admin.register(Reservation)
@@ -19,3 +19,11 @@ class ReservationAdmin(admin.ModelAdmin):
     search_fields = ("reference_code", "guest_name", "guest_email", "guest_phone")
     readonly_fields = ("public_id", "reference_code", "created_at", "updated_at")
     filter_horizontal = ("addons",)
+
+
+@admin.register(EmailOutbox)
+class EmailOutboxAdmin(admin.ModelAdmin):
+    list_display = ("recipient_email", "subject", "status", "attach_voucher", "attempts", "sent_at")
+    list_filter = ("status", "attach_voucher")
+    search_fields = ("recipient_email", "subject")
+    readonly_fields = ("created_at", "sent_at")

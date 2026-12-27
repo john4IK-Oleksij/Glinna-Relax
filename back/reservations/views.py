@@ -11,6 +11,7 @@ from django.shortcuts import redirect, render
 from django.views import View
 from django.views.generic import DetailView
 
+from accounts.mixins import OwnerRequiredMixin
 from accounts.models import UserProfile
 from catalog.models import Addon, Cabin
 
@@ -18,9 +19,12 @@ from .models import Reservation
 from .services import (
     CabinUnavailableError,
     InvalidReservationError,
+    cancel_reservation,
+    confirm_reservation,
     create_reservation,
     has_overlapping_reservation,
 )
+from .voucher import build_booking_voucher_pdf
 
 
 class AvailabilityAPIView(View):
@@ -127,3 +131,52 @@ class ReservationDetailView(LoginRequiredMixin, DetailView):
         if profile.is_owner_or_admin or reservation.guest_id == self.request.user.pk:
             return reservation
         raise Http404("Rezerwacja nie została znaleziona.")
+
+
+class ReservationVoucherView(LoginRequiredMixin, View):
+    """IDOR-protected PDF voucher download for owning Guest, Owner, or Superadmin."""
+
+    def get(self, request: HttpRequest, public_id: Any) -> HttpResponse:
+        try:
+            reservation = Reservation.objects.select_related("cabin").get(public_id=public_id)
+        except Reservation.DoesNotExist as exc:
+            raise Http404("Rezerwacja nie została znaleziona.") from exc
+
+        profile, _ = UserProfile.objects.get_or_create(user=request.user)
+        if not (profile.is_owner_or_admin or reservation.guest_id == request.user.pk):
+            raise Http404("Rezerwacja nie została znaleziona.")
+
+        pdf_bytes = build_booking_voucher_pdf(reservation)
+        response = HttpResponse(pdf_bytes, content_type="application/pdf")
+        response["Content-Disposition"] = (
+            f'attachment; filename="voucher-{reservation.reference_code}.pdf"'
+        )
+        return response
+
+
+class OwnerConfirmReservationView(OwnerRequiredMixin, View):
+    """POST-only Owner action to confirm a reservation and queue PDF voucher email."""
+
+    http_method_names = ["post"]
+
+    def post(self, request: HttpRequest, public_id: Any) -> HttpResponse:
+        try:
+            res = Reservation.objects.get(public_id=public_id)
+        except Reservation.DoesNotExist as exc:
+            raise Http404("Rezerwacja nie została znaleziona.") from exc
+        confirm_reservation(res.pk)
+        return redirect("accounts:owner_portal")
+
+
+class OwnerCancelReservationView(OwnerRequiredMixin, View):
+    """POST-only Owner action to cancel a reservation."""
+
+    http_method_names = ["post"]
+
+    def post(self, request: HttpRequest, public_id: Any) -> HttpResponse:
+        try:
+            res = Reservation.objects.get(public_id=public_id)
+        except Reservation.DoesNotExist as exc:
+            raise Http404("Rezerwacja nie została znaleziona.") from exc
+        cancel_reservation(res.pk)
+        return redirect("accounts:owner_portal")

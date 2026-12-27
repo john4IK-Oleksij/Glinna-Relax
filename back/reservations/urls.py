@@ -1,6 +1,13 @@
 from django.urls import path
 
-from .views import AvailabilityAPIView, BookingPageView, ReservationDetailView
+from .views import (
+    AvailabilityAPIView,
+    BookingPageView,
+    OwnerCancelReservationView,
+    OwnerConfirmReservationView,
+    ReservationDetailView,
+    ReservationVoucherView,
+)
 
 app_name = "reservations"
 
@@ -11,5 +18,20 @@ urlpatterns = [
         "account/reservations/<uuid:public_id>/",
         ReservationDetailView.as_view(),
         name="detail",
+    ),
+    path(
+        "account/reservations/<uuid:public_id>/voucher/",
+        ReservationVoucherView.as_view(),
+        name="voucher",
+    ),
+    path(
+        "owner/reservations/<uuid:public_id>/confirm/",
+        OwnerConfirmReservationView.as_view(),
+        name="owner_confirm",
+    ),
+    path(
+        "owner/reservations/<uuid:public_id>/cancel/",
+        OwnerCancelReservationView.as_view(),
+        name="owner_cancel",
     ),
 ]
