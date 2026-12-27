@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Rezerwacja {{ reservation.reference_code }} — Glinna{% endblock %}
+{% block content %}
+<main class="glinna-detail">
+  <div class="glinna-container">
+    <h1 class="glinna-detail__title">Rezerwacja {{ reservation.reference_code }}</h1>
+    <p class="glinna-detail__lead">
+      Domek: {{ reservation.cabin.name }} | {{ reservation.check_in }} &rarr; {{ reservation.check_out }} |
+      Status: {{ reservation.get_status_display }} | Kwota: {{ reservation.total_price }} PLN
+    </p>
+  </div>
+</main>
+{% endblock %}

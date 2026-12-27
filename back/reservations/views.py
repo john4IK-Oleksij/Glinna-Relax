@@ -1,0 +1,129 @@
+"""Views for interactive territory map booking, availability JSON API, and IDOR-safe detail."""
+
+from __future__ import annotations
+
+from datetime import date
+from typing import Any
+
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
+from django.shortcuts import redirect, render
+from django.views import View
+from django.views.generic import DetailView
+
+from accounts.models import UserProfile
+from catalog.models import Addon, Cabin
+
+from .models import Reservation
+from .services import (
+    CabinUnavailableError,
+    InvalidReservationError,
+    create_reservation,
+    has_overlapping_reservation,
+)
+
+
+class AvailabilityAPIView(View):
+    """Lightweight JSON endpoint returning per-cabin availability for the territory map."""
+
+    def get(self, request: HttpRequest) -> JsonResponse:
+        raw_in = request.GET.get("check_in", "")
+        raw_out = request.GET.get("check_out", "")
+        try:
+            check_in = date.fromisoformat(raw_in)
+            check_out = date.fromisoformat(raw_out)
+        except ValueError:
+            return JsonResponse({"error": "Invalid date format (YYYY-MM-DD)."}, status=400)
+
+        if check_out <= check_in:
+            return JsonResponse({"error": "check_out must be after check_in."}, status=400)
+
+        cabins_data = []
+        for cabin in Cabin.objects.filter(is_active=True):
+            cabins_data.append(
+                {
+                    "id": cabin.pk,
+                    "slug": cabin.slug,
+                    "name": cabin.name,
+                    "map_pin_id": cabin.map_pin_id or "",
+                    "has_private_balia": cabin.has_private_balia,
+                    "base_price_per_night": str(cabin.base_price_per_night),
+                    "max_guests": cabin.max_guests,
+                    "available": not has_overlapping_reservation(cabin, check_in, check_out),
+                }
+            )
+        return JsonResponse({"check_in": raw_in, "check_out": raw_out, "cabins": cabins_data})
+
+
+class BookingPageView(View):
+    """Interactive territory map + manual cabin selection booking page."""
+
+    template_name = "reservations/booking.html"
+
+    def _context(self, error_message: str = "") -> dict[str, Any]:
+        return {
+            "cabins": Cabin.objects.filter(is_active=True),
+            "addons": Addon.objects.filter(is_active=True),
+            "error_message": error_message,
+        }
+
+    def get(self, request: HttpRequest) -> HttpResponse:
+        return render(request, self.template_name, self._context())
+
+    def post(self, request: HttpRequest) -> HttpResponse:
+        try:
+            cabin_id = int(request.POST.get("cabin", "0"))
+            guests_count = int(request.POST.get("guests_count", "2"))
+            check_in = date.fromisoformat(request.POST.get("check_in", ""))
+            check_out = date.fromisoformat(request.POST.get("check_out", ""))
+            addon_ids = [int(a) for a in request.POST.getlist("addons") if a.isdigit()]
+        except ValueError:
+            return render(
+                request,
+                self.template_name,
+                self._context("Nieprawidłowe dane formularza."),
+                status=400,
+            )
+
+        try:
+            reservation = create_reservation(
+                cabin_id=cabin_id,
+                check_in=check_in,
+                check_out=check_out,
+                guests_count=guests_count,
+                guest_name=request.POST.get("guest_name", "").strip(),
+                guest_email=request.POST.get("guest_email", "").strip(),
+                guest_phone=request.POST.get("guest_phone", "").strip(),
+                addon_ids=addon_ids,
+                guest=request.user if request.user.is_authenticated else None,
+            )
+        except CabinUnavailableError as exc:
+            return render(request, self.template_name, self._context(str(exc)), status=409)
+        except InvalidReservationError as exc:
+            return render(request, self.template_name, self._context(str(exc)), status=400)
+
+        if request.user.is_authenticated:
+            return redirect("reservations:detail", public_id=reservation.public_id)
+        return render(
+            request,
+            "reservations/detail.html",
+            {"reservation": reservation},
+            status=201,
+        )
+
+
+class ReservationDetailView(LoginRequiredMixin, DetailView):
+    """IDOR-protected reservation detail view (only owning Guest, Owner, or Superadmin)."""
+
+    model = Reservation
+    template_name = "reservations/detail.html"
+    context_object_name = "reservation"
+    slug_field = "public_id"
+    slug_url_kwarg = "public_id"
+
+    def get_object(self, queryset: Any = None) -> Reservation:
+        reservation = super().get_object(queryset)
+        profile, _ = UserProfile.objects.get_or_create(user=self.request.user)
+        if profile.is_owner_or_admin or reservation.guest_id == self.request.user.pk:
+            return reservation
+        raise Http404("Rezerwacja nie została znaleziona.")

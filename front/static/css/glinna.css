@@ -875,6 +875,30 @@
   border: 0;
 }
 
+.glinna-territory-map {
+  margin-bottom: 36px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+  background-color: #16221B;
+}
+.glinna-territory-map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.glinna-territory-map__pin {
+  cursor: pointer;
+  transition: opacity 0.2s var(--ease-smooth), transform 0.2s var(--ease-smooth);
+}
+.glinna-territory-map__pin:hover {
+  opacity: 0.9;
+}
+.glinna-territory-map__pin--selected {
+  filter: drop-shadow(0 0 10px rgba(212, 168, 83, 0.85));
+}
+
 .glinna-form {
   background-color: var(--bg-surface-elevated);
   border: 1px solid var(--border-subtle);

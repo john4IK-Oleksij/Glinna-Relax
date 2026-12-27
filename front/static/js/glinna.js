@@ -149,7 +149,33 @@
     }
   }
 
-  // 6. Raw Frontend Form Demo Feedback (replaced by Django POST in Phase 2+)
+  // 6. Interactive Territory Map Pin Selection (syncs with cabin dropdown)
+  const mapPins = Array.from(document.querySelectorAll("[data-map-cabin]"));
+  const cabinSelect = document.getElementById("cabin-select");
+  if (mapPins.length && cabinSelect) {
+    const syncPins = (selectedVal) => {
+      mapPins.forEach((pin) => {
+        pin.classList.toggle(
+          "glinna-territory-map__pin--selected",
+          pin.getAttribute("data-map-cabin") === selectedVal
+        );
+      });
+    };
+
+    mapPins.forEach((pin) => {
+      pin.addEventListener("click", () => {
+        const val = pin.getAttribute("data-map-cabin");
+        if (val) {
+          cabinSelect.value = val;
+          syncPins(val);
+        }
+      });
+    });
+
+    cabinSelect.addEventListener("change", () => syncPins(cabinSelect.value));
+  }
+
+  // 7. Raw Frontend Form Demo Feedback (replaced by Django POST in Phase 2+)
   document.querySelectorAll("[data-booking-form], [data-auth-form]").forEach((form) => {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
