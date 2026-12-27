@@ -43,19 +43,33 @@
     });
   }
 
-  // 3. Hero Vertical Thumbnail Slider (slow 35s autoplay + arrows + keyboard)
+  // 3. Hero Vertical Thumbnail Slider (30s autoplay + arrows, independent from page scroll)
   const slides = Array.from(document.querySelectorAll(".glinna-hero__slide"));
   const thumbs = Array.from(document.querySelectorAll("[data-hero-thumb]"));
+  const thumbsWrap = document.querySelector(".glinna-hero__thumbs");
   const prevBtn = document.querySelector("[data-hero-prev]");
   const nextBtn = document.querySelector("[data-hero-next]");
   if (slides.length && thumbs.length) {
     let activeIdx = 0;
-    const AUTOPLAY_MS = 35000;
+    const AUTOPLAY_MS = 30000;
 
     const setSlide = (idx) => {
+      const prevIdx = activeIdx;
       activeIdx = (idx + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle("glinna-hero__slide--active", i === activeIdx));
-      thumbs.forEach((t, i) => t.classList.toggle("glinna-hero__thumb--active", i === activeIdx));
+      if (prevIdx === activeIdx) return;
+
+      slides.forEach((s, i) => {
+        s.classList.toggle("glinna-hero__slide--prev", i === prevIdx);
+        s.classList.toggle("glinna-hero__slide--active", i === activeIdx);
+      });
+      thumbs.forEach((t, i) => {
+        const isActive = i === activeIdx;
+        t.classList.toggle("glinna-hero__thumb--active", isActive);
+        if (isActive && thumbsWrap) {
+          const targetTop = t.offsetTop - thumbsWrap.clientHeight / 2 + t.clientHeight / 2;
+          thumbsWrap.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+        }
+      });
     };
 
     const resetTimer = () => {

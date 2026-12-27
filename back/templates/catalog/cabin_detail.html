@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ cabin.name }} — Glinna{% endblock %}
+{% block content %}
+<main class="glinna-detail">
+  <div class="glinna-container">
+    <h1 class="glinna-detail__title">{{ cabin.name }}</h1>
+    <p class="glinna-detail__lead">{{ cabin.short_description }}</p>
+  </div>
+</main>
+{% endblock %}

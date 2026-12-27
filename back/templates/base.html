@@ -1,0 +1,15 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" class="glinna-html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Glinna przy Puszczy Bukowej{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/glinna.css' %}">
+</head>
+<body class="glinna-body">
+  {% block content %}{% endblock %}
+  <script src="{% static 'js/glinna.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ site_settings.hero_title|default:"Glinna przy Puszczy Bukowej" }}{% endblock %}
+{% block content %}
+<main class="glinna-main">
+  <section class="glinna-section">
+    <div class="glinna-container">
+      <h1 class="glinna-section__title">{{ site_settings.hero_title|default:"Glinna przy Puszczy Bukowej" }}</h1>
+      <p class="glinna-section__subtitle">{{ site_settings.hero_description|default:"Domki nad jeziorem Glinna." }}</p>
+    </div>
+  </section>
+</main>
+{% endblock %}

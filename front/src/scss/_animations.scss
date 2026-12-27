@@ -1,12 +1,10 @@
 // Modern CSS-First Scroll-Driven & Reveal Animations (Zero GSAP)
 @keyframes glinna-zoom-in {
   from {
-    transform: scale(0.86);
-    opacity: 0.55;
+    transform: scale(0.92);
   }
   to {
     transform: scale(1);
-    opacity: 1;
   }
 }
 
@@ -36,7 +34,7 @@
   .glinna-zoom-scroll {
     animation: glinna-zoom-in linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 38%;
+    animation-range: entry 0% entry 85%;
   }
 
   .glinna-reveal {

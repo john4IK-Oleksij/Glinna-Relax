@@ -54,6 +54,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Django checks if back/pyproject.toml exists
+        env:
+          DJANGO_DEBUG: "True"
         run: |
           if [ -f "back/pyproject.toml" ]; then
             curl -LsSf https://astral.sh/uv/install.sh | sh
