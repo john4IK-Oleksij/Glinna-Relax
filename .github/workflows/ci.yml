@@ -1,0 +1,67 @@
+name: CI — Standards & Security Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend-standards:
+    name: Frontend SCSS & Standards Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Compile SCSS and verify zero warnings/errors
+        working-directory: front
+        run: npx --yes sass src/scss/glinna.scss static/css/glinna.css --no-source-map
+
+      - name: Verify strict frontend rules (0 !important, 0 url() in SCSS, 0 rem, 0 inline styles)
+        working-directory: front
+        run: |
+          ! grep -rn "!important" src/scss/
+          ! grep -rn "url(" src/scss/
+          ! grep -rnE "[0-9]rem" src/scss/
+          ! grep -rn 'style="' *.html
+
+  secret-hygiene:
+    name: Secret & Credential Hygiene Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fail if .env or hardcoded secrets are committed
+        run: |
+          if [ -f ".env" ] || [ -f "back/.env" ]; then
+            echo "ERROR: .env file must never be committed!"
+            exit 1
+          fi
+          ! grep -rnE "(sk_live_|sk_test_|ghp_|AKIA[0-9A-Z]{16}|BEGIN RSA PRIVATE KEY)" --exclude-dir=.git .
+
+  backend-checks:
+    name: Backend Ruff, Tests & Security Check (Phase 2+)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Django checks if back/pyproject.toml exists
+        run: |
+          if [ -f "back/pyproject.toml" ]; then
+            curl -LsSf https://astral.sh/uv/install.sh | sh
+            export PATH="$HOME/.local/bin:$PATH"
+            cd back
+            uv sync --frozen
+            uv run ruff check .
+            uv run pytest
+          else
+            echo "Phase 1 (Frontend only): back/pyproject.toml not initialized yet — skipping backend job."
+          fi
