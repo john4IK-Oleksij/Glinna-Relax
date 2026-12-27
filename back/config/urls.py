@@ -15,6 +15,7 @@ urlpatterns = [
 
 urlpatterns += i18n_patterns(
     path("", include("catalog.urls")),
+    path("", include("accounts.urls")),
     prefix_default_language=False,
 )
 

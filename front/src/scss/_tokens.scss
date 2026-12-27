@@ -1,5 +1,6 @@
 // Design Tokens — Light (default) & Dark (prefers-color-scheme + manual data-theme)
 :root {
+  color-scheme: light;
   --bg-primary: #F5EFE6;
   --bg-surface: #EFE6D8;
   --bg-surface-elevated: #FAF6F0;
@@ -26,6 +27,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg-primary: #0F1712;
     --bg-surface: #16221B;
     --bg-surface-elevated: #1D2D24;
@@ -42,6 +44,7 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg-primary: #0F1712;
   --bg-surface: #16221B;
   --bg-surface-elevated: #1D2D24;

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Rejestracja — Glinna przy Puszczy Bukowej{% endblock %}
+{% block content %}
+<main class="glinna-auth">
+  <div class="glinna-auth__box">
+    <h1 class="glinna-auth__title">Nowe Konto Gościa</h1>
+    <form class="glinna-form" method="post" action="">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="glinna-btn glinna-btn--primary">Zarejestruj się</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

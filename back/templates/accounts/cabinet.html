@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Moje Konto — Glinna{% endblock %}
+{% block content %}
+<main class="glinna-detail">
+  <div class="glinna-container">
+    <h1 class="glinna-detail__title">Konto Gościa</h1>
+    <form class="glinna-form" method="post" action="">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="glinna-btn glinna-btn--primary">Zapisz dane</button>
+    </form>
+    <form method="post" action="{% url 'accounts:logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="glinna-btn glinna-btn--ghost">Wyloguj</button>
+    </form>
+    <form method="post" action="{% url 'accounts:gdpr_delete' %}">
+      {% csrf_token %}
+      <button type="submit" class="glinna-btn glinna-btn--ghost">Usuń konto (RODO)</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

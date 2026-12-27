@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Logowanie — Glinna przy Puszczy Bukowej{% endblock %}
+{% block content %}
+<main class="glinna-auth">
+  <div class="glinna-auth__box">
+    <h1 class="glinna-auth__title">Konto Gościa</h1>
+    <p class="glinna-auth__subtitle">Zaloguj się, aby zarządzać rezerwacjami.</p>
+    <form class="glinna-form" method="post" action="">
+      {% csrf_token %}
+      <div class="glinna-form__group">
+        <label class="glinna-form__label" for="id_username">Login</label>
+        <input class="glinna-form__input" type="text" id="id_username" name="username" autocomplete="username" required>
+      </div>
+      <div class="glinna-form__group">
+        <label class="glinna-form__label" for="id_password">Hasło</label>
+        <input class="glinna-form__input" type="password" id="id_password" name="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="glinna-btn glinna-btn--primary">Zaloguj się</button>
+    </form>
+  </div>
+</main>
+{% endblock %}
