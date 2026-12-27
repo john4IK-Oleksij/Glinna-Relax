@@ -404,7 +404,35 @@
         <div class="glinna-section__header">
           <span class="glinna-section__eyebrow">Rezerwacja i dojazd</span>
           <h2 class="glinna-section__title" id="rezerwacja">Zarezerwuj termin lub napisz do nas</h2>
-          <p class="glinna-section__subtitle">W kolejnym etapie (Django) tu pojawi się interaktywna mapa terenu z wyborem domku i płatnością BLIK / Przelewy24.</p>
+          <p class="glinna-section__subtitle">Kliknij wybrany domek bezpośrednio na interaktywnej mapie terenu lub wybierz go z listy w formularzu.</p>
+        </div>
+
+        <div class="glinna-territory-map" data-territory-map>
+          <svg class="glinna-territory-map__svg" viewBox="0 0 800 380" role="img" aria-label="Interaktywna mapa ośrodka Glinna przy Puszczy Bukowej">
+            <rect width="800" height="380" fill="#16221B"/>
+            <path d="M0 0 H255 Q215 190 165 380 H0 Z" fill="#1D4D66"/>
+            <text x="48" y="175" fill="#F5EFE6" font-size="20">Jezioro Glinna</text>
+            <!-- Pomost on the level of Domek 5 -->
+            <rect x="148" y="262" width="78" height="12" fill="#B68D40" rx="3"/>
+            <!-- Grill on top, Sauna below -->
+            <rect x="290" y="80" width="90" height="42" rx="8" fill="#6E4726"/>
+            <text x="318" y="106" fill="#F5EFE6" font-size="14">Grill</text>
+            <rect x="290" y="185" width="90" height="42" rx="8" fill="#4A5D3F"/>
+            <text x="312" y="211" fill="#F5EFE6" font-size="14">Sauna</text>
+            <!-- Techniczne near water, Office next to Parking P under Domek 5 -->
+            <rect x="235" y="315" width="110" height="40" rx="6" fill="#2A3B31"/>
+            <text x="252" y="340" fill="#A7B5AA" font-size="13">Techniczne</text>
+            <rect x="515" y="315" width="84" height="40" rx="6" fill="#2A3B31"/>
+            <text x="537" y="340" fill="#A7B5AA" font-size="13">Office</text>
+            <rect x="615" y="315" width="114" height="40" rx="6" fill="#2A3B31"/>
+            <text x="640" y="340" fill="#F5EFE6" font-size="15">Parking P</text>
+            <!-- 5 Interactive Cabins (open meadow in the center; Domek 2 aligned with Domek 5) -->
+            <g class="glinna-territory-map__pin glinna-territory-map__pin--selected" data-map-cabin="domek-1"><rect x="440" y="55" width="114" height="50" rx="10" fill="#B68D40"/><text x="454" y="85" fill="#0F1712" font-size="14">Domek 1 (balia)</text></g>
+            <g class="glinna-territory-map__pin" data-map-cabin="domek-2"><rect x="440" y="245" width="114" height="50" rx="10" fill="#B68D40"/><text x="466" y="275" fill="#0F1712" font-size="14">Domek 2</text></g>
+            <g class="glinna-territory-map__pin" data-map-cabin="domek-3"><rect x="615" y="55" width="114" height="50" rx="10" fill="#B68D40"/><text x="641" y="85" fill="#0F1712" font-size="14">Domek 3</text></g>
+            <g class="glinna-territory-map__pin" data-map-cabin="domek-4"><rect x="615" y="150" width="114" height="50" rx="10" fill="#B68D40"/><text x="641" y="180" fill="#0F1712" font-size="14">Domek 4</text></g>
+            <g class="glinna-territory-map__pin" data-map-cabin="domek-5"><rect x="615" y="245" width="114" height="50" rx="10" fill="#B68D40"/><text x="641" y="275" fill="#0F1712" font-size="14">Domek 5</text></g>
+          </svg>
         </div>
 
         <div class="glinna-contact__grid">
@@ -437,6 +465,7 @@
                   <option value="domek-2">Domek 2</option>
                   <option value="domek-3">Domek 3</option>
                   <option value="domek-4">Domek 4</option>
+                  <option value="domek-5">Domek 5</option>
                 </select>
               </div>
               <div class="glinna-form__group">
