@@ -7,6 +7,8 @@ from .views import (
     OwnerConfirmReservationView,
     ReservationDetailView,
     ReservationVoucherView,
+    StartDepositCheckoutView,
+    StripeWebhookView,
 )
 
 app_name = "reservations"
@@ -23,6 +25,16 @@ urlpatterns = [
         "account/reservations/<uuid:public_id>/voucher/",
         ReservationVoucherView.as_view(),
         name="voucher",
+    ),
+    path(
+        "account/reservations/<uuid:public_id>/pay/",
+        StartDepositCheckoutView.as_view(),
+        name="pay_deposit",
+    ),
+    path(
+        "payments/stripe/webhook/",
+        StripeWebhookView.as_view(),
+        name="stripe_webhook",
     ),
     path(
         "owner/reservations/<uuid:public_id>/confirm/",
