@@ -137,7 +137,7 @@
     display: block;
     border-radius: var(--radius-md);
     overflow: hidden;
-    height: 260px;
+    aspect-ratio: 1 / 1;
     border: 1px solid var(--border-subtle);
     position: relative;
   }
