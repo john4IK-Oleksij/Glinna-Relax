@@ -58,5 +58,10 @@ class UserProfile(models.Model):
         self.is_anonymized = True
         self.save(update_fields=["phone", "is_anonymized"])
 
+    def save(self, *args: object, **kwargs: object) -> None:
+        if self.user.is_superuser and self.role == self.Role.GUEST:
+            self.role = self.Role.SUPERADMIN
+        super().save(*args, **kwargs)  # type: ignore[arg-type]
+
     def __str__(self) -> str:
         return f"{self.user.username} ({self.role})"
