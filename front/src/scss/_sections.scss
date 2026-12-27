@@ -396,14 +396,3 @@
     justify-content: center;
   }
 }
-
-@media (max-width: 550px) {
-  .glinna-territory-map {
-    overflow-x: auto;
-
-    &__svg {
-      width: 550px;
-      height: 262px;
-    }
-  }
-}

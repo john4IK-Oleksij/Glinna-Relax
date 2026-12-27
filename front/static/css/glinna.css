@@ -1021,15 +1021,6 @@
     justify-content: center;
   }
 }
-@media (max-width: 550px) {
-  .glinna-territory-map {
-    overflow-x: auto;
-  }
-  .glinna-territory-map__svg {
-    width: 550px;
-    height: 262px;
-  }
-}
 .glinna-detail {
   padding-top: clamp(16px, 16px + 40 * (100vw - 320px) / 920, 56px);
   padding-bottom: clamp(32px, 32px + 64 * (100vw - 320px) / 920, 96px);
