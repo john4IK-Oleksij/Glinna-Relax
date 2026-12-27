@@ -221,4 +221,15 @@
     if (descEl) descEl.textContent = info.desc;
     document.title = `${safeCode} — ${info.title} | Glinna`;
   }
+  // 8. Password visibility toggle (eye on/off)
+  document.querySelectorAll("[data-pass-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const wrap = btn.closest(".glinna-form__pass-wrap");
+      const input = wrap ? wrap.querySelector("input") : null;
+      if (!input) return;
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+      btn.setAttribute("aria-pressed", String(isHidden));
+    });
+  });
 })();

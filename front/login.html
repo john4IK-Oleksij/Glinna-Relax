@@ -35,7 +35,15 @@
 
         <div class="glinna-form__group">
           <label class="glinna-form__label" for="login-password">Hasło</label>
-          <input class="glinna-form__input" type="password" id="login-password" name="password" autocomplete="current-password" required>
+          <div class="glinna-form__pass-wrap">
+            <input class="glinna-form__input glinna-form__pass-input" type="password" id="login-password" name="password" autocomplete="current-password" required>
+            <button type="button" class="glinna-form__eye" data-pass-toggle aria-label="Pokaż lub ukryj hasło" aria-pressed="false">
+              <svg class="glinna-form__eye-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <button type="submit" class="glinna-btn glinna-btn--primary">Zaloguj się</button>
