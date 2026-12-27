@@ -5,10 +5,15 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+import stripe
+from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.utils.decorators import method_decorator
 from django.views import View
+from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import DetailView
 
 from accounts.mixins import OwnerRequiredMixin
@@ -16,6 +21,11 @@ from accounts.models import UserProfile
 from catalog.models import Addon, Cabin
 
 from .models import Reservation
+from .payments import (
+    PaymentConfigurationError,
+    create_stripe_deposit_session,
+    handle_stripe_checkout_completed,
+)
 from .services import (
     CabinUnavailableError,
     InvalidReservationError,
@@ -180,3 +190,60 @@ class OwnerCancelReservationView(OwnerRequiredMixin, View):
             raise Http404("Rezerwacja nie została znaleziona.") from exc
         cancel_reservation(res.pk)
         return redirect("accounts:owner_portal")
+
+
+class StartDepositCheckoutView(LoginRequiredMixin, View):
+    """POST-only IDOR-protected view initiating Stripe Checkout (BLIK/P24/Card)."""
+
+    http_method_names = ["post"]
+
+    def post(self, request: HttpRequest, public_id: Any) -> HttpResponse:
+        try:
+            res = Reservation.objects.select_related("cabin").get(public_id=public_id)
+        except Reservation.DoesNotExist as exc:
+            raise Http404("Rezerwacja nie została znaleziona.") from exc
+
+        profile, _ = UserProfile.objects.get_or_create(user=request.user)
+        if not (profile.is_owner_or_admin or res.guest_id == request.user.pk):
+            raise Http404("Rezerwacja nie została znaleziona.")
+
+        detail_url = request.build_absolute_uri(
+            reverse("reservations:detail", args=[res.public_id])
+        )
+        try:
+            checkout_url = create_stripe_deposit_session(
+                reservation=res,
+                success_url=f"{detail_url}?paid=1",
+                cancel_url=f"{detail_url}?cancelled=1",
+            )
+        except PaymentConfigurationError as exc:
+            return HttpResponse(str(exc), status=503)
+        return redirect(checkout_url)
+
+
+@method_decorator(csrf_exempt, name="dispatch")
+class StripeWebhookView(View):
+    """Verified Stripe webhook endpoint (strictly requires valid Stripe-Signature)."""
+
+    http_method_names = ["post"]
+
+    def post(self, request: HttpRequest) -> HttpResponse:
+        webhook_secret = getattr(settings, "STRIPE_WEBHOOK_SECRET", "")
+        sig_header = request.META.get("HTTP_STRIPE_SIGNATURE", "")
+        if not webhook_secret or not sig_header:
+            return HttpResponse("Missing signature or webhook secret.", status=400)
+
+        try:
+            event = stripe.Webhook.construct_event(
+                payload=request.body,
+                sig_header=sig_header,
+                secret=webhook_secret,
+            )
+        except (ValueError, stripe.SignatureVerificationError):
+            return HttpResponse("Invalid Stripe signature.", status=400)
+
+        if event.get("type") == "checkout.session.completed":
+            session_data = event.get("data", {}).get("object", {})
+            handle_stripe_checkout_completed(session_data)
+
+        return HttpResponse(status=200)

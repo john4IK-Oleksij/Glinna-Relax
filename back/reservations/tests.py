@@ -218,3 +218,70 @@ def test_owner_confirm_queues_pdf_voucher_email_and_voucher_idor(
     assert pdf_resp.status_code == 200
     assert pdf_resp["Content-Type"] == "application/pdf"
     assert pdf_resp.content.startswith(b"%PDF-")
+
+
+@pytest.mark.django_db(transaction=True)
+def test_stripe_webhook_signature_and_idempotency(
+    client: Client,
+    settings: object,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import stripe
+
+    from reservations.models import EmailOutbox
+
+    settings.STRIPE_WEBHOOK_SECRET = secrets.token_hex(16)  # type: ignore[attr-defined]
+    webhook_url = reverse("reservations:stripe_webhook")
+
+    # Missing signature -> 400
+    assert client.post(webhook_url, data=b"{}", content_type="application/json").status_code == 400
+
+    cabin = Cabin.objects.create(
+        slug="domek-stripe",
+        name="Domek 1 (balia)",
+        short_description="Z balią",
+        base_price_per_night=Decimal("500.00"),
+    )
+    res = create_reservation(
+        cabin_id=cabin.pk,
+        check_in=date(2026, 11, 1),
+        check_out=date(2026, 11, 3),
+        guests_count=2,
+        guest_name="Piotr Stripe",
+        guest_email="piotr@example.com",
+        guest_phone="+48500999000",
+    )
+
+    fake_event = {
+        "type": "checkout.session.completed",
+        "data": {
+            "object": {
+                "id": "cs_test_12345",
+                "client_reference_id": str(res.public_id),
+            }
+        },
+    }
+    monkeypatch.setattr(stripe.Webhook, "construct_event", lambda **kwargs: fake_event)
+
+    # First verified webhook confirms reservation and queues 1 PDF voucher email
+    resp1 = client.post(
+        webhook_url,
+        data=b"{}",
+        content_type="application/json",
+        HTTP_STRIPE_SIGNATURE="t=1,v1=valid",
+    )
+    assert resp1.status_code == 200
+    res.refresh_from_db()
+    assert res.status == Reservation.Status.CONFIRMED
+    assert res.payment_status == Reservation.PaymentStatus.DEPOSIT_PAID
+    assert EmailOutbox.objects.filter(reservation=res, attach_voucher=True).count() == 1
+
+    # Replay / duplicate webhook is idempotent — still only 1 email queued
+    resp2 = client.post(
+        webhook_url,
+        data=b"{}",
+        content_type="application/json",
+        HTTP_STRIPE_SIGNATURE="t=1,v1=valid",
+    )
+    assert resp2.status_code == 200
+    assert EmailOutbox.objects.filter(reservation=res, attach_voucher=True).count() == 1
