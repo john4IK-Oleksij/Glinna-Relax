@@ -1,13 +1,24 @@
+// Fluid Responsive Mixin (320px -> 1240px smooth calc() scaling in px)
+@mixin fluid($prop, $min-px, $max-px, $min-vw: 320, $max-vw: 1240) {
+  #{$prop}: clamp(
+    #{$min-px}px,
+    calc(#{$min-px}px + #{$max-px - $min-px} * ((100vw - #{$min-vw}px) / #{$max-vw - $min-vw})),
+    #{$max-px}px
+  );
+}
+
 // Design Tokens — Light (default) & Dark (prefers-color-scheme + manual data-theme)
 :root {
   color-scheme: light;
   --bg-primary: #F5EFE6;
   --bg-surface: #EFE6D8;
   --bg-surface-elevated: #FAF6F0;
-  --bg-glass: rgba(245, 239, 230, 0.84);
+  --bg-glass: rgba(245, 239, 230, 0.88);
   --bg-hero-overlay: rgba(15, 23, 18, 0.46);
   --text-primary: #1C3424;
   --text-muted: #4A5D3F;
+  --accent-ui: #174B46;
+  --link-hover: #174B46;
   --text-on-dark: #F5EFE6;
   --text-on-dark-muted: #D8D2C7;
   --accent-gold: #B68D40;
@@ -17,7 +28,7 @@
   --shadow-strong: 0 20px 48px rgba(15, 23, 18, 0.18);
   --font-display: "Georgia", "Times New Roman", serif;
   --font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
-  --header-height: 76px;
+  --header-height: 72px;
   --container-max: 1280px;
   --radius-sm: 8px;
   --radius-md: 16px;
@@ -31,10 +42,12 @@
     --bg-primary: #0F1712;
     --bg-surface: #16221B;
     --bg-surface-elevated: #1D2D24;
-    --bg-glass: rgba(15, 23, 18, 0.82);
+    --bg-glass: rgba(15, 23, 18, 0.84);
     --bg-hero-overlay: rgba(10, 16, 12, 0.54);
     --text-primary: #F5EFE6;
     --text-muted: #A7B5AA;
+    --accent-ui: #D4A853;
+    --link-hover: #D4A853;
     --accent-gold: #D4A853;
     --accent-gold-hover: #E3BC6E;
     --border-subtle: rgba(245, 239, 230, 0.14);
@@ -48,10 +61,12 @@
   --bg-primary: #0F1712;
   --bg-surface: #16221B;
   --bg-surface-elevated: #1D2D24;
-  --bg-glass: rgba(15, 23, 18, 0.82);
+  --bg-glass: rgba(15, 23, 18, 0.84);
   --bg-hero-overlay: rgba(10, 16, 12, 0.54);
   --text-primary: #F5EFE6;
   --text-muted: #A7B5AA;
+  --accent-ui: #D4A853;
+  --link-hover: #D4A853;
   --accent-gold: #D4A853;
   --accent-gold-hover: #E3BC6E;
   --border-subtle: rgba(245, 239, 230, 0.14);

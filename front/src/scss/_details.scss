@@ -1,6 +1,9 @@
+@use "tokens" as *;
+
 // Detail Pages (domki, balia-sauna, atrakcje, puszcza-bukowa), Login & Error Pages
 .glinna-detail {
-  padding: 56px 0 96px;
+  @include fluid(padding-top, 16, 56);
+  @include fluid(padding-bottom, 32, 96);
 
   &__back {
     display: inline-flex;

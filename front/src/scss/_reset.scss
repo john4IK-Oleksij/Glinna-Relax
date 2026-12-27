@@ -1,3 +1,5 @@
+@use "tokens" as *;
+
 // Minimal reset & base page class (no naked element styling)
 *,
 *::before,
@@ -26,7 +28,8 @@
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 24px;
+  @include fluid(padding-left, 12, 24);
+  @include fluid(padding-right, 12, 24);
 }
 
 .glinna-btn {
@@ -75,8 +78,8 @@
     border-color: var(--border-subtle);
 
     &:hover {
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
+      border-color: var(--link-hover);
+      color: var(--link-hover);
     }
   }
 

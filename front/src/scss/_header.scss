@@ -86,10 +86,11 @@
 
     &:hover,
     &--active {
-      color: var(--accent-gold);
+      color: var(--link-hover);
 
       &::after {
         width: 100%;
+        background-color: var(--link-hover);
       }
     }
   }
@@ -192,23 +193,29 @@
       top: var(--header-height);
       left: 0;
       right: 0;
-      background-color: var(--bg-primary);
+      background-color: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 24px;
+      box-shadow: var(--shadow-strong);
+      padding: 20px 16px;
       flex-direction: column;
       align-items: flex-start;
-      gap: 20px;
+      gap: 16px;
       transform: translateY(-120%);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.35s var(--ease-smooth), opacity 0.35s var(--ease-smooth);
+      transition: transform 1s var(--ease-smooth), opacity 0.8s var(--ease-smooth);
     }
 
     &__list {
       flex-direction: column;
       align-items: flex-start;
-      gap: 14px;
+      gap: 12px;
       width: 100%;
+    }
+
+    &__link {
+      font-size: 18px;
+      padding: 6px 0;
     }
 
     &__actions {

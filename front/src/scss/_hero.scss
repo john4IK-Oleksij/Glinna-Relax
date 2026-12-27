@@ -1,11 +1,14 @@
+@use "tokens" as *;
+
 // Fullscreen Hero with Vertical Thumbnail Slider (Right)
 .glinna-hero {
   position: relative;
-  height: calc(100svh - var(--header-height));
-  min-height: 600px;
+  min-height: calc(100svh - var(--header-height));
   overflow: hidden;
   display: flex;
   align-items: center;
+  @include fluid(padding-top, 24, 48);
+  @include fluid(padding-bottom, 104, 48);
 
   &__slides {
     position: absolute;
@@ -60,80 +63,77 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-right: 132px;
+    padding-right: 116px;
   }
 
   &__content {
+    width: 100%;
     max-width: 740px;
     text-align: center;
     color: var(--text-on-dark);
-    padding: 36px 44px;
+    @include fluid(padding-top, 20, 36);
+    @include fluid(padding-bottom, 20, 36);
+    @include fluid(padding-left, 16, 44);
+    @include fluid(padding-right, 16, 44);
     border-radius: var(--radius-lg);
-    background-color: rgba(15, 23, 18, 0.22);
+    background-color: rgba(15, 23, 18, 0.24);
     backdrop-filter: blur(4px);
-    border: 1px solid rgba(245, 239, 230, 0.1);
+    border: 1px solid rgba(245, 239, 230, 0.12);
   }
 
   &__eyebrow {
     display: inline-block;
-    font-size: 13px;
+    @include fluid(font-size, 11, 13);
     font-weight: 600;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--accent-gold);
-    margin-bottom: 16px;
+    color: var(--text-on-dark-muted);
+    margin-bottom: 12px;
   }
 
   &__title {
     font-family: var(--font-display);
-    font-size: 56px;
+    @include fluid(font-size, 32, 56);
     font-weight: 700;
     line-height: 1.12;
-    margin-bottom: 20px;
+    @include fluid(margin-bottom, 12, 20);
     color: var(--text-on-dark);
   }
 
   &__desc {
-    font-size: 18px;
-    line-height: 1.65;
+    @include fluid(font-size, 14, 18);
+    line-height: 1.55;
     color: var(--text-on-dark-muted);
-    margin-bottom: 32px;
+    @include fluid(margin-bottom, 20, 32);
   }
 
   &__cta {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 12px;
     flex-wrap: wrap;
   }
 
   &__thumbs {
     position: absolute;
-    right: 28px;
+    right: 24px;
     top: 50%;
     transform: translateY(-50%);
     z-index: 4;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    max-height: 460px;
-    overflow-y: auto;
-    scrollbar-width: none;
+    gap: 8px;
     padding: 8px;
     border-radius: var(--radius-md);
     background-color: rgba(15, 23, 18, 0.44);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(245, 239, 230, 0.16);
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
   }
 
   &__thumb {
-    width: 84px;
-    height: 84px;
+    width: 68px;
+    height: 68px;
     padding: 0;
     border: 2px solid transparent;
     border-radius: var(--radius-sm);
@@ -167,18 +167,18 @@
   &__arrows {
     display: flex;
     justify-content: center;
-    gap: 8px;
-    padding-top: 4px;
+    gap: 6px;
+    padding-top: 2px;
   }
 
   &__arrow-btn {
-    width: 38px;
-    height: 38px;
+    width: 31px;
+    height: 31px;
     border-radius: 999px;
     border: 1px solid rgba(245, 239, 230, 0.24);
     background-color: rgba(15, 23, 18, 0.48);
     color: var(--text-on-dark);
-    font-size: 16px;
+    font-size: 14px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -197,36 +197,32 @@
 
 @media (max-width: 900px) {
   .glinna-hero {
-    min-height: 640px;
-
     &__inner {
-      padding-right: 0;
-      padding-bottom: 96px;
-    }
-
-    &__title {
-      font-size: 38px;
-    }
-
-    &__desc {
-      font-size: 16px;
+      @include fluid(padding-right, 12, 24);
     }
 
     &__thumbs {
       top: auto;
-      bottom: 20px;
+      bottom: 14px;
       right: 50%;
       transform: translateX(50%);
       flex-direction: row;
-      max-height: none;
-      max-width: calc(100% - 32px);
+      max-width: calc(100% - 24px);
       overflow-x: auto;
-      overflow-y: hidden;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
     }
 
     &__thumb {
-      width: 64px;
-      height: 64px;
+      width: 54px;
+      height: 54px;
+    }
+
+    &__arrows {
+      display: none;
     }
   }
 }
