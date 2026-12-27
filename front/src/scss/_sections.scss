@@ -382,10 +382,8 @@
   }
 
   .glinna-territory-map {
-    overflow-x: auto;
-
     &__svg {
-      min-width: 560px;
+      width: 100%;
       height: auto;
     }
   }

@@ -1008,11 +1008,8 @@
   .glinna-form__row {
     grid-template-columns: 1fr;
   }
-  .glinna-territory-map {
-    overflow-x: auto;
-  }
   .glinna-territory-map__svg {
-    min-width: 560px;
+    width: 100%;
     height: auto;
   }
   .glinna-map__frame {
