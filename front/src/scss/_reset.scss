@@ -1,0 +1,87 @@
+// Minimal reset & base page class (no naked element styling)
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.glinna-html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+.glinna-body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+  overflow-x: clip;
+}
+
+.glinna-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.glinna-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-smooth),
+    color 0.25s var(--ease-smooth),
+    border-color 0.25s var(--ease-smooth),
+    box-shadow 0.25s var(--ease-smooth);
+
+  &--primary {
+    background-color: var(--accent-gold);
+    color: #0F1712;
+
+    &:hover {
+      background-color: var(--accent-gold-hover);
+      box-shadow: 0 8px 24px rgba(182, 141, 64, 0.32);
+    }
+  }
+
+  &--outline {
+    background-color: rgba(15, 23, 18, 0.32);
+    color: var(--text-on-dark);
+    border-color: rgba(245, 239, 230, 0.52);
+    backdrop-filter: blur(8px);
+
+    &:hover {
+      background-color: rgba(245, 239, 230, 0.16);
+      border-color: var(--text-on-dark);
+    }
+  }
+
+  &--ghost {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-subtle);
+
+    &:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+  }
+
+  &--sm {
+    padding: 9px 18px;
+    font-size: 14px;
+  }
+}

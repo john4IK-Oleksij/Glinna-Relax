@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl" class="glinna-html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puszcza Bukowa — Glinna przy Puszczy Bukowej</title>
+  <link rel="icon" type="image/svg+xml" href="static/img/favicon/favicon.svg">
+  <link rel="stylesheet" href="static/css/glinna.css">
+</head>
+<body class="glinna-body">
+  <header class="glinna-header" data-header>
+    <div class="glinna-container glinna-header__container">
+      <a href="index.html" class="glinna-header__brand">
+        <span class="glinna-header__brand-text">
+          <span class="glinna-header__brand-title">GLINNA</span>
+          <span class="glinna-header__brand-sub">przy Puszczy Bukowej</span>
+        </span>
+      </a>
+      <nav class="glinna-header__nav">
+        <ul class="glinna-header__list">
+          <li class="glinna-header__item"><a href="domki.html" class="glinna-header__link">Domki</a></li>
+          <li class="glinna-header__item"><a href="atrakcje.html" class="glinna-header__link">Atrakcje</a></li>
+          <li class="glinna-header__item"><a href="index.html#cennik" class="glinna-header__link">Cennik</a></li>
+          <li class="glinna-header__item"><a href="index.html#kontakt" class="glinna-header__link">Kontakt</a></li>
+        </ul>
+        <div class="glinna-header__actions">
+          <button type="button" class="glinna-header__theme-btn" aria-label="Przełącz motyw" data-theme-toggle>
+            <svg class="glinna-header__theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+            </svg>
+          </button>
+          <a href="index.html#rezerwacja" class="glinna-btn glinna-btn--primary glinna-btn--sm">Zarezerwuj</a>
+        </div>
+      </nav>
+      <button type="button" class="glinna-header__burger" aria-label="Menu" aria-expanded="false" data-burger>
+        <span class="glinna-header__burger-line"></span>
+        <span class="glinna-header__burger-line"></span>
+        <span class="glinna-header__burger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="glinna-detail">
+    <div class="glinna-container">
+      <a href="index.html#domki" class="glinna-detail__back">&larr; Wróć na stronę główną</a>
+      <div class="glinna-detail__hero">
+        <div>
+          <h1 class="glinna-detail__title">04 — Puszcza Bukowa &amp; Okolica</h1>
+          <p class="glinna-detail__lead">Chroniony obszar Natura 2000, słynny Ogród Dendrologiczny w Glinnej oraz dziesiątki kilometrów leśnych tras spacerowych i rowerowych.</p>
+          <a href="index.html#rezerwacja" class="glinna-btn glinna-btn--primary">Zaplanuj weekend</a>
+        </div>
+        <div class="glinna-detail__media">
+          <img class="glinna-detail__img" src="static/img/hero/Wejście do parku przy Puszczy Bukowej.png" alt="Puszcza Bukowa w Glinnej">
+        </div>
+      </div>
+
+      <div class="glinna-detail__cards">
+        <article class="glinna-detail__card">
+          <h2 class="glinna-detail__card-title">Ogród Dendrologiczny</h2>
+          <p class="glinna-detail__card-text">Unikalna kolekcja drzew i krzewów w samej miejscowości Glinna.</p>
+        </article>
+        <article class="glinna-detail__card">
+          <h2 class="glinna-detail__card-title">Szlaki Puszczy Bukowej</h2>
+          <p class="glinna-detail__card-text">Malownicze wzgórza, rezerwaty buczyny i leśne jeziora idealne na rower.</p>
+        </article>
+        <article class="glinna-detail__card">
+          <h2 class="glinna-detail__card-title">Blisko Szczecina i granicy</h2>
+          <p class="glinna-detail__card-text">Szybki dojazd w 30 minut ze Szczecina oraz wygodny dojazd z Niemiec.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+  <script src="static/js/glinna.js" defer></script>
+</body>
+</html>
