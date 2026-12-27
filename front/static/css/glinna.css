@@ -1008,11 +1008,6 @@
   .glinna-form__row {
     grid-template-columns: 1fr;
   }
-  .glinna-territory-map__svg {
-    width: 100%;
-    min-height: 270px;
-    aspect-ratio: 1 / 1;
-  }
   .glinna-map__frame {
     width: 100%;
     height: 340px;
@@ -1024,6 +1019,15 @@
   .glinna-footer__links {
     flex-wrap: wrap;
     justify-content: center;
+  }
+}
+@media (max-width: 550px) {
+  .glinna-territory-map {
+    overflow-x: auto;
+  }
+  .glinna-territory-map__svg {
+    width: 550px;
+    height: 262px;
   }
 }
 .glinna-detail {
