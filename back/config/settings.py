@@ -123,6 +123,10 @@ LOGOUT_REDIRECT_URL = "/"
 
 # Production security hardening
 if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    CSRF_TRUSTED_ORIGINS = [
+        f"https://{host.lstrip('.')}" for host in ALLOWED_HOSTS if host not in {"127.0.0.1", "localhost"}
+    ]
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SECURE = True
     SESSION_COOKIE_SAMESITE = "Lax"
