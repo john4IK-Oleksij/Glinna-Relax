@@ -804,8 +804,6 @@
   display: block;
   border-radius: var(--radius-md);
   overflow: hidden;
-  width: 100%;
-  min-height: 270px;
   aspect-ratio: 1 / 1;
   border: 1px solid var(--border-subtle);
   position: relative;
@@ -1012,7 +1010,8 @@
   }
   .glinna-territory-map__svg {
     width: 100%;
-    height: auto;
+    min-height: 270px;
+    aspect-ratio: 1 / 1;
   }
   .glinna-map__frame {
     width: 100%;
