@@ -22,3 +22,8 @@ urlpatterns += i18n_patterns(
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+handler400 = "config.errors.custom_400"
+handler403 = "config.errors.custom_403"
+handler404 = "config.errors.custom_404"
+handler500 = "config.errors.custom_500"
