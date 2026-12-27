@@ -43,7 +43,13 @@
           </button>
 
           {% if user.is_authenticated %}
-            <a href="{% url 'accounts:cabinet' %}" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Konto</a>
+            {% if user.is_superuser %}
+              <a href="/backstage/" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Backstage</a>
+            {% elif user.profile.role == "owner" %}
+              <a href="{% url 'accounts:owner_portal' %}" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Panel Właściciela</a>
+            {% else %}
+              <a href="{% url 'accounts:cabinet' %}" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Moje Konto</a>
+            {% endif %}
           {% else %}
             <a href="{% url 'accounts:login' %}" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Zaloguj</a>
           {% endif %}

@@ -23,3 +23,8 @@
    * Registration and profile forms explicitly whitelist editable fields (`first_name`, `last_name`, `email`, `phone`). `role`, `is_staff`, `is_superuser`, `is_active` are never bindable from user input.
 4. **Logout safety:** Logout is strictly `POST`-only with CSRF protection.
 5. **Login rate limiting:** Brute-force protection on `/accounts/login/` and `/backstage/login/`.
+6. **Role-aware Header & Post-Login Routing:**
+   * `Anonymous` ➔ `Zaloguj` (`/accounts/login/`)
+   * `Guest` ➔ `Moje Konto` (`/account/`)
+   * `Owner` ➔ `Panel Właściciela` (`/owner/`)
+   * `Superadmin` ➔ `Backstage` (`/backstage/`)
