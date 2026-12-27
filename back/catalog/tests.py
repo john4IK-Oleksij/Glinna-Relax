@@ -1,0 +1,122 @@
+"""Tests for Phase 2 dynamic catalog models, constraints, translations, and CBV views."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+from django.db import IntegrityError
+from django.test import Client
+from django.urls import reverse
+
+from catalog.models import Addon, Attraction, Cabin, SeasonPrice
+
+
+@pytest.mark.django_db
+def test_cabin_creation_and_constraints() -> None:
+    cabin = Cabin.objects.create(
+        slug="domek-1",
+        name="Domek 1",
+        short_description="Przytulny domek z balią.",
+        base_price_per_night=Decimal("450.00"),
+        has_private_balia=True,
+        map_pin_id="pin-cabin-1",
+    )
+    assert cabin.public_id is not None
+    assert cabin.is_active is True
+
+    with pytest.raises(IntegrityError):
+        Cabin.objects.create(
+            slug="domek-invalid",
+            name="Invalid",
+            short_description="Invalid price",
+            base_price_per_night=Decimal("0.00"),
+        )
+
+
+@pytest.mark.django_db
+def test_addon_scope_availability() -> None:
+    cabin_with_balia = Cabin.objects.create(
+        slug="domek-balia",
+        name="Domek 1",
+        short_description="Z balią",
+        base_price_per_night=Decimal("520.00"),
+        has_private_balia=True,
+    )
+    cabin_standard = Cabin.objects.create(
+        slug="domek-std",
+        name="Domek 2",
+        short_description="Standard",
+        base_price_per_night=Decimal("380.00"),
+        has_private_balia=False,
+    )
+
+    sauna = Addon.objects.create(
+        slug="sauna",
+        name="Sauna beczkowa",
+        scope=Addon.Scope.TERRITORY_SHARED,
+        price=Decimal("150.00"),
+    )
+    balia = Addon.objects.create(
+        slug="balia",
+        name="Podgrzewana balia",
+        scope=Addon.Scope.CABIN_SPECIFIC,
+        price=Decimal("200.00"),
+    )
+    balia.allowed_cabins.add(cabin_with_balia)
+
+    assert sauna.is_available_for_cabin(cabin_with_balia) is True
+    assert sauna.is_available_for_cabin(cabin_standard) is True
+    assert balia.is_available_for_cabin(cabin_with_balia) is True
+    assert balia.is_available_for_cabin(cabin_standard) is False
+
+
+@pytest.mark.django_db
+def test_season_price_date_constraint() -> None:
+    cabin = Cabin.objects.create(
+        slug="domek-season",
+        name="Domek 3",
+        short_description="Standard",
+        base_price_per_night=Decimal("400.00"),
+    )
+    with pytest.raises(IntegrityError):
+        SeasonPrice.objects.create(
+            cabin=cabin,
+            season_name="Invalid Range",
+            start_date=date(2026, 7, 10),
+            end_date=date(2026, 7, 5),
+            price_per_night=Decimal("500.00"),
+        )
+
+
+@pytest.mark.django_db
+def test_public_views_and_inactive_404(client: Client) -> None:
+    active_cabin = Cabin.objects.create(
+        slug="domek-active",
+        name="Domek Active",
+        short_description="Active",
+        base_price_per_night=Decimal("420.00"),
+        is_active=True,
+    )
+    inactive_cabin = Cabin.objects.create(
+        slug="domek-hidden",
+        name="Domek Hidden",
+        short_description="Hidden",
+        base_price_per_night=Decimal("420.00"),
+        is_active=False,
+    )
+    attraction = Attraction.objects.create(
+        slug="strefa-grill-sauna",
+        section_number="03",
+        title="Strefa Grill & Sauna",
+        short_description="Sauna beczkowa i ognisko.",
+    )
+
+    assert client.get(reverse("catalog:home")).status_code == 200
+    cabin_url = reverse("catalog:cabin_detail", args=[active_cabin.slug])
+    hidden_url = reverse("catalog:cabin_detail", args=[inactive_cabin.slug])
+    attraction_url = reverse("catalog:attraction_detail", args=[attraction.slug])
+    assert client.get(cabin_url).status_code == 200
+    assert client.get(hidden_url).status_code == 404
+    assert client.get(attraction_url).status_code == 200

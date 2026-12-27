@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl" class="glinna-html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ error_code|default:"404" }} — Glinna przy Puszczy Bukowej</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/glinna.css' %}">
+</head>
+<body class="glinna-body">
+  <main class="glinna-error">
+    <img class="glinna-error__bg" src="{% static 'img/error/error.png' %}" alt="Glinna przy Puszczy Bukowej">
+    <div class="glinna-error__overlay" aria-hidden="true"></div>
+    <div class="glinna-error__card">
+      <p class="glinna-error__code">{{ error_code|default:"404" }}</p>
+      <h1 class="glinna-error__title">{{ error_title|default:"Zgubiłeś szlak w Puszczy Bukowej" }}</h1>
+      <p class="glinna-error__desc">{{ error_desc|default:"Strona, której szukasz, nie istnieje lub została przeniesiona." }}</p>
+      <a href="/" class="glinna-btn glinna-btn--primary">Wróć na stronę główną</a>
+    </div>
+  </main>
+</body>
+</html>

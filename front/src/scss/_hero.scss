@@ -16,11 +16,19 @@
   &__slide {
     position: absolute;
     inset: 0;
+    z-index: 1;
     opacity: 0;
-    transition: opacity 2.6s ease-in-out, transform 3.2s var(--ease-smooth);
-    transform: scale(1.03);
+    transition: opacity 2.8s ease-in-out, transform 3.4s var(--ease-smooth);
+    transform: scale(1.04);
+    will-change: opacity, transform;
+
+    &--prev {
+      z-index: 1;
+      opacity: 0;
+    }
 
     &--active {
+      z-index: 2;
       opacity: 1;
       transform: scale(1);
     }
@@ -108,14 +116,19 @@
     z-index: 4;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    max-height: 440px;
+    gap: 12px;
+    max-height: 460px;
     overflow-y: auto;
+    scrollbar-width: none;
     padding: 8px;
     border-radius: var(--radius-md);
     background-color: rgba(15, 23, 18, 0.44);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(245, 239, 230, 0.16);
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 
   &__thumb {
