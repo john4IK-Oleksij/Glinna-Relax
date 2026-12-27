@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pl" class="glinna-html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glinna przy Puszczy Bukowej — Domki nad jeziorem, Balia &amp; Sauna</title>
+  <meta name="description" content="Kameralne domki nad jeziorem Glinna przy Puszczy Bukowej. Podgrzewana balia, sauna, grill, kajaki i katamarany. Rezerwacja online.">
+  <meta name="theme-color" content="#F5EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1712" media="(prefers-color-scheme: dark)">
+
+  <!-- Favicon & Web Manifest (absolute paths for Django / nested routes) -->
+  <link rel="icon" type="image/svg+xml" href="static/img/favicon/favicon.svg">
+  <link rel="manifest" href="static/img/favicon/site.webmanifest">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Glinna przy Puszczy Bukowej — Domki nad jeziorem">
+  <meta property="og:description" content="Wypoczynek w sercu natury: domki z 2 pokojami, gorąca balia, sauna, kajaki i katamarany nad jeziorem Glinna.">
+  <meta property="og:image" content="static/img/hero/Zachód słońca nad jeziorem.png">
+
+  <!-- Future Django i18n hreflang hooks (PL / DE / UK) -->
+  <link rel="alternate" hreflang="pl" href="/">
+  <link rel="alternate" hreflang="de" href="/de/">
+  <link rel="alternate" hreflang="uk" href="/uk/">
+  <link rel="alternate" hreflang="x-default" href="/">
+
+  <!-- Future Google integrations (Search Console / GA4 / Maps) — configured via Django env -->
+
+  <link rel="stylesheet" href="static/css/glinna.css">
+</head>
+<body class="glinna-body">
+  <!-- Sticky Header -->
+  <header class="glinna-header" data-header>
+    <div class="glinna-container glinna-header__container">
+      <a href="index.html" class="glinna-header__brand" aria-label="Glinna przy Puszczy Bukowej — Strona główna">
+        <svg class="glinna-header__logo-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#1C3424"/>
+          <path d="M24 22a13 13 0 0 1 24 7" fill="none" stroke="#B68D40" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M12 41 L18 27 L24 41 Z M17 41 L23 23 L29 41 Z" fill="#F5EFE6"/>
+          <path d="M25 41 L38 30 L51 41" fill="none" stroke="#F5EFE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="34" y="37" width="8" height="7" fill="#B68D40" rx="1"/>
+          <path d="M10 47 Q28 42 54 47 M20 51 Q34 49 48 51" fill="none" stroke="#F5EFE6" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="glinna-header__brand-text">
+          <span class="glinna-header__brand-title">GLINNA</span>
+          <span class="glinna-header__brand-sub">przy Puszczy Bukowej</span>
+        </span>
+      </a>
+
+      <nav class="glinna-header__nav" aria-label="Nawigacja główna">
+        <ul class="glinna-header__list">
+          <li class="glinna-header__item"><a href="#domki" class="glinna-header__link">Domki</a></li>
+          <li class="glinna-header__item"><a href="#atrakcje" class="glinna-header__link">Atrakcje</a></li>
+          <li class="glinna-header__item"><a href="#cennik" class="glinna-header__link">Cennik</a></li>
+          <li class="glinna-header__item"><a href="#kontakt" class="glinna-header__link">Kontakt</a></li>
+        </ul>
+
+        <div class="glinna-header__actions">
+          <select class="glinna-header__lang" aria-label="Wybór języka" data-lang-select>
+            <option value="pl" selected>PL</option>
+            <option value="de">DE</option>
+            <option value="uk">UK</option>
+          </select>
+
+          <button type="button" class="glinna-header__theme-btn" aria-label="Przełącz motyw jasny/ciemny" data-theme-toggle>
+            <svg class="glinna-header__theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+            </svg>
+          </button>
+
+          <a href="login.html" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Zaloguj</a>
+          <a href="#rezerwacja" class="glinna-btn glinna-btn--primary glinna-btn--sm">Zarezerwuj</a>
+        </div>
+      </nav>
+
+      <button type="button" class="glinna-header__burger" aria-label="Otwórz menu" aria-expanded="false" data-burger>
+        <span class="glinna-header__burger-line"></span>
+        <span class="glinna-header__burger-line"></span>
+        <span class="glinna-header__burger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="glinna-main">
+    <!-- Fullscreen Hero with Vertical Thumbnail Slider -->
+    <section class="glinna-hero" aria-label="Prezentacja obiektu">
+      <div class="glinna-hero__slides" data-hero-slides>
+        <div class="glinna-hero__slide glinna-hero__slide--active">
+          <img class="glinna-hero__img" src="static/img/hero/Zachód słońca nad jeziorem.png" alt="Zachód słońca nad jeziorem Glinna">
+        </div>
+        <div class="glinna-hero__slide">
+          <img class="glinna-hero__img" src="static/img/hero/Nocny ogród z ciepłymi latarniami.png" alt="Nocny ogród z ciepłymi latarniami">
+        </div>
+        <div class="glinna-hero__slide">
+          <img class="glinna-hero__img" src="static/img/hero/Lato na lustrzanej tafli jeziora.png" alt="Lato na lustrzanej tafli jeziora Glinna">
+        </div>
+        <div class="glinna-hero__slide">
+          <img class="glinna-hero__img" src="static/img/hero/Panorama bujnego ogrodu z wierzbą i pergolą.png" alt="Panorama ogrodu z wierzbą i pergolą">
+        </div>
+        <div class="glinna-hero__slide">
+          <img class="glinna-hero__img" src="static/img/hero/Złoty zachód słońca nad jeziorem.png" alt="Złoty zachód słońca nad jeziorem Glinna">
+        </div>
+      </div>
+
+      <div class="glinna-hero__overlay" aria-hidden="true"></div>
+
+      <div class="glinna-container glinna-hero__inner">
+        <div class="glinna-hero__content">
+          <span class="glinna-hero__eyebrow">Natura 2000 • Jezioro Glinna</span>
+          <h1 class="glinna-hero__title">Glinna przy Puszczy Bukowej</h1>
+          <p class="glinna-hero__desc">
+            Kameralne domki z dwoma pokojami tuż nad jeziorem. Podgrzewana balia, sauna, ognisko na grill oraz kajaki i katamarany w otoczeniu ciszy lasu.
+          </p>
+          <div class="glinna-hero__cta">
+            <a href="#rezerwacja" class="glinna-btn glinna-btn--primary">Zarezerwuj pobyt</a>
+            <a href="#kontakt" class="glinna-btn glinna-btn--outline">Kontakt</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glinna-hero__thumbs" role="tablist" aria-label="Galeria tła">
+        <button type="button" class="glinna-hero__thumb glinna-hero__thumb--active" data-hero-thumb="0" aria-label="Slajd 1">
+          <img class="glinna-hero__thumb-img" src="static/img/hero/Zachód słońca nad jeziorem.png" alt="Miniatura 1">
+        </button>
+        <button type="button" class="glinna-hero__thumb" data-hero-thumb="1" aria-label="Slajd 2">
+          <img class="glinna-hero__thumb-img" src="static/img/hero/Nocny ogród z ciepłymi latarniami.png" alt="Miniatura 2">
+        </button>
+        <button type="button" class="glinna-hero__thumb" data-hero-thumb="2" aria-label="Slajd 3">
+          <img class="glinna-hero__thumb-img" src="static/img/hero/Lato na lustrzanej tafli jeziora.png" alt="Miniatura 3">
+        </button>
+        <button type="button" class="glinna-hero__thumb" data-hero-thumb="3" aria-label="Slajd 4">
+          <img class="glinna-hero__thumb-img" src="static/img/hero/Panorama bujnego ogrodu z wierzbą i pergolą.png" alt="Miniatura 4">
+        </button>
+        <button type="button" class="glinna-hero__thumb" data-hero-thumb="4" aria-label="Slajd 5">
+          <img class="glinna-hero__thumb-img" src="static/img/hero/Złoty zachód słońca nad jeziorem.png" alt="Miniatura 5">
+        </button>
+        <div class="glinna-hero__arrows">
+          <button type="button" class="glinna-hero__arrow-btn" data-hero-prev aria-label="Poprzedni slajd">&uarr;</button>
+          <button type="button" class="glinna-hero__arrow-btn" data-hero-next aria-label="Następny slajd">&darr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Stacking Sections 01–04 -->
+    <section class="glinna-stack" id="domki" aria-label="Oferta i atrakcje">
+      <article class="glinna-stack__item">
+        <div class="glinna-container glinna-stack__grid">
+          <div class="glinna-stack__info">
+            <div class="glinna-stack__meta">
+              <span class="glinna-stack__number">01</span>
+              <span class="glinna-stack__tag">Zakwaterowanie</span>
+            </div>
+            <h2 class="glinna-stack__heading">
+              <a href="domki.html" class="glinna-stack__title-link">
+                Domki nad jeziorem <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </h2>
+            <p class="glinna-stack__desc">
+              Cztery przytulne, dwupokojowe domki z tarasem, aneksem kuchennym i widokiem na zieleń. Idealne na rodzinny wypoczynek lub spokojny weekend we dwoje.
+            </p>
+            <ul class="glinna-stack__features">
+              <li class="glinna-stack__feature">2 pokoje</li>
+              <li class="glinna-stack__feature">Taras i grill</li>
+              <li class="glinna-stack__feature">Blisko jeziora</li>
+            </ul>
+            <a href="domki.html" class="glinna-btn glinna-btn--ghost">Zobacz szczegóły</a>
+          </div>
+          <div class="glinna-stack__media glinna-zoom-scroll">
+            <img class="glinna-stack__img" src="static/img/gallery/Nocny ogród z ogniskiem i domkiem.png" alt="Domki nad jeziorem Glinna">
+          </div>
+        </div>
+      </article>
+
+      <article class="glinna-stack__item">
+        <div class="glinna-container glinna-stack__grid">
+          <div class="glinna-stack__info">
+            <div class="glinna-stack__meta">
+              <span class="glinna-stack__number">02</span>
+              <span class="glinna-stack__tag">Strefa Relaksu</span>
+            </div>
+            <h2 class="glinna-stack__heading">
+              <a href="balia-sauna.html" class="glinna-stack__title-link">
+                Balia z podgrzewaną wodą &amp; Sauna <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </h2>
+            <p class="glinna-stack__desc">
+              Gorąca kąpiel w drewnianej balii pod otwartym niebem oraz rozgrzewająca sauna opalana drewnem — całoroczny relaks po spacerze w lesie.
+            </p>
+            <ul class="glinna-stack__features">
+              <li class="glinna-stack__feature">Podgrzewana balia</li>
+              <li class="glinna-stack__feature">Sauna na terenie</li>
+              <li class="glinna-stack__feature">Strefa ogniska</li>
+            </ul>
+            <a href="balia-sauna.html" class="glinna-btn glinna-btn--ghost">Zobacz szczegóły</a>
+          </div>
+          <div class="glinna-stack__media glinna-zoom-scroll">
+            <img class="glinna-stack__img" src="static/img/gallery/Drewniana balia w zielonym ogrodzie.png" alt="Gorąca balia i sauna w Glinnej">
+          </div>
+        </div>
+      </article>
+
+      <article class="glinna-stack__item" id="atrakcje">
+        <div class="glinna-container glinna-stack__grid">
+          <div class="glinna-stack__info">
+            <div class="glinna-stack__meta">
+              <span class="glinna-stack__number">03</span>
+              <span class="glinna-stack__tag">Aktywnie nad wodą</span>
+            </div>
+            <h2 class="glinna-stack__heading">
+              <a href="atrakcje.html" class="glinna-stack__title-link">
+                Jezioro, Kajaki &amp; Katamarany <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </h2>
+            <p class="glinna-stack__desc">
+              Bezpośredni dostęp do jeziora Glinna, prywatny pomost, wypożyczalnia kajaków i katamaranów wodnych oraz świetne warunki do wędkowania.
+            </p>
+            <ul class="glinna-stack__features">
+              <li class="glinna-stack__feature">Kajaki</li>
+              <li class="glinna-stack__feature">Katamarany</li>
+              <li class="glinna-stack__feature">Pomost i wędkarstwo</li>
+            </ul>
+            <a href="atrakcje.html" class="glinna-btn glinna-btn--ghost">Zobacz szczegóły</a>
+          </div>
+          <div class="glinna-stack__media glinna-zoom-scroll">
+            <img class="glinna-stack__img" src="static/img/gallery/Letnie kajaki nad spokojnym jeziorem.png" alt="Kajaki i katamarany na jeziorze Glinna">
+          </div>
+        </div>
+      </article>
+
+      <article class="glinna-stack__item">
+        <div class="glinna-container glinna-stack__grid">
+          <div class="glinna-stack__info">
+            <div class="glinna-stack__meta">
+              <span class="glinna-stack__number">04</span>
+              <span class="glinna-stack__tag">Okolica</span>
+            </div>
+            <h2 class="glinna-stack__heading">
+              <a href="puszcza-bukowa.html" class="glinna-stack__title-link">
+                Puszcza Bukowa &amp; Ogród Dendrologiczny <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </h2>
+            <p class="glinna-stack__desc">
+              Szlaki piesze i rowerowe tuż za progiem, unikalny Ogród Dendrologiczny w Glinnej i zaledwie 30 minut drogi ze Szczecina.
+            </p>
+            <ul class="glinna-stack__features">
+              <li class="glinna-stack__feature">Szlaki leśne</li>
+              <li class="glinna-stack__feature">Ogród Dendrologiczny</li>
+              <li class="glinna-stack__feature">30 km od Szczecina</li>
+            </ul>
+            <a href="puszcza-bukowa.html" class="glinna-btn glinna-btn--ghost">Zobacz szczegóły</a>
+          </div>
+          <div class="glinna-stack__media glinna-zoom-scroll">
+            <img class="glinna-stack__img" src="static/img/hero/Wejście do parku przy Puszczy Bukowej.png" alt="Puszcza Bukowa i natura wokół Glinnej">
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Pricing Tabs -->
+    <section class="glinna-section glinna-reveal" id="cennik">
+      <div class="glinna-container">
+        <div class="glinna-section__header">
+          <span class="glinna-section__eyebrow">Przejrzyste zasady</span>
+          <h2 class="glinna-section__title">Cennik pobytu i dodatków</h2>
+          <p class="glinna-section__subtitle">Ceny przykładowe na etap makietowy — w wersji Django zarządzane dynamicznie z panelu właściciela.</p>
+        </div>
+
+        <div class="glinna-tabs" data-tabs>
+          <div class="glinna-tabs__controls" role="tablist">
+            <button type="button" class="glinna-tabs__btn glinna-tabs__btn--active" data-tab-btn="sezon" role="tab" aria-selected="true">Sezon wysoki</button>
+            <button type="button" class="glinna-tabs__btn" data-tab-btn="poza" role="tab" aria-selected="false">Poza sezonem</button>
+            <button type="button" class="glinna-tabs__btn" data-tab-btn="dodatki" role="tab" aria-selected="false">Balia, Sauna &amp; Sprzęt</button>
+          </div>
+
+          <div class="glinna-tabs__panel glinna-tabs__panel--active" data-tab-panel="sezon">
+            <div class="glinna-price-card">
+              <h3 class="glinna-price-card__name">Domek Standard (2 pokoje)</h3>
+              <p class="glinna-price-card__amount">420 zł <span class="glinna-price-card__unit">/ doba</span></p>
+              <p class="glinna-price-card__desc">Do 4 osób, taras, miejsce na grill, dostęp do pomostu nad jeziorem.</p>
+              <a href="#rezerwacja" class="glinna-btn glinna-btn--primary glinna-btn--sm">Zarezerwuj</a>
+            </div>
+            <div class="glinna-price-card">
+              <h3 class="glinna-price-card__name">Domek z prywatną balią</h3>
+              <p class="glinna-price-card__amount">560 zł <span class="glinna-price-card__unit">/ doba</span></p>
+              <p class="glinna-price-card__desc">Dwupokojowy domek z bezpośrednim dostępem do podgrzewanej balii.</p>
+              <a href="#rezerwacja" class="glinna-btn glinna-btn--primary glinna-btn--sm">Zarezerwuj</a>
+            </div>
+            <div class="glinna-price-card">
+              <h3 class="glinna-price-card__name">Pakiet Weekendowy</h3>
+              <p class="glinna-price-card__amount">1 150 zł <span class="glinna-price-card__unit">/ 2 noce</span></p>
+              <p class="glinna-price-card__desc">Pobyt pt–nd dla 4 osób + jedna sesja w saunie i drewno na ognisko.</p>
+              <a href="#rezerwacja" class="glinna-btn glinna-btn--primary glinna-btn--sm">Zarezerwuj</a>
+            </div>
+          </div>
+
+          <div class="glinna-tabs__panel" data-tab-panel="poza">
+            <div class="glinna-price-card">
+              <h3 class="glinna-price-card__name">Domek Standard</h3>
+              <p class="glinna-price-card__amount">340 zł <span class="glinna-price-card__unit">/ doba</span></p>
+              <p class="glinna-price-card__desc">Spokojny wypoczynek jesienią, zimą i wiosną w otoczeniu Puszczy Bukowej.</p>
+              <a href="#rezerwacja" class="glinna-btn glinna-btn--primary glinna-btn--sm">Zarezerwuj</a>
+            </div>
+            <div class="glinna-price-card">
+              <h3 class="glinna-price-card__name">Domek z balią</h3>
+              <p class="glinna-price-card__amount">480 zł <span class="glinna-price-card__unit">/ doba</span></p>
+              <p class="glinna-price-card__desc">Idealny na chłodne wieczory przy gorącej wodzie i ognisku.</p>
+              <a href="#rezerwacja" class="glinna-btn glinna-btn--primary glinna-btn--sm">Zarezerwuj</a>
+            </div>
+            <div class="glinna-price-card">
+              <h3 class="glinna-price-card__name">Dłuższy pobyt (5+ nocy)</h3>
+              <p class="glinna-price-card__amount">-15% <span class="glinna-price-card__unit">rabatu</span></p>
+              <p class="glinna-price-card__desc">Zniżka naliczana automatycznie przy rezerwacji minimum 5 dób.</p>
+              <a href="#rezerwacja" class="glinna-btn glinna-btn--primary glinna-btn--sm">Zarezerwuj</a>
+            </div>
+          </div>
+
+          <div class="glinna-tabs__panel" data-tab-panel="dodatki">
+            <div class="glinna-price-card">
+              <h3 class="glinna-price-card__name">Sauna na wyłączność</h3>
+              <p class="glinna-price-card__amount">150 zł <span class="glinna-price-card__unit">/ sesja</span></p>
+              <p class="glinna-price-card__desc">Nagrzanie sauny drewnem na 2 godziny relaksu dla gości obiektu.</p>
+              <a href="#rezerwacja" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Dodaj do rezerwacji</a>
+            </div>
+            <div class="glinna-price-card">
+              <h3 class="glinna-price-card__name">Podgrzewana balia</h3>
+              <p class="glinna-price-card__amount">200 zł <span class="glinna-price-card__unit">/ wieczór</span></p>
+              <p class="glinna-price-card__desc">Dostępna przy wybranym domku z balią — gorąca woda gotowa na wieczór.</p>
+              <a href="#rezerwacja" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Dodaj do rezerwacji</a>
+            </div>
+            <div class="glinna-price-card">
+              <h3 class="glinna-price-card__name">Kajaki &amp; Katamarany</h3>
+              <p class="glinna-price-card__amount">40 zł <span class="glinna-price-card__unit">/ godz.</span></p>
+              <p class="glinna-price-card__desc">Sprzęt wodny dostępny bezpośrednio przy pomoście nad jeziorem Glinna.</p>
+              <a href="#rezerwacja" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Dodaj do rezerwacji</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instagram Feed Slot -->
+    <section class="glinna-section glinna-reveal" id="galeria">
+      <div class="glinna-container">
+        <div class="glinna-section__header">
+          <span class="glinna-section__eyebrow">Żywa galeria</span>
+          <h2 class="glinna-section__title">Prosto z naszego Instagrama</h2>
+          <p class="glinna-section__subtitle">Slot przygotowany pod automatyczną wtyczkę z Instagrama (jak w furniture-sz).</p>
+        </div>
+
+        <div class="glinna-insta__grid">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="glinna-insta__card">
+            <img class="glinna-insta__img" src="static/img/gallery/Kociołek z rakiem nad ogniskiem.png" alt="Kociołek nad ogniskiem w Glinnej">
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="glinna-insta__card">
+            <img class="glinna-insta__img" src="static/img/gallery/Mobilna sauna beczkowa nad jeziorem.png" alt="Sauna beczkowa nad jeziorem Glinna">
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="glinna-insta__card">
+            <img class="glinna-insta__img" src="static/img/gallery/Poranny połów na spokojnym jeziorze.png" alt="Poranny połów na jeziorze Glinna">
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="glinna-insta__card">
+            <img class="glinna-insta__img" src="static/img/gallery/Słoneczne podwórko z jacuzzi i kwiatami.png" alt="Słoneczne podwórko z jacuzzi i kwiatami">
+          </a>
+        </div>
+
+        <div class="glinna-insta__footer">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="glinna-btn glinna-btn--ghost">Obserwuj nas na Instagramie</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Quick Reservation Form -->
+    <section class="glinna-section glinna-reveal" id="kontakt">
+      <div class="glinna-container">
+        <div class="glinna-section__header">
+          <span class="glinna-section__eyebrow">Rezerwacja i dojazd</span>
+          <h2 class="glinna-section__title" id="rezerwacja">Zarezerwuj termin lub napisz do nas</h2>
+          <p class="glinna-section__subtitle">W kolejnym etapie (Django) tu pojawi się interaktywna mapa terenu z wyborem domku i płatnością BLIK / Przelewy24.</p>
+        </div>
+
+        <div class="glinna-contact__grid">
+          <div class="glinna-contact__info">
+            <h3 class="glinna-contact__info-title">Glinna przy Puszczy Bukowej</h3>
+            <ul class="glinna-contact__list">
+              <li class="glinna-contact__item">Adres: Glinna, gmina Stare Czarnowo, woj. zachodniopomorskie</li>
+              <li class="glinna-contact__item">Telefon: <a href="tel:+48501067881" class="glinna-contact__link">+48 501 067 881</a></li>
+              <li class="glinna-contact__item">Email: <a href="mailto:kontakt@glinna-relax.pl" class="glinna-contact__link">kontakt@glinna-relax.pl</a></li>
+            </ul>
+            <div class="glinna-contact__map-slot">
+              Slot na interaktywną mapę Google Maps / dojazd ze Szczecina (30 min)
+            </div>
+          </div>
+
+          <form class="glinna-form" method="post" action="#rezerwacja" data-booking-form>
+            <div class="glinna-form__row">
+              <div class="glinna-form__group">
+                <label class="glinna-form__label" for="check-in">Data przyjazdu</label>
+                <input class="glinna-form__input" type="date" id="check-in" name="check_in" required>
+              </div>
+              <div class="glinna-form__group">
+                <label class="glinna-form__label" for="check-out">Data wyjazdu</label>
+                <input class="glinna-form__input" type="date" id="check-out" name="check_out" required>
+              </div>
+            </div>
+
+            <div class="glinna-form__row">
+              <div class="glinna-form__group">
+                <label class="glinna-form__label" for="cabin-select">Wybierz domek</label>
+                <select class="glinna-form__select" id="cabin-select" name="cabin">
+                  <option value="domek-1">Domek 1 (z balią)</option>
+                  <option value="domek-2">Domek 2</option>
+                  <option value="domek-3">Domek 3</option>
+                  <option value="domek-4">Domek 4</option>
+                </select>
+              </div>
+              <div class="glinna-form__group">
+                <label class="glinna-form__label" for="guests">Liczba gości</label>
+                <input class="glinna-form__input" type="number" id="guests" name="guests" min="1" max="6" value="2" required>
+              </div>
+            </div>
+
+            <div class="glinna-form__group">
+              <span class="glinna-form__label">Dodatki</span>
+              <div class="glinna-form__checks">
+                <label class="glinna-form__check-label"><input type="checkbox" name="addon_balia"> Balia z podgrzewaną wodą</label>
+                <label class="glinna-form__check-label"><input type="checkbox" name="addon_sauna"> Sauna</label>
+                <label class="glinna-form__check-label"><input type="checkbox" name="addon_kajaki"> Kajaki / Katamaran</label>
+              </div>
+            </div>
+
+            <div class="glinna-form__row">
+              <div class="glinna-form__group">
+                <label class="glinna-form__label" for="guest-name">Imię i nazwisko</label>
+                <input class="glinna-form__input" type="text" id="guest-name" name="guest_name" autocomplete="name" required>
+              </div>
+              <div class="glinna-form__group">
+                <label class="glinna-form__label" for="guest-phone">Telefon</label>
+                <input class="glinna-form__input" type="tel" id="guest-phone" name="guest_phone" autocomplete="tel" required>
+              </div>
+            </div>
+
+            <div class="glinna-form__group">
+              <label class="glinna-form__label" for="guest-email">Email (na ten adres wyślemy voucher)</label>
+              <input class="glinna-form__input" type="email" id="guest-email" name="guest_email" autocomplete="email" required>
+            </div>
+
+            <button type="submit" class="glinna-btn glinna-btn--primary">Wyślij zapytanie o rezerwację</button>
+            <p class="glinna-form__status" data-form-status aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="glinna-footer">
+    <div class="glinna-container glinna-footer__container">
+      <p class="glinna-footer__copy">&copy; 2026 Glinna przy Puszczy Bukowej. Wszystkie prawa zastrzeżone.</p>
+      <div class="glinna-footer__links">
+        <a href="domki.html" class="glinna-footer__link">Domki</a>
+        <a href="balia-sauna.html" class="glinna-footer__link">Balia &amp; Sauna</a>
+        <a href="atrakcje.html" class="glinna-footer__link">Atrakcje</a>
+        <a href="login.html" class="glinna-footer__link">Konto gościa</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="static/js/glinna.js" defer></script>
+</body>
+</html>

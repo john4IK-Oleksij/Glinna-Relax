@@ -1,0 +1,63 @@
+// Modern CSS-First Scroll-Driven & Reveal Animations (Zero GSAP)
+@keyframes glinna-zoom-in {
+  from {
+    transform: scale(0.86);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes glinna-fade-up {
+  from {
+    transform: translateY(36px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.glinna-reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.85s var(--ease-smooth), transform 0.85s var(--ease-smooth);
+
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .glinna-zoom-scroll {
+    animation: glinna-zoom-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 38%;
+  }
+
+  .glinna-reveal {
+    opacity: 1;
+    transform: none;
+    animation: glinna-fade-up var(--ease-smooth) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glinna-html {
+    scroll-behavior: auto;
+  }
+
+  .glinna-zoom-scroll,
+  .glinna-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

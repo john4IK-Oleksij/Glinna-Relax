@@ -1,0 +1,15 @@
+{
+  "name": "Glinna przy Puszczy Bukowej",
+  "short_name": "Glinna",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5EFE6",
+  "theme_color": "#1C3424",
+  "icons": [
+    {
+      "src": "/static/img/favicon/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl" class="glinna-html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logowanie — Glinna przy Puszczy Bukowej</title>
+  <link rel="icon" type="image/svg+xml" href="static/img/favicon/favicon.svg">
+  <link rel="stylesheet" href="static/css/glinna.css">
+</head>
+<body class="glinna-body">
+  <header class="glinna-header" data-header>
+    <div class="glinna-container glinna-header__container">
+      <a href="index.html" class="glinna-header__brand">
+        <span class="glinna-header__brand-text">
+          <span class="glinna-header__brand-title">GLINNA</span>
+          <span class="glinna-header__brand-sub">przy Puszczy Bukowej</span>
+        </span>
+      </a>
+      <div class="glinna-header__actions">
+        <a href="index.html" class="glinna-btn glinna-btn--ghost glinna-btn--sm">&larr; Strona główna</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="glinna-auth">
+    <div class="glinna-auth__box">
+      <h1 class="glinna-auth__title">Konto Gościa</h1>
+      <p class="glinna-auth__subtitle">Zaloguj się, aby zarządzać rezerwacjami i pobrać voucher PDF.</p>
+
+      <form class="glinna-form" method="post" action="#" data-auth-form>
+        <div class="glinna-form__group">
+          <label class="glinna-form__label" for="login-email">Adres email</label>
+          <input class="glinna-form__input" type="email" id="login-email" name="username" autocomplete="username" required>
+        </div>
+
+        <div class="glinna-form__group">
+          <label class="glinna-form__label" for="login-password">Hasło</label>
+          <input class="glinna-form__input" type="password" id="login-password" name="password" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="glinna-btn glinna-btn--primary">Zaloguj się</button>
+        <p class="glinna-form__status" data-form-status aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+
+  <script src="static/js/glinna.js" defer></script>
+</body>
+</html>

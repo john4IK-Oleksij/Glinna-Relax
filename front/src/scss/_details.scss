@@ -1,0 +1,189 @@
+// Detail Pages (domki, balia-sauna, atrakcje, puszcza-bukowa), Login & Error Pages
+.glinna-detail {
+  padding: 56px 0 96px;
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-gold);
+    text-decoration: none;
+    margin-bottom: 24px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__hero {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 44px;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: 44px;
+    line-height: 1.15;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+
+  &__lead {
+    font-size: 17px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+
+  &__media {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    height: 400px;
+    box-shadow: var(--shadow-strong);
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  &__card {
+    background-color: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 24px;
+  }
+
+  &__card-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+
+  &__card-text {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+}
+
+.glinna-auth {
+  min-height: calc(100svh - var(--header-height) - 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px;
+
+  &__box {
+    width: 100%;
+    max-width: 460px;
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+  }
+
+  &__subtitle {
+    font-size: 14px;
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+}
+
+.glinna-error {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 1;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 18, 0.52) 0%, rgba(15, 23, 18, 0.78) 100%);
+    z-index: 2;
+  }
+
+  &__card {
+    position: relative;
+    z-index: 3;
+    max-width: 560px;
+    width: 100%;
+    padding: 48px 36px;
+    border-radius: var(--radius-lg);
+    background-color: rgba(15, 23, 18, 0.62);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(245, 239, 230, 0.18);
+    box-shadow: var(--shadow-strong);
+  }
+
+  &__code {
+    font-family: var(--font-display);
+    font-size: 76px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--text-on-dark);
+    margin-bottom: 14px;
+  }
+
+  &__desc {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-on-dark-muted);
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 900px) {
+  .glinna-detail {
+    &__hero,
+    &__cards {
+      grid-template-columns: 1fr;
+    }
+
+    &__title {
+      font-size: 32px;
+    }
+
+    &__media {
+      height: 260px;
+    }
+  }
+}

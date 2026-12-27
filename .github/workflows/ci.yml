@@ -44,7 +44,7 @@ jobs:
             echo "ERROR: .env file must never be committed!"
             exit 1
           fi
-          ! grep -rnE "(sk_live_|sk_test_|ghp_|AKIA[0-9A-Z]{16}|BEGIN RSA PRIVATE KEY)" --exclude-dir=.git .
+          ! grep -rnE "(sk_live_|sk_test_|ghp_|AKIA[0-9A-Z]{16}|BEGIN RSA PRIVATE KEY)" --exclude-dir=.git --exclude=ci.yml .
 
   backend-checks:
     name: Backend Ruff, Tests & Security Check (Phase 2+)

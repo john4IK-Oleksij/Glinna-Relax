@@ -1,0 +1,57 @@
+// Design Tokens — Light (default) & Dark (prefers-color-scheme + manual data-theme)
+:root {
+  --bg-primary: #F5EFE6;
+  --bg-surface: #EFE6D8;
+  --bg-surface-elevated: #FAF6F0;
+  --bg-glass: rgba(245, 239, 230, 0.84);
+  --bg-hero-overlay: rgba(15, 23, 18, 0.46);
+  --text-primary: #1C3424;
+  --text-muted: #4A5D3F;
+  --text-on-dark: #F5EFE6;
+  --text-on-dark-muted: #D8D2C7;
+  --accent-gold: #B68D40;
+  --accent-gold-hover: #9A7430;
+  --border-subtle: rgba(28, 52, 36, 0.14);
+  --shadow-soft: 0 12px 32px rgba(28, 52, 36, 0.08);
+  --shadow-strong: 0 20px 48px rgba(15, 23, 18, 0.18);
+  --font-display: "Georgia", "Times New Roman", serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --header-height: 76px;
+  --container-max: 1280px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-primary: #0F1712;
+    --bg-surface: #16221B;
+    --bg-surface-elevated: #1D2D24;
+    --bg-glass: rgba(15, 23, 18, 0.82);
+    --bg-hero-overlay: rgba(10, 16, 12, 0.54);
+    --text-primary: #F5EFE6;
+    --text-muted: #A7B5AA;
+    --accent-gold: #D4A853;
+    --accent-gold-hover: #E3BC6E;
+    --border-subtle: rgba(245, 239, 230, 0.14);
+    --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.32);
+    --shadow-strong: 0 20px 48px rgba(0, 0, 0, 0.48);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-primary: #0F1712;
+  --bg-surface: #16221B;
+  --bg-surface-elevated: #1D2D24;
+  --bg-glass: rgba(15, 23, 18, 0.82);
+  --bg-hero-overlay: rgba(10, 16, 12, 0.54);
+  --text-primary: #F5EFE6;
+  --text-muted: #A7B5AA;
+  --accent-gold: #D4A853;
+  --accent-gold-hover: #E3BC6E;
+  --border-subtle: rgba(245, 239, 230, 0.14);
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.32);
+  --shadow-strong: 0 20px 48px rgba(0, 0, 0, 0.48);
+}
