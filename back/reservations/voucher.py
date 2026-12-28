@@ -105,7 +105,7 @@ def build_booking_voucher_pdf(reservation: Reservation) -> bytes:
     )
 
     # Branded Dark Forest Green Header Banner with Logo
-    logo_path = Path(settings.PROJECT_ROOT) / "front" / "static" / "img" / "logo" / "logo-ref.jpg"
+    logo_path = Path(settings.PROJECT_ROOT) / "front" / "static" / "img" / "logo" / "logo-ref.png"
     header_text = [
         Paragraph("GLINNA PRZY PUSZCZY BUKOWEJ", header_title_style),
         Paragraph("VOUCHER POTWIERDZENIA REZERWACJI", header_sub_style),
