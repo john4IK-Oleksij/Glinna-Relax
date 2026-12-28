@@ -136,11 +136,29 @@ class BookingPageView(View):
             return render(request, self.template_name, self._context(str(exc)), status=400)
 
         request.session.pop("pending_booking", None)
+        from .mailer import enqueue_reservation_email, process_pending_emails
+
+        enqueue_reservation_email(
+            reservation=reservation,
+            recipient_email=reservation.guest_email,
+            subject=f"Wstępne potwierdzenie rezerwacji {reservation.reference_code} — Glinna",
+            body=(
+                f"Dzień dobry {reservation.guest_name},\n\n"
+                f"Otrzymaliśmy Twoją rezerwację domku {reservation.cabin.name} "
+                f"({reservation.check_in} -> {reservation.check_out}).\n"
+                f"Status: Oczekuje na potwierdzenie przez managera.\n"
+                f"W załączniku przesyłamy wstępny voucher PDF.\n\n"
+                f"Do zobaczenia w Glinnej przy Puszczy Bukowej!"
+            ),
+            attach_voucher=True,
+        )
+        process_pending_emails(limit=5)
         messages.success(
             request,
-            f"Rezerwacja {reservation.reference_code} została wysłana (status: Oczekuje).",
+            f"Rezerwacja {reservation.reference_code} została wysłana i oczekuje na "
+            "potwierdzenie przez managera. Sprawdź swoją skrzynkę email!",
         )
-        return redirect("reservations:detail", public_id=reservation.public_id)
+        return redirect("catalog:home")
 
 
 class ReservationDetailView(LoginRequiredMixin, DetailView):

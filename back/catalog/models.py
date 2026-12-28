@@ -46,6 +46,8 @@ class Cabin(models.Model):
 
     class Meta:
         ordering = ["sort_order", "name"]
+        verbose_name = "Domek"
+        verbose_name_plural = "Domki"
         constraints = [
             models.CheckConstraint(
                 condition=Q(base_price_per_night__gt=Decimal("0.00")),
@@ -69,6 +71,8 @@ class CabinImage(models.Model):
 
     class Meta:
         ordering = ["sort_order", "id"]
+        verbose_name = "Slajd Hero"
+        verbose_name_plural = "Slajdy Hero"
 
     def __str__(self) -> str:
         return f"{self.cabin.name} — #{self.pk}"
@@ -105,6 +109,8 @@ class Addon(models.Model):
 
     class Meta:
         ordering = ["name"]
+        verbose_name = "Dodatek"
+        verbose_name_plural = "Dodatki"
         constraints = [
             models.CheckConstraint(
                 condition=Q(price__gte=Decimal("0.00")),
@@ -172,6 +178,8 @@ class Attraction(models.Model):
 
     class Meta:
         ordering = ["sort_order", "section_number"]
+        verbose_name = "Atrakcja"
+        verbose_name_plural = "Atrakcje"
 
     def __str__(self) -> str:
         return f"{self.section_number} — {self.title}"
@@ -187,6 +195,8 @@ class HeroSlide(models.Model):
 
     class Meta:
         ordering = ["sort_order", "id"]
+        verbose_name = "Slajd Hero"
+        verbose_name_plural = "Slajdy Hero"
 
     def __str__(self) -> str:
         return self.alt_text

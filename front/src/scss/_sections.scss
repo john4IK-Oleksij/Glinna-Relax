@@ -375,6 +375,12 @@
     box-shadow: var(--shadow-strong);
     font-size: 14px;
     line-height: 1.45;
+
+    &--success {
+      background-color: #174B46;
+      color: #F5EFE6;
+      border-color: #80B8A0;
+    }
   }
 
   &__close {

@@ -96,6 +96,8 @@ class Reservation(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        verbose_name = "Rezerwacja"
+        verbose_name_plural = "Rezerwacje"
         constraints = [
             models.CheckConstraint(
                 condition=Q(check_out__gt=F("check_in")),
@@ -142,6 +144,8 @@ class EmailOutbox(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        verbose_name = "Kolejka email"
+        verbose_name_plural = "Kolejka email"
 
     def __str__(self) -> str:
         return f"[{self.status}] {self.recipient_email}: {self.subject}"

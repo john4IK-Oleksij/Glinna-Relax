@@ -12,7 +12,7 @@
   {% if messages %}
     <div class="glinna-toasts" role="status" aria-live="polite" data-toasts>
       {% for message in messages %}
-        <div class="glinna-toasts__item">
+        <div class="glinna-toasts__item{% if 'success' in message.tags %} glinna-toasts__item--success{% endif %}">
           <span>{{ message }}</span>
           <button type="button" class="glinna-toasts__close" aria-label="Zamknij" onclick="this.parentElement.remove()">&times;</button>
         </div>

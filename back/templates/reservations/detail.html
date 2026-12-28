@@ -3,6 +3,7 @@
 {% block content %}
 <main class="glinna-detail">
   <div class="glinna-container">
+    <a href="{% url 'catalog:home' %}" class="glinna-detail__back">&larr; Wróć na stronę główną</a>
     <h1 class="glinna-detail__title">Rezerwacja {{ reservation.reference_code }}</h1>
     <p class="glinna-detail__lead">
       Domek: {{ reservation.cabin.name }} | {{ reservation.check_in }} &rarr; {{ reservation.check_out }} |

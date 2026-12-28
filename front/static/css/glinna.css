@@ -1009,6 +1009,11 @@
   font-size: 14px;
   line-height: 1.45;
 }
+.glinna-toasts__item--success {
+  background-color: #174B46;
+  color: #F5EFE6;
+  border-color: #80B8A0;
+}
 .glinna-toasts__close {
   border: 0;
   background: transparent;

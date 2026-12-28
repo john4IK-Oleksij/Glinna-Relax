@@ -256,4 +256,10 @@
       if (toast) toast.remove();
     });
   });
+  // 9. Auto-dismiss toast banners after 10 seconds
+  document.querySelectorAll("[data-toasts] .glinna-toasts__item").forEach((toast) => {
+    window.setTimeout(() => {
+      toast.remove();
+    }, 10000);
+  });
 })();
