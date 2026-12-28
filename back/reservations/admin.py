@@ -83,3 +83,9 @@ class EmailOutboxAdmin(admin.ModelAdmin):
     list_filter = ("status", "attach_voucher")
     search_fields = ("recipient_email", "subject")
     readonly_fields = ("created_at", "sent_at")
+    actions = ["send_pending_now"]
+
+    @admin.action(description="Wyślij oczekujące emaile teraz (Brevo)")
+    def send_pending_now(self, request: HttpRequest, queryset: Any) -> None:
+        sent = process_pending_emails(limit=50)
+        self.message_user(request, f"Wysłano {sent} email(i) przez Brevo.")

@@ -203,16 +203,16 @@ def confirm_reservation(reservation_id: int) -> Reservation:
 
 @transaction.atomic
 def cancel_reservation(reservation_id: int) -> Reservation:
-    """Cancels a reservation and enqueues a cancellation notice."""
-    from .mailer import enqueue_reservation_email
+    """Cancels a reservation and immediately dispatches a cancellation notice via Brevo."""
+    from .mailer import enqueue_reservation_email, process_pending_emails
 
     res = Reservation.objects.select_for_update().select_related("cabin").get(pk=reservation_id)
     res.status = Reservation.Status.CANCELLED
     res.expires_at = None
     res.save(update_fields=["status", "expires_at", "updated_at"])
 
-    transaction.on_commit(
-        lambda: enqueue_reservation_email(
+    def _enqueue_and_send() -> None:
+        enqueue_reservation_email(
             reservation=res,
             recipient_email=res.guest_email,
             subject=f"Anulowanie rezerwacji {res.reference_code} — Glinna",
@@ -222,7 +222,9 @@ def cancel_reservation(reservation_id: int) -> Reservation:
             ),
             attach_voucher=False,
         )
-    )
+        process_pending_emails(limit=5)
+
+    transaction.on_commit(_enqueue_and_send)
     return res
 
 
