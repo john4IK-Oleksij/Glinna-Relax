@@ -9,6 +9,16 @@
   <link rel="stylesheet" href="{% static 'css/glinna.css' %}">
 </head>
 <body class="glinna-body">
+  {% if messages %}
+    <div class="glinna-toasts" role="status" aria-live="polite" data-toasts>
+      {% for message in messages %}
+        <div class="glinna-toasts__item">
+          <span>{{ message }}</span>
+          <button type="button" class="glinna-toasts__close" aria-label="Zamknij" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
   {% block content %}{% endblock %}
   <script src="{% static 'js/glinna.js' %}" defer></script>
 </body>

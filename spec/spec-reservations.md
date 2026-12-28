@@ -13,12 +13,12 @@ The territory map asset (reference satellite & hand-drawn sketch archived in `sp
    * Lightweight JSON endpoint (`GET /api/availability/?check_in=YYYY-MM-DD&check_out=YYYY-MM-DD`) returns each active cabin's status (`available` / `occupied`) and applicable add-ons.
    * Guest can click an available cabin directly on the **territory map** OR pick it from a **manual dropdown/list**.
    * Selecting a cabin dynamically enables/disables cabin-specific add-ons (e.g., private `Balia` is selectable only for cabins with `has_private_balia=True`; shared `Sauna` / `Kajaki` are selectable for all cabins).
-2. **Owner / Manager Mode (`/owner/` portal):**
-   * Views the same interactive territory map for any selected date range.
-   * Can create **manual bookings** (e.g., for phone guests) or **block dates** (`BLOCKED_BY_OWNER`) directly on a cabin.
-   * Can confirm or cancel `PENDING` reservations in one click.
-3. **Superadmin Mode (`/backstage/`):**
-   * Full read/write access to reservations and a dedicated territory map overview inside `/backstage/`.
+2. **Manager Mode (`/manager/` cabinet):**
+   * Views the interactive territory map and calendar of free & occupied cabins for any selected date range.
+   * Can create **manual phone bookings**, **edit occupied bookings** for guest needs, **block dates** (`BLOCKED_BY_MANAGER`), and change reservation statuses (`PENDING`, `CONFIRMED`, `COMPLETED`, `CANCELLED`).
+   * Can view a **read-only** list of guests who made bookings (to see who is on the territory / who booked), without permission to edit guest personal data, change roles, or block themselves.
+3. **Admin / Tech-Admin Mode (`/backstage/`):**
+   * Full read/write access to reservations, territory map overview, `EmailOutbox`, technical logs, and role assignment.
 
 ---
 

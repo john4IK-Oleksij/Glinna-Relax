@@ -25,11 +25,12 @@ class Reservation(models.Model):
     """Cabin reservation with UUID public_id, lifecycle states, and add-ons."""
 
     class Status(models.TextChoices):
-        PENDING = "pending", "Oczekuje na potwierdzenie"
-        CONFIRMED = "confirmed", "Potwierdzona"
-        CANCELLED = "cancelled", "Anulowana"
+        PENDING = "pending", "Oczekuje"
+        CONFIRMED = "confirmed", "Potwierdzono"
+        COMPLETED = "completed", "Zrealizowano"
+        CANCELLED = "cancelled", "Anulowano"
         EXPIRED = "expired", "Wygasła"
-        BLOCKED_BY_OWNER = "blocked_by_owner", "Zablokowana przez właściciela"
+        BLOCKED_BY_OWNER = "blocked_by_owner", "Zablokowana przez managera"
 
     class PaymentStatus(models.TextChoices):
         UNPAID = "unpaid", "Nieopłacona"

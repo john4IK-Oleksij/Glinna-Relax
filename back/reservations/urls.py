@@ -9,6 +9,7 @@ from .views import (
     ReservationVoucherView,
     StartDepositCheckoutView,
     StripeWebhookView,
+    UserCancelReservationView,
 )
 
 app_name = "reservations"
@@ -20,6 +21,11 @@ urlpatterns = [
         "account/reservations/<uuid:public_id>/",
         ReservationDetailView.as_view(),
         name="detail",
+    ),
+    path(
+        "account/reservations/<uuid:public_id>/cancel/",
+        UserCancelReservationView.as_view(),
+        name="user_cancel",
     ),
     path(
         "account/reservations/<uuid:public_id>/voucher/",

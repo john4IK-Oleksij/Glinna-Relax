@@ -1,30 +1,46 @@
-# 🔐 SPECS: Roles, RBAC & Account Access (`spec-roles-rbac.md`)
+# 🔐 SPECS: Roles, RBAC, Cabinets & Post-Login Routing (`spec-roles-rbac.md`)
 
 ---
 
-## 1. Four-Actor Model
+## 1. Three Authenticated Roles (+ Anonymous Visitor)
 
-| Role | Access Level | Capabilities |
-| :--- | :--- | :--- |
-| **1. Anonymous Visitor** | Public | Browse landing page, sticky sections `01–04`, detail pages, seasonal prices, Instagram feed, territory map availability (read-only), contact info. |
-| **2. Guest (`GUEST`)** | `/account/` | Register & login (Google Password Manager friendly), book cabins + add-ons, view own reservation history, download own PDF Vouchers, cancel own pending/eligible reservations, GDPR account deletion (anonymization preserving financial records). |
-| **3. Owner / Manager (`OWNER`)** | `/owner/` | Dedicated Owner Portal (never needs raw Django admin): view interactive territory map, confirm/cancel reservations, create manual phone bookings, block dates, manage dynamic `Cabin`, `Addon`, `SeasonPrice`, `Attraction`, and `HeroSlide` content. |
-| **4. Superadmin (`SUPERADMIN`)** | `/backstage/` | Technical administrator (developer only). Created strictly via `createsuperuser`. Full Django admin access at non-standard `/backstage/` URL, including territory map overview, `EmailOutbox` monitoring, and system audit. |
+Role assignment is performed exclusively by `ADMIN` via Django `/backstage/`. Neither `USER` nor `MANAGER` can elevate, demote, or assign roles.
+
+| Role | Internal Code | Header Display | Post-Login Redirect | Capabilities |
+| :--- | :--- | :--- | :--- | :--- |
+| **Anonymous Visitor** | — | `Zaloguj / Rejestracja` | — | Browse public site, pricing, Instagram feed, territory map availability (read-only), register or log in. |
+| **User** | `user` *(default)* | **`<First Name>`** *(e.g. `Petro`, no role word)* | Home page (`/`) | Own cabinet (`/account/`): active bookings + full history (`Oczekuje`, `Potwierdzono`, `Zrealizowano`, `Anulowano`), cancel own booking, download PDF Voucher (also sent to registration email on confirmation), view login/profile details, **change password**, GDPR account deletion (`RODO`). |
+| **Manager** | `manager` | **`Manager <First Name>`** *(e.g. `Manager Marina`)* | Home page (`/`) | Manager cabinet (`/manager/`): view interactive territory map & calendar of free/occupied cabins, create & confirm phone bookings, edit occupied bookings for guest needs, block dates, change booking statuses (`PENDING`, `CONFIRMED`, `COMPLETED`, `CANCELLED`, `BLOCKED`). **Read-only** view of guests who made bookings (who is on the territory / who booked) — cannot edit guest personal data, cannot assign/change roles, cannot block/deactivate self. |
+| **Admin (Tech-Admin)** | `admin` (`is_superuser`) | **`Backstage`** | `/backstage/` | Everything `MANAGER` can do + role assignment in `/backstage/` + technical diagnostics, `EmailOutbox` monitoring, error logs, and full two-way navigation (`/backstage/` ⇄ `/`). |
 
 ---
 
-## 2. Authorization & Anti-IDOR Rules
+## 2. Registration, Login & Navigation Rules
 
-1. **Non-standard admin path:** Django Admin is mounted at `/backstage/` (never `/admin/`). Only `is_superuser=True` (`SUPERADMIN`) can access `/backstage/`.
-2. **Object-level ownership checks (IDOR/BOLA prevention):**
-   * Every `/account/reservations/<public_id>/` and `/voucher/` view filters strictly by `guest=request.user` (unless `request.user` is `OWNER` or `SUPERADMIN`).
-   * Direct URL guessing with another guest's `public_id` must return `404` or `403`.
-3. **Mass Assignment protection:**
-   * Registration and profile forms explicitly whitelist editable fields (`first_name`, `last_name`, `email`, `phone`). `role`, `is_staff`, `is_superuser`, `is_active` are never bindable from user input.
-4. **Logout safety:** Logout is strictly `POST`-only with CSRF protection.
-5. **Login rate limiting:** Brute-force protection on `/accounts/login/` and `/backstage/login/`.
-6. **Role-aware Header & Post-Login Routing:**
-   * `Anonymous` ➔ `Zaloguj` (`/accounts/login/`)
-   * `Guest` ➔ `Moje Konto` (`/account/`)
-   * `Owner` ➔ `Panel Właściciela` (`/owner/`)
-   * `Superadmin` ➔ `Backstage` (`/backstage/`)
+1. **No `"Gość"` / `"Owner"` / `"Guest"` labels in UI:** Use neutral terms (`Zaloguj się`, `Rejestracja`, `<First Name>`, `Manager <First Name>`, `Backstage`).
+2. **Visible Registration Link:** `/accounts/login/` always includes a clear link/button to `/accounts/register/`, and `/accounts/register/` links back to `/accounts/login/`.
+3. **Post-Registration Flow:** Register ➔ browser/Google Password Manager offers to save credentials ➔ redirect to **Home page (`/`)** with `<First Name>` displayed in the sticky header.
+4. **Two-Way Admin Navigation:** Logging in as `ADMIN` (via `/accounts/login/` or `/backstage/login/`) redirects directly to `/backstage/`. From `/backstage/`, `"Pokaż stronę"` opens `/` where the header shows **`Backstage`** linking back to `/backstage/`.
+
+---
+
+## 3. Security & Anti-IDOR Rules
+
+1. **Non-standard admin path:** Django Admin is mounted strictly at `/backstage/` (never `/admin/`). Only `is_superuser=True` (`ADMIN`) can access `/backstage/`.
+2. **Object-level ownership (IDOR/BOLA prevention):**
+   * `/account/reservations/<public_id>/`, `/voucher/`, and `/cancel/` strictly filter by `guest=request.user` (unless `MANAGER` or `ADMIN`).
+   * Direct access to another user's reservation returns `404`.
+3. **Manager boundaries:**
+   * `MANAGER` can read booking-guest contact info (`guest_name`, `guest_email`, `guest_phone`, dates) but has **zero write access** to `User` / `UserProfile` records or roles.
+   * `MANAGER` cannot block, deactivate, or delete their own account.
+4. **Mass Assignment protection:** Registration and profile forms explicitly whitelist editable fields; `role`, `is_staff`, `is_superuser`, `is_active` are never bindable from user input.
+5. **Logout, Password Change & 15-min OTP Reset:**
+   * Logout is strictly `POST`-only with CSRF.
+   * Password change uses Django's `PasswordChangeView`.
+   * Forgot Password uses a **6-digit single-use OTP** sent via email (`EmailOutbox`), valid for **15 minutes**, stored hashed in DB.
+6. **Session Lifetime (8 Hours):** `SESSION_COOKIE_AGE = 28800` (8 hours) for `USER`, `MANAGER`, and `ADMIN` — expired sessions redirect to login.
+7. **User Self-Cancellation & Popup Communication:**
+   * `PENDING` (`Oczekuje`): user can cancel anytime.
+   * `CONFIRMED` (`Potwierdzono`): user can cancel only up to **48 hours** before `check_in`; otherwise a popup banner directs them to contact the Manager.
+   * All user feedback is rendered via sleek dismissible **popup/toast banners** (never native `alert()`).
+   * Header unauthenticated CTA: **`Login / Sign up`**. Unauthenticated booking saves draft dates/cabin in session and restores them after login/registration.
