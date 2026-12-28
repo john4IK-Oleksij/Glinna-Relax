@@ -1023,6 +1023,53 @@
   cursor: pointer;
 }
 
+.glinna-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.glinna-modal[hidden] {
+  display: none;
+}
+.glinna-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 18, 0.72);
+  backdrop-filter: blur(6px);
+}
+.glinna-modal__card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--accent-gold);
+  box-shadow: var(--shadow-strong);
+}
+.glinna-modal__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+.glinna-modal__text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+.glinna-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
 .glinna-footer {
   padding: 40px 0;
   border-top: 1px solid var(--border-subtle);

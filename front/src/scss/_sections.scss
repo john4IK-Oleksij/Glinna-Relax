@@ -393,6 +393,59 @@
   }
 }
 
+.glinna-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(15, 23, 18, 0.72);
+    backdrop-filter: blur(6px);
+  }
+
+  &__card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 460px;
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface-elevated);
+    border: 1px solid var(--accent-gold);
+    box-shadow: var(--shadow-strong);
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+  }
+
+  &__text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+}
+
 .glinna-footer {
   padding: 40px 0;
   border-top: 1px solid var(--border-subtle);

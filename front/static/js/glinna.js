@@ -262,4 +262,43 @@
       toast.remove();
     }, 10000);
   });
+
+  // 10. Custom Confirmation Modal for destructive actions (GDPR delete, cancel reservation)
+  const modal = document.querySelector("[data-confirm-modal]");
+  if (modal) {
+    const titleEl = modal.querySelector("[data-confirm-title]");
+    const textEl = modal.querySelector("[data-confirm-text]");
+    const okBtn = modal.querySelector("[data-confirm-ok]");
+    let pendingForm = null;
+
+    const closeModal = () => {
+      modal.hidden = true;
+      pendingForm = null;
+    };
+
+    modal.querySelectorAll("[data-confirm-cancel]").forEach((el) => {
+      el.addEventListener("click", closeModal);
+    });
+
+    if (okBtn) {
+      okBtn.addEventListener("click", () => {
+        if (pendingForm) {
+          const formToSubmit = pendingForm;
+          pendingForm = null;
+          modal.hidden = true;
+          formToSubmit.submit();
+        }
+      });
+    }
+
+    document.querySelectorAll("form[data-confirm-message]").forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        pendingForm = form;
+        if (titleEl) titleEl.textContent = form.getAttribute("data-confirm-title") || "Potwierdź działanie";
+        if (textEl) textEl.textContent = form.getAttribute("data-confirm-message") || "";
+        modal.hidden = false;
+      });
+    });
+  }
 })();

@@ -43,4 +43,5 @@ Role assignment is performed exclusively by `ADMIN` via Django `/backstage/`. Ne
    * `PENDING` (`Oczekuje`): user can cancel anytime.
    * `CONFIRMED` (`Potwierdzono`): user can cancel only up to **48 hours** before `check_in`; otherwise a popup banner directs them to contact the Manager.
    * All user feedback is rendered via sleek dismissible **popup/toast banners** (never native `alert()`).
+   * **Mandatory Custom Confirmation Modal (No Silent Deletes):** Every destructive action (`Usuń konto (RODO)`, `Anuluj rezerwację`) MUST require explicit confirmation in a custom glassmorphic modal dialog warning the user about data/history loss (never native `confirm()`).
    * Header unauthenticated CTA: **`Login / Sign up`**. Unauthenticated booking saves draft dates/cabin in session and restores them after login/registration.

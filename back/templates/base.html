@@ -20,6 +20,17 @@
     </div>
   {% endif %}
   {% block content %}{% endblock %}
+  <div class="glinna-modal" data-confirm-modal hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="glinna-modal__backdrop" data-confirm-cancel></div>
+    <div class="glinna-modal__card">
+      <h2 class="glinna-modal__title" id="confirm-modal-title" data-confirm-title>Potwierdź działanie</h2>
+      <p class="glinna-modal__text" data-confirm-text></p>
+      <div class="glinna-modal__actions">
+        <button type="button" class="glinna-btn glinna-btn--ghost glinna-btn--sm" data-confirm-cancel>Wróć</button>
+        <button type="button" class="glinna-btn glinna-btn--primary glinna-btn--sm" data-confirm-ok>Potwierdź</button>
+      </div>
+    </div>
+  </div>
   <script src="{% static 'js/glinna.js' %}" defer></script>
 </body>
 </html>

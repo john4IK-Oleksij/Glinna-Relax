@@ -26,7 +26,7 @@
               </form>
             {% endif %}
             {% if res.status == "pending" or res.status == "confirmed" %}
-              <form method="post" action="{% url 'reservations:owner_cancel' res.public_id %}">
+              <form method="post" action="{% url 'reservations:owner_cancel' res.public_id %}" data-confirm-title="Anulować rezerwację {{ res.reference_code }}?" data-confirm-message="Czy na pewno chcesz anulować rezerwację gościa {{ res.guest_name }}? Termin zostanie zwolniony, a gość otrzyma powiadomienie email.">
                 {% csrf_token %}
                 <button type="submit" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Anuluj</button>
               </form>
