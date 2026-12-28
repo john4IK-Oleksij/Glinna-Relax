@@ -28,6 +28,7 @@
         Jeszcze nie zarejestrowany? <a href="{% url 'accounts:register' %}" class="glinna-contact__link">Utwórz konto</a>
       </p>
       {% if form.errors %}
+        <p class="glinna-form__status" role="alert">Nieprawidłowy login lub hasło. Spróbuj ponownie.</p>
         <p class="glinna-auth__subtitle">
           <a href="{% url 'accounts:otp_request' %}" class="glinna-contact__link">Zapomniałeś hasła? (kod jednorazowy 15 min)</a>
         </p>
