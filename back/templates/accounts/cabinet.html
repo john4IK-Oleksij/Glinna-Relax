@@ -1,22 +1,51 @@
 {% extends "base.html" %}
-{% block title %}Moje Konto — Glinna{% endblock %}
+{% block title %}Moje Konto — Glinna przy Puszczy Bukowej{% endblock %}
 {% block content %}
 <main class="glinna-detail">
   <div class="glinna-container">
-    <h1 class="glinna-detail__title">Konto Gościa</h1>
-    <form class="glinna-form" method="post" action="">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit" class="glinna-btn glinna-btn--primary">Zapisz dane</button>
-    </form>
-    <form method="post" action="{% url 'accounts:logout' %}">
-      {% csrf_token %}
-      <button type="submit" class="glinna-btn glinna-btn--ghost">Wyloguj</button>
-    </form>
-    <form method="post" action="{% url 'accounts:gdpr_delete' %}">
-      {% csrf_token %}
-      <button type="submit" class="glinna-btn glinna-btn--ghost">Usuń konto (RODO)</button>
-    </form>
+    <a href="{% url 'catalog:home' %}" class="glinna-detail__back">&larr; Strona główna</a>
+    <h1 class="glinna-detail__title">{{ user.profile.display_label }}</h1>
+
+    <section class="glinna-section">
+      <h2 class="glinna-section__title">Moje rezerwacje i historia</h2>
+      <div class="glinna-detail__cards">
+        {% for res in reservations %}
+          <article class="glinna-detail__card">
+            <h3 class="glinna-detail__card-title">{{ res.reference_code }} — {{ res.cabin.name }}</h3>
+            <p class="glinna-detail__card-text">
+              Termin: {{ res.check_in }} &rarr; {{ res.check_out }}<br>
+              Status: <strong>{{ res.get_status_display }}</strong><br>
+              Kwota: {{ res.total_price }} PLN
+            </p>
+            {% if res.status == "confirmed" or res.status == "completed" %}
+              <a href="{% url 'reservations:voucher' res.public_id %}" class="glinna-btn glinna-btn--primary glinna-btn--sm">Pobierz voucher PDF</a>
+            {% endif %}
+            {% if res.status == "pending" or res.status == "confirmed" %}
+              <form method="post" action="{% url 'reservations:user_cancel' res.public_id %}">
+                {% csrf_token %}
+                <button type="submit" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Anuluj rezerwację</button>
+              </form>
+            {% endif %}
+          </article>
+        {% empty %}
+          <p class="glinna-detail__card-text">Nie masz jeszcze żadnych rezerwacji.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="glinna-section">
+      <h2 class="glinna-section__title">Dane logowania i profil</h2>
+      <form class="glinna-form" method="post" action="">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="glinna-btn glinna-btn--primary">Zapisz dane</button>
+      </form>
+      <a href="{% url 'accounts:password_change' %}" class="glinna-btn glinna-btn--ghost">Zmień hasło</a>
+      <form method="post" action="{% url 'accounts:gdpr_delete' %}">
+        {% csrf_token %}
+        <button type="submit" class="glinna-btn glinna-btn--ghost">Usuń konto (RODO)</button>
+      </form>
+    </section>
   </div>
 </main>
 {% endblock %}

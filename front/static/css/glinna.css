@@ -984,6 +984,40 @@
   height: 18px;
 }
 
+.glinna-toasts {
+  position: fixed;
+  top: calc(var(--header-height) + 16px);
+  right: 20px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 420px;
+  width: calc(100% - 40px);
+}
+.glinna-toasts__item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-gold);
+  box-shadow: var(--shadow-strong);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.glinna-toasts__close {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .glinna-footer {
   padding: 40px 0;
   border-top: 1px solid var(--border-subtle);

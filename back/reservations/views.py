@@ -7,6 +7,7 @@ from typing import Any
 
 import stripe
 from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
@@ -30,6 +31,7 @@ from .services import (
     CabinUnavailableError,
     InvalidReservationError,
     cancel_reservation,
+    cancel_reservation_by_user,
     confirm_reservation,
     create_reservation,
     has_overlapping_reservation,
@@ -82,9 +84,24 @@ class BookingPageView(View):
         }
 
     def get(self, request: HttpRequest) -> HttpResponse:
-        return render(request, self.template_name, self._context())
+        ctx = self._context()
+        ctx["draft"] = request.session.get("pending_booking", {})
+        return render(request, self.template_name, ctx)
 
     def post(self, request: HttpRequest) -> HttpResponse:
+        if not request.user.is_authenticated:
+            request.session["pending_booking"] = {
+                "cabin": request.POST.get("cabin", ""),
+                "check_in": request.POST.get("check_in", ""),
+                "check_out": request.POST.get("check_out", ""),
+                "guests_count": request.POST.get("guests_count", "2"),
+            }
+            messages.info(
+                request,
+                "Aby potwierdzić rezerwację, zaloguj się lub utwórz konto.",
+            )
+            return redirect("accounts:login")
+
         try:
             cabin_id = int(request.POST.get("cabin", "0"))
             guests_count = int(request.POST.get("guests_count", "2"))
@@ -105,25 +122,25 @@ class BookingPageView(View):
                 check_in=check_in,
                 check_out=check_out,
                 guests_count=guests_count,
-                guest_name=request.POST.get("guest_name", "").strip(),
-                guest_email=request.POST.get("guest_email", "").strip(),
+                guest_name=request.POST.get("guest_name", "").strip()
+                or request.user.get_full_name()
+                or request.user.username,
+                guest_email=request.POST.get("guest_email", "").strip() or request.user.email,
                 guest_phone=request.POST.get("guest_phone", "").strip(),
                 addon_ids=addon_ids,
-                guest=request.user if request.user.is_authenticated else None,
+                guest=request.user,
             )
         except CabinUnavailableError as exc:
             return render(request, self.template_name, self._context(str(exc)), status=409)
         except InvalidReservationError as exc:
             return render(request, self.template_name, self._context(str(exc)), status=400)
 
-        if request.user.is_authenticated:
-            return redirect("reservations:detail", public_id=reservation.public_id)
-        return render(
+        request.session.pop("pending_booking", None)
+        messages.success(
             request,
-            "reservations/detail.html",
-            {"reservation": reservation},
-            status=201,
+            f"Rezerwacja {reservation.reference_code} została wysłana (status: Oczekuje).",
         )
+        return redirect("reservations:detail", public_id=reservation.public_id)
 
 
 class ReservationDetailView(LoginRequiredMixin, DetailView):
@@ -162,6 +179,24 @@ class ReservationVoucherView(LoginRequiredMixin, View):
             f'attachment; filename="voucher-{reservation.reference_code}.pdf"'
         )
         return response
+
+
+class UserCancelReservationView(LoginRequiredMixin, View):
+    """POST-only user self-cancellation (PENDING anytime, CONFIRMED >48h before check_in)."""
+
+    http_method_names = ["post"]
+
+    def post(self, request: HttpRequest, public_id: Any) -> HttpResponse:
+        try:
+            res = Reservation.objects.get(public_id=public_id, guest=request.user)
+        except Reservation.DoesNotExist as exc:
+            raise Http404("Rezerwacja nie została znaleziona.") from exc
+        try:
+            cancel_reservation_by_user(res.pk, request.user.pk)
+            messages.success(request, f"Rezerwacja {res.reference_code} została anulowana.")
+        except InvalidReservationError as exc:
+            messages.error(request, str(exc))
+        return redirect("accounts:cabinet")
 
 
 class OwnerConfirmReservationView(OwnerRequiredMixin, View):

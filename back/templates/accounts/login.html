@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Logowanie — Glinna przy Puszczy Bukowej{% endblock %}
+{% block title %}Login / Sign up — Glinna przy Puszczy Bukowej{% endblock %}
 {% block content %}
 <main class="glinna-auth">
   <div class="glinna-auth__box">
-    <h1 class="glinna-auth__title">Konto Gościa</h1>
-    <p class="glinna-auth__subtitle">Zaloguj się, aby zarządzać rezerwacjami.</p>
+    <h1 class="glinna-auth__title">Zaloguj się</h1>
+    <p class="glinna-auth__subtitle">Zaloguj się, aby zarządzać swoimi rezerwacjami i pobrać voucher PDF.</p>
     <form class="glinna-form" method="post" action="">
       {% csrf_token %}
       <div class="glinna-form__group">
@@ -24,6 +24,14 @@
         </div>
       </div>
       <button type="submit" class="glinna-btn glinna-btn--primary">Zaloguj się</button>
+      <p class="glinna-auth__subtitle">
+        Jeszcze nie zarejestrowany? <a href="{% url 'accounts:register' %}" class="glinna-contact__link">Utwórz konto</a>
+      </p>
+      {% if form.errors %}
+        <p class="glinna-auth__subtitle">
+          <a href="{% url 'accounts:otp_request' %}" class="glinna-contact__link">Zapomniałeś hasła? (kod jednorazowy 15 min)</a>
+        </p>
+      {% endif %}
     </form>
   </div>
 </main>

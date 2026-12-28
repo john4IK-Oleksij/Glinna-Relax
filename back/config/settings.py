@@ -115,17 +115,29 @@ STRIPE_PUBLIC_KEY = os.environ.get("STRIPE_PUBLIC_KEY", "")
 STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY", "")
 STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
 
+# Brevo HTTPS Transactional Email (free 300/day, works on Railway without SMTP port blocks)
+BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "")
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "kontakt@glinna-relax.pl")
+EMAIL_BACKEND = os.environ.get(
+    "DJANGO_EMAIL_BACKEND",
+    "django.core.mail.backends.console.EmailBackend",
+)
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 CSRF_FAILURE_VIEW = "config.errors.custom_csrf_failure"
 LOGIN_URL = "/accounts/login/"
-LOGIN_REDIRECT_URL = "/account/"
+LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
+SESSION_COOKIE_AGE = 8 * 3600  # 8 hours session lifetime for all roles
+SESSION_SAVE_EVERY_REQUEST = False
 
 # Production security hardening
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     CSRF_TRUSTED_ORIGINS = [
-        f"https://{host.lstrip('.')}" for host in ALLOWED_HOSTS if host not in {"127.0.0.1", "localhost"}
+        f"https://{host.lstrip('.')}"
+        for host in ALLOWED_HOSTS
+        if host not in {"127.0.0.1", "localhost"}
     ]
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SECURE = True

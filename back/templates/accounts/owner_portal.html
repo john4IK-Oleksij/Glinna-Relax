@@ -1,10 +1,42 @@
 {% extends "base.html" %}
-{% block title %}Panel Właściciela — Glinna{% endblock %}
+{% block title %}Panel Managera — Glinna przy Puszczy Bukowej{% endblock %}
 {% block content %}
 <main class="glinna-detail">
   <div class="glinna-container">
-    <h1 class="glinna-detail__title">Panel Właściciela</h1>
-    <p class="glinna-detail__lead">Zarządzanie rezerwacjami i mapą terenu (Faza 4–5).</p>
+    <a href="{% url 'catalog:home' %}" class="glinna-detail__back">&larr; Strona główna</a>
+    <h1 class="glinna-detail__title">{{ user.profile.display_label }}</h1>
+    <p class="glinna-detail__lead">Zarządzanie rezerwacjami, mapa terenu oraz podgląd gości (tylko do odczytu).</p>
+    <a href="{% url 'reservations:booking' %}" class="glinna-btn glinna-btn--primary">Mapa terenu / Dodaj rezerwację telefoniczną</a>
+
+    <section class="glinna-section">
+      <h2 class="glinna-section__title">Rezerwacje i goście na terenie</h2>
+      <div class="glinna-detail__cards">
+        {% for res in reservations %}
+          <article class="glinna-detail__card">
+            <h3 class="glinna-detail__card-title">{{ res.reference_code }} — {{ res.cabin.name }}</h3>
+            <p class="glinna-detail__card-text">
+              Gość (tylko odczyt): {{ res.guest_name }} | {{ res.guest_phone }} | {{ res.guest_email }}<br>
+              Termin: {{ res.check_in }} &rarr; {{ res.check_out }}<br>
+              Status: <strong>{{ res.get_status_display }}</strong>
+            </p>
+            {% if res.status == "pending" %}
+              <form method="post" action="{% url 'reservations:owner_confirm' res.public_id %}">
+                {% csrf_token %}
+                <button type="submit" class="glinna-btn glinna-btn--primary glinna-btn--sm">Potwierdź + Voucher</button>
+              </form>
+            {% endif %}
+            {% if res.status == "pending" or res.status == "confirmed" %}
+              <form method="post" action="{% url 'reservations:owner_cancel' res.public_id %}">
+                {% csrf_token %}
+                <button type="submit" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Anuluj</button>
+              </form>
+            {% endif %}
+          </article>
+        {% empty %}
+          <p class="glinna-detail__card-text">Brak rezerwacji w systemie.</p>
+        {% endfor %}
+      </div>
+    </section>
   </div>
 </main>
 {% endblock %}

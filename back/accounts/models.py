@@ -1,27 +1,31 @@
-"""User profile, RBAC roles, and GDPR anonymization for Glinna."""
+"""User profile, 3-role RBAC (USER / MANAGER / ADMIN), GDPR, and 15-min OTP reset."""
 
 from __future__ import annotations
 
+import hashlib
+import secrets
 import uuid
+from datetime import timedelta
 
 from django.conf import settings
 from django.db import models, transaction
+from django.utils import timezone
 
 
 class UserProfile(models.Model):
     """Extends Django User with RBAC role and contact details."""
 
     class Role(models.TextChoices):
-        GUEST = "guest", "Gość"
-        OWNER = "owner", "Właściciel / Manager"
-        SUPERADMIN = "superadmin", "Superadmin"
+        USER = "user", "Użytkownik"
+        MANAGER = "manager", "Manager"
+        ADMIN = "admin", "Admin"
 
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="profile",
     )
-    role = models.CharField(max_length=20, choices=Role.choices, default=Role.GUEST)
+    role = models.CharField(max_length=20, choices=Role.choices, default=Role.USER)
     phone = models.CharField(max_length=30, blank=True)
     is_anonymized = models.BooleanField(default=False)
 
@@ -30,8 +34,27 @@ class UserProfile(models.Model):
         verbose_name_plural = "Profile użytkowników"
 
     @property
+    def is_manager_or_admin(self) -> bool:
+        return self.user.is_superuser or self.role in {self.Role.MANAGER, self.Role.ADMIN}
+
+    @property
     def is_owner_or_admin(self) -> bool:
-        return self.user.is_superuser or self.role in {self.Role.OWNER, self.Role.SUPERADMIN}
+        """Backwards-compatible alias for Manager/Admin permission checks."""
+        return self.is_manager_or_admin
+
+    @property
+    def display_label(self) -> str:
+        name = self.user.first_name.strip() or self.user.username
+        if self.user.is_superuser or self.role == self.Role.ADMIN:
+            return "Backstage"
+        if self.role == self.Role.MANAGER:
+            return f"Manager {name}"
+        return name
+
+    def save(self, *args: object, **kwargs: object) -> None:
+        if self.user.is_superuser and self.role == self.Role.USER:
+            self.role = self.Role.ADMIN
+        super().save(*args, **kwargs)  # type: ignore[arg-type]
 
     @transaction.atomic
     def anonymize_and_deactivate(self) -> None:
@@ -58,10 +81,40 @@ class UserProfile(models.Model):
         self.is_anonymized = True
         self.save(update_fields=["phone", "is_anonymized"])
 
-    def save(self, *args: object, **kwargs: object) -> None:
-        if self.user.is_superuser and self.role == self.Role.GUEST:
-            self.role = self.Role.SUPERADMIN
-        super().save(*args, **kwargs)  # type: ignore[arg-type]
-
     def __str__(self) -> str:
         return f"{self.user.username} ({self.role})"
+
+
+class PasswordResetOTP(models.Model):
+    """Single-use 6-digit password reset OTP valid for 15 minutes (stored hashed)."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="password_reset_otps",
+    )
+    code_hash = models.CharField(max_length=64)
+    expires_at = models.DateTimeField()
+    is_used = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    @staticmethod
+    def hash_code(raw_code: str) -> str:
+        return hashlib.sha256(raw_code.encode("utf-8")).hexdigest()
+
+    @classmethod
+    def issue_for_user(cls, user: object) -> tuple[PasswordResetOTP, str]:
+        """Invalidates older unused OTPs and creates a fresh 15-min 6-digit OTP."""
+        cls.objects.filter(user=user, is_used=False).update(is_used=True)
+        raw_code = f"{secrets.randbelow(1000000):06d}"
+        otp = cls.objects.create(
+            user=user,
+            code_hash=cls.hash_code(raw_code),
+            expires_at=timezone.now() + timedelta(minutes=15),
+        )
+        return otp, raw_code
+
+    def is_valid(self, raw_code: str) -> bool:
+        if self.is_used or timezone.now() > self.expires_at:
+            return False
+        return secrets.compare_digest(self.code_hash, self.hash_code(raw_code.strip()))

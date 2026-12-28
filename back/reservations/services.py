@@ -221,3 +221,21 @@ def cancel_reservation(reservation_id: int) -> Reservation:
         )
     )
     return res
+
+
+def cancel_reservation_by_user(reservation_id: int, user_id: int) -> Reservation:
+    """Allows user self-cancellation: PENDING anytime; CONFIRMED only >48h before check_in."""
+    res = Reservation.objects.select_related("cabin").get(pk=reservation_id, guest_id=user_id)
+    if res.status == Reservation.Status.PENDING:
+        return cancel_reservation(res.pk)
+    if res.status == Reservation.Status.CONFIRMED:
+        check_in_dt = timezone.make_aware(
+            timezone.datetime.combine(res.check_in, timezone.datetime.min.time())
+        )
+        if check_in_dt - timezone.now() < timedelta(hours=48):
+            raise InvalidReservationError(
+                "Rezerwację potwierdzoną można anulować samodzielnie najpóźniej "
+                "48 godzin przed przyjazdem. Skontaktuj się z managerem."
+            )
+        return cancel_reservation(res.pk)
+    raise InvalidReservationError("Tej rezerwacji nie można już anulować.")

@@ -112,8 +112,8 @@ def test_availability_api_and_expire_command_and_idor(client: Client) -> None:
     ephemeral_pw = secrets.token_urlsafe(16)
     guest_a = User.objects.create_user(username="guest_a", password=ephemeral_pw)
     guest_b = User.objects.create_user(username="guest_b", password=ephemeral_pw)
-    UserProfile.objects.create(user=guest_a, role=UserProfile.Role.GUEST)
-    UserProfile.objects.create(user=guest_b, role=UserProfile.Role.GUEST)
+    UserProfile.objects.create(user=guest_a, role=UserProfile.Role.USER)
+    UserProfile.objects.create(user=guest_b, role=UserProfile.Role.USER)
 
     cabin = Cabin.objects.create(
         slug="domek-api",
@@ -169,9 +169,9 @@ def test_owner_confirm_queues_pdf_voucher_email_and_voucher_idor(
     guest = User.objects.create_user(username="voucher_guest", password=ephemeral_pw)
     other = User.objects.create_user(username="voucher_other", password=ephemeral_pw)
     owner = User.objects.create_user(username="voucher_owner", password=ephemeral_pw)
-    UserProfile.objects.create(user=guest, role=UserProfile.Role.GUEST)
-    UserProfile.objects.create(user=other, role=UserProfile.Role.GUEST)
-    UserProfile.objects.create(user=owner, role=UserProfile.Role.OWNER)
+    UserProfile.objects.create(user=guest, role=UserProfile.Role.USER)
+    UserProfile.objects.create(user=other, role=UserProfile.Role.USER)
+    UserProfile.objects.create(user=owner, role=UserProfile.Role.MANAGER)
 
     cabin = Cabin.objects.create(
         slug="domek-voucher",

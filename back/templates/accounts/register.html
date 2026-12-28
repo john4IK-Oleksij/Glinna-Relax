@@ -3,11 +3,15 @@
 {% block content %}
 <main class="glinna-auth">
   <div class="glinna-auth__box">
-    <h1 class="glinna-auth__title">Nowe Konto Gościa</h1>
+    <h1 class="glinna-auth__title">Utwórz konto</h1>
+    <p class="glinna-auth__subtitle">Na podany adres email wyślemy potwierdzenie rezerwacji i voucher PDF.</p>
     <form class="glinna-form" method="post" action="">
       {% csrf_token %}
       {{ form.as_p }}
       <button type="submit" class="glinna-btn glinna-btn--primary">Zarejestruj się</button>
+      <p class="glinna-auth__subtitle">
+        Masz już konto? <a href="{% url 'accounts:login' %}" class="glinna-contact__link">Zaloguj się</a>
+      </p>
     </form>
   </div>
 </main>

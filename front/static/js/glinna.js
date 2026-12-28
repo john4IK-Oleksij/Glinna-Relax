@@ -149,15 +149,18 @@
     }
   }
 
-  // 6. Interactive Territory Map Pin Selection (syncs with cabin dropdown)
+  // 6. Interactive Territory Map Pin Selection (numeric-ready: "1".."15" + legacy slugs)
   const mapPins = Array.from(document.querySelectorAll("[data-map-cabin]"));
   const cabinSelect = document.getElementById("cabin-select");
   if (mapPins.length && cabinSelect) {
+    const normalizePin = (raw) => String(raw || "").replace(/^(pin-cabin-|domek-)/i, "").trim();
+
     const syncPins = (selectedVal) => {
+      const norm = normalizePin(selectedVal);
       mapPins.forEach((pin) => {
         pin.classList.toggle(
           "glinna-territory-map__pin--selected",
-          pin.getAttribute("data-map-cabin") === selectedVal
+          normalizePin(pin.getAttribute("data-map-cabin")) === norm
         );
       });
     };
@@ -165,14 +168,28 @@
     mapPins.forEach((pin) => {
       pin.addEventListener("click", () => {
         const val = pin.getAttribute("data-map-cabin");
-        if (val) {
-          cabinSelect.value = val;
-          syncPins(val);
+        if (!val) return;
+        const norm = normalizePin(val);
+        const matchOpt = Array.from(cabinSelect.options).find((opt) => {
+          const optPin = opt.getAttribute("data-map-pin");
+          return (
+            opt.value === val ||
+            normalizePin(optPin) === norm ||
+            normalizePin(opt.value) === norm
+          );
+        });
+        if (matchOpt) {
+          cabinSelect.value = matchOpt.value;
         }
+        syncPins(norm);
       });
     });
 
-    cabinSelect.addEventListener("change", () => syncPins(cabinSelect.value));
+    cabinSelect.addEventListener("change", () => {
+      const opt = cabinSelect.selectedOptions[0];
+      const pinKey = (opt && opt.getAttribute("data-map-pin")) || cabinSelect.value;
+      syncPins(pinKey);
+    });
   }
 
   // 7. Raw Frontend Form Demo Feedback (replaced by Django POST in Phase 2+)
@@ -230,6 +247,13 @@
       const isHidden = input.type === "password";
       input.type = isHidden ? "text" : "password";
       btn.setAttribute("aria-pressed", String(isHidden));
+    });
+  });
+  // 9. Dismissible popup toast banners
+  document.querySelectorAll("[data-toast-close]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const toast = btn.closest("[data-toast]");
+      if (toast) toast.remove();
     });
   });
 })();
