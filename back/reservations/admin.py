@@ -1,5 +1,10 @@
-from django.contrib import admin
+from typing import Any
 
+from django.contrib import admin
+from django.db import transaction
+from django.http import HttpRequest
+
+from .mailer import enqueue_reservation_email, process_pending_emails
 from .models import EmailOutbox, Reservation
 
 
@@ -19,6 +24,57 @@ class ReservationAdmin(admin.ModelAdmin):
     search_fields = ("reference_code", "guest_name", "guest_email", "guest_phone")
     readonly_fields = ("public_id", "reference_code", "created_at", "updated_at")
     filter_horizontal = ("addons",)
+
+    def save_model(
+        self,
+        request: HttpRequest,
+        obj: Reservation,
+        form: Any,
+        change: bool,
+    ) -> None:
+        old_status = None
+        if change and obj.pk:
+            old_status = (
+                Reservation.objects.filter(pk=obj.pk)
+                .values_list("status", flat=True)
+                .first()
+            )
+        super().save_model(request, obj, form, change)
+
+        if old_status != obj.status:
+            if obj.status == Reservation.Status.CONFIRMED:
+                def _send_confirm() -> None:
+                    enqueue_reservation_email(
+                        reservation=obj,
+                        recipient_email=obj.guest_email,
+                        subject=f"Potwierdzenie rezerwacji {obj.reference_code} — Glinna",
+                        body=(
+                            f"Dzień dobry {obj.guest_name},\n\n"
+                            f"Twoja rezerwacja domku {obj.cabin.name} "
+                            f"({obj.check_in} -> {obj.check_out}) została potwierdzona. "
+                            f"W załączniku przesyłamy potwierdzony voucher PDF.\n\n"
+                            f"Do zobaczenia w Glinnej przy Puszczy Bukowej!"
+                        ),
+                        attach_voucher=True,
+                    )
+                    process_pending_emails(limit=5)
+
+                transaction.on_commit(_send_confirm)
+            elif obj.status == Reservation.Status.CANCELLED:
+                def _send_cancel() -> None:
+                    enqueue_reservation_email(
+                        reservation=obj,
+                        recipient_email=obj.guest_email,
+                        subject=f"Anulowanie rezerwacji {obj.reference_code} — Glinna",
+                        body=(
+                            f"Dzień dobry {obj.guest_name},\n\n"
+                            f"Twoja rezerwacja {obj.reference_code} została anulowana."
+                        ),
+                        attach_voucher=False,
+                    )
+                    process_pending_emails(limit=5)
+
+                transaction.on_commit(_send_cancel)
 
 
 @admin.register(EmailOutbox)

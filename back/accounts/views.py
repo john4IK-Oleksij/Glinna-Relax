@@ -122,6 +122,8 @@ class PasswordResetOTPRequestView(FormView):
         email = form.cleaned_data["email"].strip().lower()
         user = User.objects.filter(email__iexact=email, is_active=True).first()
         if user is not None:
+            from reservations.mailer import process_pending_emails
+
             _, raw_code = PasswordResetOTP.issue_for_user(user)
             EmailOutbox.objects.create(
                 recipient_email=user.email,
@@ -131,6 +133,7 @@ class PasswordResetOTPRequestView(FormView):
                     "Kod jest ważny przez 15 minut."
                 ),
             )
+            process_pending_emails(limit=5)
         # Always show neutral message (prevents account enumeration)
         messages.info(
             self.request,

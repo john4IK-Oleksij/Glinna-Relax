@@ -18,6 +18,7 @@ Agents must read **only** the specifications relevant to the current task:
 | [spec-models.md](spec-models.md) | Dynamic DB models (`Cabin`, `Addon`, `SeasonPrice`, `Attraction`, `HeroSlide`, `Reservation`, `EmailOutbox`), migrations, `django-modeltranslation` |
 | [spec-reservations.md](spec-reservations.md) | Interactive territory map booking, manual selection, anti-overbooking (`select_for_update()`), add-ons, lifecycle, PDF Voucher, Stripe (BLIK/P24) |
 | [spec-roles-rbac.md](spec-roles-rbac.md) | 4-actor RBAC (`Visitor`, `Guest`, `Owner/Manager`, `Superadmin`), `/owner/` portal, `/backstage/`, GDPR account deletion |
+| [spec-mail.md](spec-mail.md) | Brevo HTTPS email transport, `EmailOutbox`, all email triggers (Site, Manager, Admin, Stripe, 15-min OTP) |
 | [spec-security-infra.md](spec-security-infra.md) | Security controls, Google Password Manager compatibility, EmailOutbox, Railway + external hosting portability, deployment checks |
 | [spec-roadmap.md](spec-roadmap.md) | Phased iterative plan from raw frontend to production launch |
 
