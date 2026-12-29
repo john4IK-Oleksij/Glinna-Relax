@@ -8,7 +8,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from django.contrib.auth.models import AbstractBaseUser
 from django.db import transaction
-from django.utils import timezone
+from django.utils import timezone, translation
 
 from catalog.models import Addon, Cabin, SeasonPrice
 
@@ -16,6 +16,102 @@ from .models import Reservation
 
 DEPOSIT_RATE = Decimal("0.30")
 DEFAULT_HOLD_HOURS = 12
+
+
+def build_reservation_email_content(res: Reservation, kind: str) -> tuple[str, str]:
+    """Returns localized (subject, body) in the reservation's language (pl/de/uk)."""
+    lang = (getattr(res, "language", "pl") or "pl")[:2].lower()
+    if lang == "de":
+        if kind == "pending":
+            return (
+                f"Vorläufige Reservierungsbestätigung {res.reference_code} — Glinna",
+                (
+                    f"Guten Tag {res.guest_name},\n\n"
+                    f"wir haben Ihre Reservierung für {res.cabin.name} "
+                    f"({res.check_in} -> {res.check_out}) erhalten.\n"
+                    f"Status: Wartet auf Bestätigung durch den Manager.\n"
+                    f"Im Anhang finden Sie Ihren vorläufigen PDF-Gutschein.\n\n"
+                    f"Bis bald in Glinna am Buchwald!"
+                ),
+            )
+        if kind == "confirmed":
+            return (
+                f"Reservierungsbestätigung {res.reference_code} — Glinna",
+                (
+                    f"Guten Tag {res.guest_name},\n\n"
+                    f"Ihre Reservierung für {res.cabin.name} ({res.check_in} -> {res.check_out}) "
+                    f"wurde bestätigt. Im Anhang finden Sie Ihren PDF-Gutschein.\n\n"
+                    f"Bis bald in Glinna am Buchwald!"
+                ),
+            )
+        return (
+            f"Stornierung der Reservierung {res.reference_code} — Glinna",
+            (
+                f"Guten Tag {res.guest_name},\n\n"
+                f"Ihre Reservierung {res.reference_code} wurde storniert."
+            ),
+        )
+    if lang == "uk":
+        if kind == "pending":
+            return (
+                f"Попереднє підтвердження бронювання {res.reference_code} — Glinna",
+                (
+                    f"Добрий день, {res.guest_name}!\n\n"
+                    f"Ми отримали ваше бронювання будиночка {res.cabin.name} "
+                    f"({res.check_in} -> {res.check_out}).\n"
+                    f"Статус: Очікує підтвердження менеджером.\n"
+                    f"У вкладенні надсилаємо попередній PDF-ваучер.\n\n"
+                    f"До зустрічі в Glinna біля Букової пущі!"
+                ),
+            )
+        if kind == "confirmed":
+            return (
+                f"Підтвердження бронювання {res.reference_code} — Glinna",
+                (
+                    f"Добрий день, {res.guest_name}!\n\n"
+                    f"Ваше бронювання будиночка {res.cabin.name} "
+                    f"({res.check_in} -> {res.check_out}) "
+                    f"підтверджено. У вкладенні надсилаємо ваш PDF-ваучер.\n\n"
+                    f"До зустрічі в Glinna біля Букової пущі!"
+                ),
+            )
+        return (
+            f"Скасування бронювання {res.reference_code} — Glinna",
+            (
+                f"Добрий день, {res.guest_name}!\n\n"
+                f"Ваше бронювання {res.reference_code} скасовано."
+            ),
+        )
+    # Default: Polish
+    if kind == "pending":
+        return (
+            f"Wstępne potwierdzenie rezerwacji {res.reference_code} — Glinna",
+            (
+                f"Dzień dobry {res.guest_name},\n\n"
+                f"Otrzymaliśmy Twoją rezerwację domku {res.cabin.name} "
+                f"({res.check_in} -> {res.check_out}).\n"
+                f"Status: Oczekuje na potwierdzenie przez managera.\n"
+                f"W załączniku przesyłamy wstępny voucher PDF.\n\n"
+                f"Do zobaczenia w Glinnej przy Puszczy Bukowej!"
+            ),
+        )
+    if kind == "confirmed":
+        return (
+            f"Potwierdzenie rezerwacji {res.reference_code} — Glinna",
+            (
+                f"Dzień dobry {res.guest_name},\n\n"
+                f"Twoja rezerwacja domku {res.cabin.name} ({res.check_in} -> {res.check_out}) "
+                f"została potwierdzona. W załączniku przesyłamy voucher PDF.\n\n"
+                f"Do zobaczenia w Glinnej przy Puszczy Bukowej!"
+            ),
+        )
+    return (
+        f"Anulowanie rezerwacji {res.reference_code} — Glinna",
+        (
+            f"Dzień dobry {res.guest_name},\n\n"
+            f"Twoja rezerwacja {res.reference_code} została anulowana."
+        ),
+    )
 
 
 class ReservationDomainError(Exception):
@@ -99,6 +195,7 @@ def create_reservation(
     guest: AbstractBaseUser | None = None,
     created_by_owner: bool = False,
     notes: str = "",
+    language: str = "",
 ) -> Reservation:
     """Atomically locks Cabin row, validates overlap & add-ons, and creates Reservation."""
     if check_out <= check_in:
@@ -140,6 +237,7 @@ def create_reservation(
         None if created_by_owner else timezone.now() + timedelta(hours=DEFAULT_HOLD_HOURS)
     )
 
+    active_lang = (language or translation.get_language() or "pl")[:2].lower()
     reservation = Reservation.objects.create(
         cabin=cabin,
         guest=guest if (guest and guest.is_authenticated) else None,
@@ -152,6 +250,7 @@ def create_reservation(
         status=status,
         total_price=total_price,
         deposit_amount=deposit_amount,
+        language=active_lang,
         expires_at=expires_at,
         created_by_owner=created_by_owner,
         notes=notes,
@@ -182,16 +281,12 @@ def confirm_reservation(reservation_id: int) -> Reservation:
     res.save(update_fields=["status", "expires_at", "updated_at"])
 
     def _enqueue_and_send() -> None:
+        subject, body = build_reservation_email_content(res, "confirmed")
         enqueue_reservation_email(
             reservation=res,
             recipient_email=res.guest_email,
-            subject=f"Potwierdzenie rezerwacji {res.reference_code} — Glinna",
-            body=(
-                f"Dzień dobry {res.guest_name},\n\n"
-                f"Twoja rezerwacja domku {res.cabin.name} ({res.check_in} -> {res.check_out}) "
-                f"została potwierdzona. W załączniku przesyłamy voucher PDF.\n\n"
-                f"Do zobaczenia w Glinnej przy Puszczy Bukowej!"
-            ),
+            subject=subject,
+            body=body,
             attach_voucher=True,
         )
         if getattr(res, "_auto_send_email", True):
@@ -212,14 +307,12 @@ def cancel_reservation(reservation_id: int) -> Reservation:
     res.save(update_fields=["status", "expires_at", "updated_at"])
 
     def _enqueue_and_send() -> None:
+        subject, body = build_reservation_email_content(res, "cancelled")
         enqueue_reservation_email(
             reservation=res,
             recipient_email=res.guest_email,
-            subject=f"Anulowanie rezerwacji {res.reference_code} — Glinna",
-            body=(
-                f"Dzień dobry {res.guest_name},\n\n"
-                f"Twoja rezerwacja {res.reference_code} została anulowana."
-            ),
+            subject=subject,
+            body=body,
             attach_voucher=False,
         )
         process_pending_emails(limit=5)

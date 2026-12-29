@@ -88,6 +88,7 @@ class Reservation(models.Model):
         validators=[MinValueValidator(Decimal("0.00"))],
     )
     stripe_session_id = models.CharField(max_length=255, blank=True)
+    language = models.CharField(max_length=5, default="pl")
     expires_at = models.DateTimeField(null=True, blank=True)
     created_by_owner = models.BooleanField(default=False)
     notes = models.TextField(blank=True)

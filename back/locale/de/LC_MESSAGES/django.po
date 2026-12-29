@@ -29,8 +29,8 @@ msgstr "Reservierung stornieren"
 msgid "Atrakcje"
 msgstr "Attraktionen"
 
-msgid "Bezpośredni dostęp do jeziora Glinna, prywatny pomost, wypożyczalnia kajaków i katamaranów wodnych oraz świetne warunki do wędkowania."
-msgstr "Direkter Zugang zum Glinna-See, privater Steg, Kajak- und Katamaranverleih sowie hervorragende Angelbedingungen."
+msgid "Bezpośredni dostęp do jeziora Glinna, prywatny pomost, wypożyczalnia kajaków i katamaranów wodnych oraz świetne warunki do wędkowania. Spokojna tafla wody zachęca zarówno do porannych wypraw kajakowych, jak i leniwego odpoczynku na pomoście."
+msgstr "Direkter Zugang zum Glinna-See, privater Steg, Kajak- und Katamaranverleih sowie hervorragende Angelbedingungen. Die ruhige Wasseroberfläche lädt sowohl zu morgendlichen Kajaktouren als auch zu entspannten Stunden am Steg ein."
 
 msgid "Blisko jeziora"
 msgstr "Direkt am See"
@@ -77,8 +77,11 @@ msgstr "Galerie"
 msgid "Galeria tła"
 msgstr "Hintergrundgalerie"
 
-msgid "Gorąca kąpiel w drewnianej balii pod otwartym niebem w otoczeniu zieleni — idealny wieczorny relaks przez cały rok."
-msgstr "Ein heißes Bad im hölzernen Badefass unter freiem Himmel im Grünen — perfekte Abendentspannung das ganze Jahr über."
+msgid "Glinna przy Puszczy Bukowej"
+msgstr "Glinna am Buchwald"
+
+msgid "Gorąca kąpiel w drewnianej balii pod otwartym niebem w otoczeniu zieleni — idealny wieczorny relaks przez cały rok. Ciepła woda z hydromasażem i blask wieczornych lampionów pozwalają w pełni odpocząć od codziennego zgiełku."
+msgstr "Ein heißes Bad im hölzernen Badefass unter freiem Himmel im Grünen — perfekte Abendentspannung das ganze Jahr über. Warmes Wasser mit Hydromassage und der Schein der Gartenlaternen lassen Sie den Alltag völlig vergessen."
 
 msgid "Gość (tylko odczyt)"
 msgstr "Gast (nur Lesen)"
@@ -104,14 +107,14 @@ msgstr "See, Kajaks & Katamarane"
 msgid "Kajaki"
 msgstr "Kajaks"
 
-msgid "Kameralna sauna beczkowa opalana drewnem tuż przy wodzie oraz klimatyczna strefa ogniska i grilla na długie wieczory z bliskimi."
-msgstr "Gemütliche holzbefeuerte Fasssauna direkt am Wasser sowie eine stimmungsvolle Lagerfeuer- und Grillzone für lange Abende."
+msgid "Kameralna sauna beczkowa opalana drewnem tuż przy wodzie oraz klimatyczna strefa ogniska i grilla na długie wieczory z bliskimi. Po rozgrzewającym seansie w saunie możesz od razu schłodzić się nad brzegiem jeziora i usiąść przy płonącym ogniu."
+msgstr "Gemütliche holzbefeuerte Fasssauna direkt am Wasser sowie eine stimmungsvolle Lagerfeuer- und Grillzone für lange Abende. Nach einem wärmenden Saunagang können Sie sich direkt am Seeufer abkühlen und am knisternden Feuer entspannen."
 
 msgid "Kameralne domki z dwoma pokojami tuż nad jeziorem. Podgrzewana balia, sauna, ognisko na grill oraz kajaki i katamarany w otoczeniu ciszy lasu."
 msgstr "Gemütliche Zweizimmer-Ferienhäuser direkt am See. Beheiztes Badefass, Sauna, Grillplatz sowie Kajaks und Katamarane inmitten der Waldstille."
 
-msgid "Kameralne, dwupokojowe domki z tarasem, aneksem kuchennym i widokiem na zieleń. Idealne na rodzinny wypoczynek lub spokojny weekend we dwoje."
-msgstr "Gemütliche Zweizimmer-Ferienhäuser mit Terrasse, Küchenzeile und Blick ins Grüne. Ideal für den Familienurlaub oder ein ruhiges Wochenende zu zweit."
+msgid "Kameralne, dwupokojowe domki z tarasem, aneksem kuchennym i widokiem na zieleń. Idealne na rodzinny wypoczynek lub spokojny weekend we dwoje. Rano obudzi Cię śpiew ptaków, a prywatny taras pozwoli cieszyć się kawą w otoczeniu natury."
+msgstr "Gemütliche Zweizimmer-Ferienhäuser mit Terrasse, Küchenzeile und Blick ins Grüne. Ideal für den Familienurlaub oder ein ruhiges Wochenende zu zweit. Morgens weckt Sie Vogelgezwitscher, und auf der privaten Terrasse genießen Sie Ihren Kaffee mitten in der Natur."
 
 msgid "Katamarany"
 msgstr "Katamarane"
@@ -275,8 +278,8 @@ msgstr "Startseite"
 msgid "Szlaki leśne"
 msgstr "Waldwege"
 
-msgid "Szlaki piesze i rowerowe tuż za progiem, unikalny Ogród Dendrologiczny w Glinnej i zaledwie 30 minut drogi ze Szczecina."
-msgstr "Wander- und Radwege direkt vor der Tür, der einzigartige Dendrologische Garten in Glinna und nur 30 Minuten von Stettin entfernt."
+msgid "Szlaki piesze i rowerowe tuż za progiem, unikalny Ogród Dendrologiczny w Glinnej i zaledwie 30 minut drogi ze Szczecina. To idealna baza wypadowa dla miłośników dzikiej przyrody, fotografii oraz aktywnego odkrywania Puszczy Bukowej."
+msgstr "Wander- und Radwege direkt vor der Tür, der einzigartige Dendrologische Garten in Glinna und nur 30 Minuten von Stettin entfernt. Der perfekte Ausgangspunkt für Naturliebhaber, Fotografie und aktive Entdeckungstouren im Buchwald."
 
 msgid "Taras i grill"
 msgstr "Terrasse & Grill"

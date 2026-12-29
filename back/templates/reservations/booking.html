@@ -2,6 +2,22 @@
 {% load i18n %}
 {% block title %}{% trans "Rezerwacja i Mapa Terenu" %} — Glinna przy Puszczy Bukowej{% endblock %}
 {% block content %}
+  <header class="glinna-header">
+    <div class="glinna-container glinna-header__inner">
+      <a href="{% url 'catalog:home' %}" class="glinna-header__brand" aria-label="Glinna przy Puszczy Bukowej">
+        <span class="glinna-header__brand-text">
+          <span class="glinna-header__brand-title">GLINNA</span>
+          <span class="glinna-header__brand-sub">przy Puszczy Bukowej</span>
+        </span>
+      </a>
+      <nav class="glinna-header__nav" aria-label="{% trans 'Nawigacja główna' %}">
+        <div class="glinna-header__actions">
+          <a href="{% url 'catalog:home' %}" class="glinna-btn glinna-btn--ghost glinna-btn--sm">&larr; {% trans "Strona główna" %}</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
 <main class="glinna-detail">
   <div class="glinna-container">
     <h1 class="glinna-detail__title">{% trans "Mapa terenu i rezerwacja domku" %}</h1>
@@ -80,4 +96,16 @@
     </form>
   </div>
 </main>
+
+  <footer class="glinna-footer">
+    <div class="glinna-container glinna-footer__inner">
+      <div class="glinna-footer__brand">
+        <span class="glinna-footer__title">Glinna przy Puszczy Bukowej</span>
+        <p class="glinna-footer__copy">&copy; 2026 Glinna. {% trans "Wszystkie prawa zastrzeżone." %}</p>
+      </div>
+      <div class="glinna-footer__links">
+        <a href="{% url 'catalog:home' %}" class="glinna-footer__link">{% trans "Strona główna" %}</a>
+      </div>
+    </div>
+  </footer>
 {% endblock %}
