@@ -148,10 +148,23 @@ class BookingPageView(View):
             attach_voucher=True,
         )
         process_pending_emails(limit=5)
+        toast_map = {
+            "de": (
+                f"Reservierung {reservation.reference_code} wurde gesendet und wartet "
+                "auf Bestätigung durch den Manager. Prüfen Sie Ihr E-Mail-Postfach!"
+            ),
+            "uk": (
+                f"Бронювання {reservation.reference_code} надіслано та очікує на "
+                "підтвердження менеджером. Перевірте вашу пошту!"
+            ),
+            "pl": (
+                f"Rezerwacja {reservation.reference_code} została wysłana i oczekuje na "
+                "potwierdzenie przez managera. Sprawdź swoją skrzynkę email!"
+            ),
+        }
         messages.success(
             request,
-            f"Rezerwacja {reservation.reference_code} została wysłana i oczekuje na "
-            "potwierdzenie przez managera. Sprawdź swoją skrzynkę email!",
+            toast_map.get(reservation.language, toast_map["pl"]),
         )
         return redirect("catalog:home")
 
