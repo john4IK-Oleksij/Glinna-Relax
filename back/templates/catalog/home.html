@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% load static %}
-{% block title %}{{ site_settings.hero_title|default:"Glinna przy Puszczy Bukowej — Domki nad jeziorem, Balia & Sauna" }}{% endblock %}
+{% load static i18n %}
+{% block title %}{{ site_settings.hero_title|default:"Glinna przy Puszczy Bukowej" }}{% endblock %}
 {% block content %}
   <!-- Sticky Header -->
   <header class="glinna-header" data-header>
     <div class="glinna-container glinna-header__container">
-      <a href="{% url 'catalog:home' %}" class="glinna-header__brand" aria-label="Glinna przy Puszczy Bukowej — Strona główna">
+      <a href="{% url 'catalog:home' %}" class="glinna-header__brand" aria-label="Glinna przy Puszczy Bukowej">
         <svg class="glinna-header__logo-svg" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="14" fill="#1C3424"/>
           <path d="M24 22a13 13 0 0 1 24 7" fill="none" stroke="#B68D40" stroke-width="2.5" stroke-linecap="round"/>
@@ -20,22 +20,26 @@
         </span>
       </a>
 
-      <nav class="glinna-header__nav" aria-label="Nawigacja główna">
+      <nav class="glinna-header__nav" aria-label="{% trans 'Nawigacja główna' %}">
         <ul class="glinna-header__list">
-          <li class="glinna-header__item"><a href="#domki" class="glinna-header__link">Domki</a></li>
-          <li class="glinna-header__item"><a href="#atrakcje" class="glinna-header__link">Atrakcje</a></li>
-          <li class="glinna-header__item"><a href="#cennik" class="glinna-header__link">Cennik</a></li>
-          <li class="glinna-header__item"><a href="#kontakt" class="glinna-header__link">Kontakt</a></li>
+          <li class="glinna-header__item"><a href="#domki" class="glinna-header__link">{% trans "Domki" %}</a></li>
+          <li class="glinna-header__item"><a href="#atrakcje" class="glinna-header__link">{% trans "Atrakcje" %}</a></li>
+          <li class="glinna-header__item"><a href="#galeria" class="glinna-header__link">{% trans "Galeria" %}</a></li>
+          <li class="glinna-header__item"><a href="#kontakt" class="glinna-header__link">{% trans "Kontakt" %}</a></li>
         </ul>
 
         <div class="glinna-header__actions">
-          <select class="glinna-header__lang" aria-label="Wybór języka" data-lang-select>
-            <option value="pl" selected>PL</option>
-            <option value="de">DE</option>
-            <option value="uk">UK</option>
-          </select>
+          <form method="post" action="{% url 'set_language' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <select class="glinna-header__lang" name="language" aria-label="{% trans 'Wybór języka' %}" data-lang-select>
+              <option value="pl"{% if LANGUAGE_CODE == "pl" %} selected{% endif %}>PL</option>
+              <option value="de"{% if LANGUAGE_CODE == "de" %} selected{% endif %}>DE</option>
+              <option value="uk"{% if LANGUAGE_CODE == "uk" %} selected{% endif %}>UK</option>
+            </select>
+          </form>
 
-          <button type="button" class="glinna-header__theme-btn" aria-label="Przełącz motyw jasny/ciemny" data-theme-toggle>
+          <button type="button" class="glinna-header__theme-btn" aria-label="{% trans 'Przełącz motyw' %}" data-theme-toggle>
             <svg class="glinna-header__theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="5"/>
               <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
@@ -60,7 +64,7 @@
         </div>
       </nav>
 
-      <button type="button" class="glinna-header__burger" aria-label="Otwórz menu" aria-expanded="false" data-burger>
+      <button type="button" class="glinna-header__burger" aria-label="{% trans 'Otwórz menu' %}" aria-expanded="false" data-burger>
         <span class="glinna-header__burger-line"></span>
         <span class="glinna-header__burger-line"></span>
         <span class="glinna-header__burger-line"></span>
@@ -70,7 +74,7 @@
 
   <main class="glinna-main">
     <!-- Fullscreen Hero with Vertical Thumbnail Slider -->
-    <section class="glinna-hero" aria-label="Prezentacja obiektu">
+    <section class="glinna-hero" aria-label="{% trans 'Prezentacja obiektu' %}">
       <div class="glinna-hero__slides" data-hero-slides>
         <div class="glinna-hero__slide glinna-hero__slide--active">
           <img class="glinna-hero__img" src="{% static 'img/hero/Zachód słońca nad jeziorem.webp' %}" alt="Zachód słońca nad jeziorem Glinna">
@@ -96,64 +100,64 @@
           <span class="glinna-hero__eyebrow">{{ site_settings.hero_eyebrow|default:"Natura 2000 • Jezioro Glinna" }}</span>
           <h1 class="glinna-hero__title">{{ site_settings.hero_title|default:"Glinna przy Puszczy Bukowej" }}</h1>
           <p class="glinna-hero__desc">
-            {{ site_settings.hero_description|default:"Kameralne domki z dwoma pokojami tuż nad jeziorem. Podgrzewana balia, sauna, ognisko na grill oraz kajaki i katamarany w otoczeniu ciszy lasu." }}
+            {% if site_settings.hero_description %}{{ site_settings.hero_description }}{% else %}{% trans "Kameralne domki z dwoma pokojami tuż nad jeziorem. Podgrzewana balia, sauna, ognisko na grill oraz kajaki i katamarany w otoczeniu ciszy lasu." %}{% endif %}
           </p>
           <div class="glinna-hero__cta">
-            <a href="#rezerwacja" class="glinna-btn glinna-btn--primary">Zarezerwuj pobyt</a>
-            <a href="#kontakt" class="glinna-btn glinna-btn--outline">Kontakt</a>
+            <a href="#rezerwacja" class="glinna-btn glinna-btn--primary">{% trans "Zarezerwuj pobyt" %}</a>
+            <a href="#kontakt" class="glinna-btn glinna-btn--outline">{% trans "Kontakt" %}</a>
           </div>
         </div>
       </div>
 
-      <div class="glinna-hero__thumbs" role="tablist" aria-label="Galeria tła">
-        <button type="button" class="glinna-hero__thumb glinna-hero__thumb--active" data-hero-thumb="0" aria-label="Slajd 1">
+      <div class="glinna-hero__thumbs" role="tablist" aria-label="{% trans 'Galeria tła' %}">
+        <button type="button" class="glinna-hero__thumb glinna-hero__thumb--active" data-hero-thumb="0" aria-label="1">
           <img class="glinna-hero__thumb-img" src="{% static 'img/hero/Zachód słońca nad jeziorem.webp' %}" alt="Miniatura 1">
         </button>
-        <button type="button" class="glinna-hero__thumb" data-hero-thumb="1" aria-label="Slajd 2">
+        <button type="button" class="glinna-hero__thumb" data-hero-thumb="1" aria-label="2">
           <img class="glinna-hero__thumb-img" src="{% static 'img/hero/Nocny ogród z ciepłymi latarniami.webp' %}" alt="Miniatura 2">
         </button>
-        <button type="button" class="glinna-hero__thumb" data-hero-thumb="2" aria-label="Slajd 3">
+        <button type="button" class="glinna-hero__thumb" data-hero-thumb="2" aria-label="3">
           <img class="glinna-hero__thumb-img" src="{% static 'img/hero/Lato na lustrzanej tafli jeziora.webp' %}" alt="Miniatura 3">
         </button>
-        <button type="button" class="glinna-hero__thumb" data-hero-thumb="3" aria-label="Slajd 4">
+        <button type="button" class="glinna-hero__thumb" data-hero-thumb="3" aria-label="4">
           <img class="glinna-hero__thumb-img" src="{% static 'img/hero/Panorama bujnego ogrodu z wierzbą i pergolą.webp' %}" alt="Miniatura 4">
         </button>
-        <button type="button" class="glinna-hero__thumb" data-hero-thumb="4" aria-label="Slajd 5">
+        <button type="button" class="glinna-hero__thumb" data-hero-thumb="4" aria-label="5">
           <img class="glinna-hero__thumb-img" src="{% static 'img/hero/Złoty zachód słońca nad jeziorem.webp' %}" alt="Miniatura 5">
         </button>
         <div class="glinna-hero__arrows">
-          <button type="button" class="glinna-hero__arrow-btn" data-hero-prev aria-label="Poprzedni slajd">&uarr;</button>
-          <button type="button" class="glinna-hero__arrow-btn" data-hero-next aria-label="Następny slajd">&darr;</button>
+          <button type="button" class="glinna-hero__arrow-btn" data-hero-prev aria-label="{% trans 'Poprzedni slajd' %}">&uarr;</button>
+          <button type="button" class="glinna-hero__arrow-btn" data-hero-next aria-label="{% trans 'Następny slajd' %}">&darr;</button>
         </div>
       </div>
     </section>
 
     <!-- Sticky Stacking Sections 01–05 -->
-    <section class="glinna-stack" id="domki" aria-label="Oferta i atrakcje">
+    <section class="glinna-stack" id="domki" aria-label="{% trans 'Oferta i atrakcje' %}">
       <article class="glinna-stack__item">
         <div class="glinna-container glinna-stack__grid">
           <div class="glinna-stack__info">
             <div class="glinna-stack__meta">
               <span class="glinna-stack__number">01</span>
-              <span class="glinna-stack__tag">Zakwaterowanie</span>
+              <span class="glinna-stack__tag">{% trans "Zakwaterowanie" %}</span>
             </div>
             <h2 class="glinna-stack__heading">
               <a href="{% url 'reservations:booking' %}" class="glinna-stack__title-link">
-                Domki nad jeziorem <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
+                {% trans "Domki nad jeziorem" %} <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
               </a>
             </h2>
             <p class="glinna-stack__desc">
-              Kameralne, dwupokojowe domki z tarasem, aneksem kuchennym i widokiem na zieleń. Idealne na rodzinny wypoczynek lub spokojny weekend we dwoje.
+              {% trans "Kameralne, dwupokojowe domki z tarasem, aneksem kuchennym i widokiem na zieleń. Idealne na rodzinny wypoczynek lub spokojny weekend we dwoje." %}
             </p>
             <ul class="glinna-stack__features">
-              <li class="glinna-stack__feature">2 pokoje</li>
-              <li class="glinna-stack__feature">Taras i grill</li>
-              <li class="glinna-stack__feature">Blisko jeziora</li>
+              <li class="glinna-stack__feature">{% trans "2 pokoje" %}</li>
+              <li class="glinna-stack__feature">{% trans "Taras i grill" %}</li>
+              <li class="glinna-stack__feature">{% trans "Blisko jeziora" %}</li>
             </ul>
-            <a href="{% url 'reservations:booking' %}" class="glinna-btn glinna-btn--ghost">Sprawdź dostępność</a>
+            <a href="{% url 'reservations:booking' %}" class="glinna-btn glinna-btn--ghost">{% trans "Sprawdź dostępność" %}</a>
           </div>
           <div class="glinna-stack__media glinna-zoom-scroll">
-            <img class="glinna-stack__img" src="{% static 'img/gallery/Nocny ogród z ogniskiem i domkiem.webp' %}" alt="Domki nad jeziorem Glinna">
+            <img class="glinna-stack__img" src="{% static 'img/gallery/Nocny ogród z ogniskiem i domkiem.webp' %}" alt="{% trans 'Domki nad jeziorem' %}">
           </div>
         </div>
       </article>
@@ -163,24 +167,24 @@
           <div class="glinna-stack__info">
             <div class="glinna-stack__meta">
               <span class="glinna-stack__number">02</span>
-              <span class="glinna-stack__tag">Strefa Relaksu</span>
+              <span class="glinna-stack__tag">{% trans "Strefa Relaksu" %}</span>
             </div>
             <h2 class="glinna-stack__heading">
               <a href="#rezerwacja" class="glinna-stack__title-link">
-                Podgrzewana Balia w ogrodzie <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
+                {% trans "Podgrzewana Balia w ogrodzie" %} <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
               </a>
             </h2>
             <p class="glinna-stack__desc">
-              Gorąca kąpiel w drewnianej balii pod otwartym niebem w otoczeniu zieleni — idealny wieczorny relaks przez cały rok.
+              {% trans "Gorąca kąpiel w drewnianej balii pod otwartym niebem w otoczeniu zieleni — idealny wieczorny relaks przez cały rok." %}
             </p>
             <ul class="glinna-stack__features">
-              <li class="glinna-stack__feature">Podgrzewana balia</li>
-              <li class="glinna-stack__feature">Hydromasaż</li>
-              <li class="glinna-stack__feature">Całoroczny relaks</li>
+              <li class="glinna-stack__feature">{% trans "Podgrzewana balia" %}</li>
+              <li class="glinna-stack__feature">{% trans "Hydromasaż" %}</li>
+              <li class="glinna-stack__feature">{% trans "Całoroczny relaks" %}</li>
             </ul>
           </div>
           <div class="glinna-stack__media glinna-zoom-scroll">
-            <img class="glinna-stack__img" src="{% static 'img/gallery/Drewniana balia w zielonym ogrodzie.webp' %}" alt="Gorąca balia w zielonym ogrodzie">
+            <img class="glinna-stack__img" src="{% static 'img/gallery/Drewniana balia w zielonym ogrodzie.webp' %}" alt="{% trans 'Podgrzewana Balia w ogrodzie' %}">
           </div>
         </div>
       </article>
@@ -190,24 +194,24 @@
           <div class="glinna-stack__info">
             <div class="glinna-stack__meta">
               <span class="glinna-stack__number">03</span>
-              <span class="glinna-stack__tag">Ognisko &amp; Ciepło</span>
+              <span class="glinna-stack__tag">{% trans "Ognisko i Ciepło" %}</span>
             </div>
             <h2 class="glinna-stack__heading">
               <a href="#rezerwacja" class="glinna-stack__title-link">
-                Strefa Grill &amp; Sauna nad jeziorem <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
+                {% trans "Strefa Grill & Sauna nad jeziorem" %} <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
               </a>
             </h2>
             <p class="glinna-stack__desc">
-              Kameralna sauna beczkowa opalana drewnem tuż przy wodzie oraz klimatyczna strefa ogniska i grilla na długie wieczory z bliskimi.
+              {% trans "Kameralna sauna beczkowa opalana drewnem tuż przy wodzie oraz klimatyczna strefa ogniska i grilla na długie wieczory z bliskimi." %}
             </p>
             <ul class="glinna-stack__features">
-              <li class="glinna-stack__feature">Sauna beczkowa</li>
-              <li class="glinna-stack__feature">Ognisko i kociołek</li>
-              <li class="glinna-stack__feature">Strefa grillowa</li>
+              <li class="glinna-stack__feature">{% trans "Sauna beczkowa" %}</li>
+              <li class="glinna-stack__feature">{% trans "Ognisko i kociołek" %}</li>
+              <li class="glinna-stack__feature">{% trans "Strefa grillowa" %}</li>
             </ul>
           </div>
           <div class="glinna-stack__media glinna-zoom-scroll">
-            <img class="glinna-stack__img" src="{% static 'img/gallery/Mobilna sauna beczkowa nad jeziorem.webp' %}" alt="Sauna beczkowa i strefa grilla nad jeziorem Glinna">
+            <img class="glinna-stack__img" src="{% static 'img/gallery/Mobilna sauna beczkowa nad jeziorem.webp' %}" alt="{% trans 'Strefa Grill & Sauna nad jeziorem' %}">
           </div>
         </div>
       </article>
@@ -217,24 +221,24 @@
           <div class="glinna-stack__info">
             <div class="glinna-stack__meta">
               <span class="glinna-stack__number">04</span>
-              <span class="glinna-stack__tag">Aktywnie nad wodą</span>
+              <span class="glinna-stack__tag">{% trans "Aktywnie nad wodą" %}</span>
             </div>
             <h2 class="glinna-stack__heading">
               <a href="#rezerwacja" class="glinna-stack__title-link">
-                Jezioro, Kajaki &amp; Katamarany <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
+                {% trans "Jezioro, Kajaki & Katamarany" %} <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
               </a>
             </h2>
             <p class="glinna-stack__desc">
-              Bezpośredni dostęp do jeziora Glinna, prywatny pomost, wypożyczalnia kajaków i katamaranów wodnych oraz świetne warunki do wędkowania.
+              {% trans "Bezpośredni dostęp do jeziora Glinna, prywatny pomost, wypożyczalnia kajaków i katamaranów wodnych oraz świetne warunki do wędkowania." %}
             </p>
             <ul class="glinna-stack__features">
-              <li class="glinna-stack__feature">Kajaki</li>
-              <li class="glinna-stack__feature">Katamarany</li>
-              <li class="glinna-stack__feature">Pomost i wędkarstwo</li>
+              <li class="glinna-stack__feature">{% trans "Kajaki" %}</li>
+              <li class="glinna-stack__feature">{% trans "Katamarany" %}</li>
+              <li class="glinna-stack__feature">{% trans "Pomost i wędkarstwo" %}</li>
             </ul>
           </div>
           <div class="glinna-stack__media glinna-zoom-scroll">
-            <img class="glinna-stack__img" src="{% static 'img/gallery/Letnie kajaki nad spokojnym jeziorem.webp' %}" alt="Kajaki i katamarany na jeziorze Glinna">
+            <img class="glinna-stack__img" src="{% static 'img/gallery/Letnie kajaki nad spokojnym jeziorem.webp' %}" alt="{% trans 'Jezioro, Kajaki & Katamarany' %}">
           </div>
         </div>
       </article>
@@ -244,24 +248,24 @@
           <div class="glinna-stack__info">
             <div class="glinna-stack__meta">
               <span class="glinna-stack__number">05</span>
-              <span class="glinna-stack__tag">Okolica</span>
+              <span class="glinna-stack__tag">{% trans "Okolica" %}</span>
             </div>
             <h2 class="glinna-stack__heading">
               <a href="#kontakt" class="glinna-stack__title-link">
-                Puszcza Bukowa &amp; Ogród Dendrologiczny <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
+                {% trans "Puszcza Bukowa & Ogród Dendrologiczny" %} <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
               </a>
             </h2>
             <p class="glinna-stack__desc">
-              Szlaki piesze i rowerowe tuż za progiem, unikalny Ogród Dendrologiczny w Glinnej i zaledwie 30 minut drogi ze Szczecina.
+              {% trans "Szlaki piesze i rowerowe tuż za progiem, unikalny Ogród Dendrologiczny w Glinnej i zaledwie 30 minut drogi ze Szczecina." %}
             </p>
             <ul class="glinna-stack__features">
-              <li class="glinna-stack__feature">Szlaki leśne</li>
-              <li class="glinna-stack__feature">Ogród Dendrologiczny</li>
-              <li class="glinna-stack__feature">30 km od Szczecina</li>
+              <li class="glinna-stack__feature">{% trans "Szlaki leśne" %}</li>
+              <li class="glinna-stack__feature">{% trans "Ogród Dendrologiczny" %}</li>
+              <li class="glinna-stack__feature">{% trans "30 km od Szczecina" %}</li>
             </ul>
           </div>
           <div class="glinna-stack__media glinna-zoom-scroll">
-            <img class="glinna-stack__img" src="{% static 'img/hero/Wejście do parku przy Puszczy Bukowej.webp' %}" alt="Puszcza Bukowa i natura wokół Glinnej">
+            <img class="glinna-stack__img" src="{% static 'img/hero/Wejście do parku przy Puszczy Bukowej.webp' %}" alt="{% trans 'Puszcza Bukowa & Ogród Dendrologiczny' %}">
           </div>
         </div>
       </article>
@@ -271,27 +275,27 @@
     <section class="glinna-section glinna-reveal" id="galeria">
       <div class="glinna-container">
         <div class="glinna-section__header">
-          <span class="glinna-section__eyebrow">Żywa galeria</span>
-          <h2 class="glinna-section__title">Prosto z naszego Instagrama</h2>
+          <span class="glinna-section__eyebrow">{% trans "Żywa galeria" %}</span>
+          <h2 class="glinna-section__title">{% trans "Prosto z naszego Instagrama" %}</h2>
         </div>
 
         <div class="glinna-insta__grid">
           <a href="https://www.instagram.com/glinna_przy_puszczy_bukowej/" target="_blank" rel="noopener noreferrer" class="glinna-insta__card">
-            <img class="glinna-insta__img" src="{% static 'img/gallery/Kociołek z rakiem nad ogniskiem.webp' %}" alt="Kociołek nad ogniskiem w Glinnej">
+            <img class="glinna-insta__img" src="{% static 'img/gallery/Kociołek z rakiem nad ogniskiem.webp' %}" alt="Instagram 1">
           </a>
           <a href="https://www.instagram.com/glinna_przy_puszczy_bukowej/" target="_blank" rel="noopener noreferrer" class="glinna-insta__card">
-            <img class="glinna-insta__img" src="{% static 'img/gallery/Mobilna sauna beczkowa nad jeziorem.webp' %}" alt="Sauna beczkowa nad jeziorem Glinna">
+            <img class="glinna-insta__img" src="{% static 'img/gallery/Mobilna sauna beczkowa nad jeziorem.webp' %}" alt="Instagram 2">
           </a>
           <a href="https://www.instagram.com/glinna_przy_puszczy_bukowej/" target="_blank" rel="noopener noreferrer" class="glinna-insta__card">
-            <img class="glinna-insta__img" src="{% static 'img/gallery/Poranny połów na spokojnym jeziorze.webp' %}" alt="Poranny połów na jeziorze Glinna">
+            <img class="glinna-insta__img" src="{% static 'img/gallery/Poranny połów na spokojnym jeziorze.webp' %}" alt="Instagram 3">
           </a>
           <a href="https://www.instagram.com/glinna_przy_puszczy_bukowej/" target="_blank" rel="noopener noreferrer" class="glinna-insta__card">
-            <img class="glinna-insta__img" src="{% static 'img/gallery/Słoneczne podwórko z jacuzzi i kwiatami.webp' %}" alt="Słoneczne podwórko z jacuzzi i kwiatami">
+            <img class="glinna-insta__img" src="{% static 'img/gallery/Słoneczne podwórko z jacuzzi i kwiatami.webp' %}" alt="Instagram 4">
           </a>
         </div>
 
         <div class="glinna-insta__footer">
-          <a href="https://www.instagram.com/glinna_przy_puszczy_bukowej/" target="_blank" rel="noopener noreferrer" class="glinna-btn glinna-btn--ghost">Obserwuj nas na Instagramie</a>
+          <a href="https://www.instagram.com/glinna_przy_puszczy_bukowej/" target="_blank" rel="noopener noreferrer" class="glinna-btn glinna-btn--ghost">{% trans "Obserwuj nas na Instagramie" %}</a>
         </div>
       </div>
     </section>
@@ -300,13 +304,13 @@
     <section class="glinna-section glinna-reveal" id="kontakt">
       <div class="glinna-container">
         <div class="glinna-section__header">
-          <span class="glinna-section__eyebrow">Rezerwacja i dojazd</span>
-          <h2 class="glinna-section__title" id="rezerwacja">Zarezerwuj termin lub napisz do nas</h2>
-          <p class="glinna-section__subtitle">Kliknij wybrany domek bezpośrednio na interaktywnej mapie terenu lub przejdź do pełnego formularza rezerwacji.</p>
+          <span class="glinna-section__eyebrow">{% trans "Rezerwacja i dojazd" %}</span>
+          <h2 class="glinna-section__title" id="rezerwacja">{% trans "Zarezerwuj termin lub napisz do nas" %}</h2>
+          <p class="glinna-section__subtitle">{% trans "Kliknij wybrany domek bezpośrednio na interaktywnej mapie terenu lub wybierz go z listy w formularzu." %}</p>
         </div>
 
         <div class="glinna-territory-map" data-territory-map>
-          <svg class="glinna-territory-map__svg" viewBox="0 0 800 380" role="img" aria-label="Interaktywna mapa ośrodka Glinna przy Puszczy Bukowej">
+          <svg class="glinna-territory-map__svg" viewBox="0 0 800 380" role="img" aria-label="Mapa terenu Glinna">
             <rect width="800" height="380" fill="#16221B"/>
             <path d="M0 0 H255 Q215 190 165 380 H0 Z" fill="#1D4D66"/>
             <text x="48" y="175" fill="#F5EFE6" font-size="20">Jezioro Glinna</text>
@@ -333,8 +337,8 @@
           <div class="glinna-contact__info">
             <h3 class="glinna-contact__info-title">Glinna przy Puszczy Bukowej</h3>
             <ul class="glinna-contact__list">
-              <li class="glinna-contact__item">Adres: {{ site_settings.address|default:"Glinna, gmina Stare Czarnowo, woj. zachodniopomorskie" }}</li>
-              <li class="glinna-contact__item">Telefon: <a href="tel:{{ site_settings.contact_phone|default:'+48501067881' }}" class="glinna-contact__link">{{ site_settings.contact_phone|default:"+48 501 067 881" }}</a></li>
+              <li class="glinna-contact__item">{% trans "Adres" %}: {{ site_settings.address|default:"Glinna, gmina Stare Czarnowo, woj. zachodniopomorskie" }}</li>
+              <li class="glinna-contact__item">{% trans "Telefon" %}: <a href="tel:{{ site_settings.contact_phone|default:'+48501067881' }}" class="glinna-contact__link">{{ site_settings.contact_phone|default:"+48 501 067 881" }}</a></li>
               <li class="glinna-contact__item">Email: <a href="mailto:{{ site_settings.contact_email|default:'kontakt@glinna-relax.pl' }}" class="glinna-contact__link">{{ site_settings.contact_email|default:"kontakt@glinna-relax.pl" }}</a></li>
             </ul>
           </div>
@@ -343,37 +347,37 @@
             {% csrf_token %}
             <div class="glinna-form__row">
               <div class="glinna-form__group">
-                <label class="glinna-form__label" for="check-in">Data przyjazdu</label>
+                <label class="glinna-form__label" for="check-in">{% trans "Data przyjazdu" %}</label>
                 <input class="glinna-form__input" type="date" id="check-in" name="check_in" required>
               </div>
               <div class="glinna-form__group">
-                <label class="glinna-form__label" for="check-out">Data wyjazdu</label>
+                <label class="glinna-form__label" for="check-out">{% trans "Data wyjazdu" %}</label>
                 <input class="glinna-form__input" type="date" id="check-out" name="check_out" required>
               </div>
             </div>
             <div class="glinna-form__row">
               <div class="glinna-form__group">
-                <label class="glinna-form__label" for="cabin-select">Wybierz domek</label>
+                <label class="glinna-form__label" for="cabin-select">{% trans "Wybierz domek" %}</label>
                 <select class="glinna-form__select" id="cabin-select" name="cabin" required>
                   {% for cabin in cabins %}
-                    <option value="{{ cabin.pk }}" data-map-pin="{{ cabin.map_pin_id|default:cabin.slug }}">{{ cabin.name }} ({{ cabin.base_price_per_night }} zł/doba)</option>
+                    <option value="{{ cabin.pk }}" data-map-pin="{{ cabin.map_pin_id|default:cabin.slug }}">{{ cabin.name }} ({{ cabin.base_price_per_night }} PLN)</option>
                   {% empty %}
-                    <option value="">Dodaj domki w /backstage/</option>
+                    <option value="">{% trans "Brak aktywnych domków" %}</option>
                   {% endfor %}
                 </select>
               </div>
               <div class="glinna-form__group">
-                <label class="glinna-form__label" for="guests">Liczba gości</label>
+                <label class="glinna-form__label" for="guests">{% trans "Liczba gości" %}</label>
                 <input class="glinna-form__input" type="number" id="guests" name="guests_count" min="1" max="6" value="2" required>
               </div>
             </div>
             <div class="glinna-form__row">
               <div class="glinna-form__group">
-                <label class="glinna-form__label" for="guest-name">Imię i nazwisko</label>
+                <label class="glinna-form__label" for="guest-name">{% trans "Imię i nazwisko" %}</label>
                 <input class="glinna-form__input" type="text" id="guest-name" name="guest_name" autocomplete="name" required>
               </div>
               <div class="glinna-form__group">
-                <label class="glinna-form__label" for="guest-phone">Telefon</label>
+                <label class="glinna-form__label" for="guest-phone">{% trans "Telefon" %}</label>
                 <input class="glinna-form__input" type="tel" id="guest-phone" name="guest_phone" autocomplete="tel" required>
               </div>
             </div>
@@ -381,18 +385,18 @@
               <label class="glinna-form__label" for="guest-email">Email</label>
               <input class="glinna-form__input" type="email" id="guest-email" name="guest_email" autocomplete="email" required>
             </div>
-            <button type="submit" class="glinna-btn glinna-btn--primary">Wyślij zapytanie o rezerwację</button>
+            <button type="submit" class="glinna-btn glinna-btn--primary">{% trans "Wyślij zapytanie o rezerwację" %}</button>
           </form>
         </div>
       </div>
     </section>
 
     <!-- Full-Width Google Maps Section -->
-    <section class="glinna-map" aria-label="Mapa dojazdu — Glinna przy Puszczy Bukowej">
+    <section class="glinna-map" aria-label="{% trans 'Mapa dojazdu' %}">
       <iframe
         class="glinna-map__frame"
-        title="Mapa dojazdu do Glinna przy Puszczy Bukowej"
-        src="https://maps.google.com/maps?q=Glinna+przy+Puszczy+Bukowej&amp;ll=53.285004,14.708090&amp;hl=pl&amp;z=15&amp;output=embed"
+        title="{% trans 'Mapa dojazdu' %}"
+        src="https://maps.google.com/maps?q=Glinna+przy+Puszczy+Bukowej&amp;ll=53.285004,14.708090&amp;hl={{ LANGUAGE_CODE }}&amp;z=15&amp;output=embed"
         width="100%"
         height="490"
         loading="lazy"
@@ -404,12 +408,12 @@
 
   <footer class="glinna-footer">
     <div class="glinna-container glinna-footer__container">
-      <p class="glinna-footer__copy">&copy; 2026 Glinna przy Puszczy Bukowej. Wszystkie prawa zastrzeżone.</p>
+      <p class="glinna-footer__copy">&copy; 2026 Glinna przy Puszczy Bukowej. {% trans "Wszystkie prawa zastrzeżone." %}</p>
       <div class="glinna-footer__links">
-        <a href="#domki" class="glinna-footer__link">Domki</a>
-        <a href="#atrakcje" class="glinna-footer__link">Atrakcje</a>
-        <a href="{% url 'reservations:booking' %}" class="glinna-footer__link">Rezerwacja</a>
-        <a href="{% url 'accounts:login' %}" class="glinna-footer__link">Konto gościa</a>
+        <a href="#domki" class="glinna-footer__link">{% trans "Domki" %}</a>
+        <a href="#atrakcje" class="glinna-footer__link">{% trans "Atrakcje" %}</a>
+        <a href="{% url 'reservations:booking' %}" class="glinna-footer__link">{% trans "Rezerwacja" %}</a>
+        <a href="{% url 'accounts:login' %}" class="glinna-footer__link">Login / Sign up</a>
       </div>
     </div>
   </footer>

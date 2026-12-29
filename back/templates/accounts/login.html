@@ -1,21 +1,22 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}Login / Sign up — Glinna przy Puszczy Bukowej{% endblock %}
 {% block content %}
 <main class="glinna-auth">
   <div class="glinna-auth__box">
-    <h1 class="glinna-auth__title">Zaloguj się</h1>
-    <p class="glinna-auth__subtitle">Zaloguj się, aby zarządzać swoimi rezerwacjami i pobrać voucher PDF.</p>
+    <h1 class="glinna-auth__title">{% trans "Zaloguj się" %}</h1>
+    <p class="glinna-auth__subtitle">{% trans "Zaloguj się, aby zarządzać swoimi rezerwacjami i pobrać voucher PDF." %}</p>
     <form class="glinna-form" method="post" action="">
       {% csrf_token %}
       <div class="glinna-form__group">
-        <label class="glinna-form__label" for="id_username">Login</label>
+        <label class="glinna-form__label" for="id_username">{% trans "Login" %}</label>
         <input class="glinna-form__input" type="text" id="id_username" name="username" autocomplete="username" required>
       </div>
       <div class="glinna-form__group">
-        <label class="glinna-form__label" for="id_password">Hasło</label>
+        <label class="glinna-form__label" for="id_password">{% trans "Hasło" %}</label>
         <div class="glinna-form__pass-wrap">
           <input class="glinna-form__input glinna-form__pass-input" type="password" id="id_password" name="password" autocomplete="current-password" required>
-          <button type="button" class="glinna-form__eye" data-pass-toggle aria-label="Pokaż lub ukryj hasło" aria-pressed="false">
+          <button type="button" class="glinna-form__eye" data-pass-toggle aria-label="{% trans 'Pokaż lub ukryj hasło' %}" aria-pressed="false">
             <svg class="glinna-form__eye-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
               <circle cx="12" cy="12" r="3"/>
@@ -23,14 +24,14 @@
           </button>
         </div>
       </div>
-      <button type="submit" class="glinna-btn glinna-btn--primary">Zaloguj się</button>
+      <button type="submit" class="glinna-btn glinna-btn--primary">{% trans "Zaloguj się" %}</button>
       <p class="glinna-auth__subtitle">
-        Jeszcze nie zarejestrowany? <a href="{% url 'accounts:register' %}" class="glinna-contact__link">Utwórz konto</a>
+        {% trans "Jeszcze nie zarejestrowany?" %} <a href="{% url 'accounts:register' %}" class="glinna-contact__link">{% trans "Utwórz konto" %}</a>
       </p>
       {% if form.errors %}
-        <p class="glinna-form__status" role="alert">Nieprawidłowy login lub hasło. Spróbuj ponownie.</p>
+        <p class="glinna-form__status" role="alert">{% trans "Nieprawidłowy login lub hasło. Spróbuj ponownie." %}</p>
         <p class="glinna-auth__subtitle">
-          <a href="{% url 'accounts:otp_request' %}" class="glinna-contact__link">Zapomniałeś hasła? (kod jednorazowy 15 min)</a>
+          <a href="{% url 'accounts:otp_request' %}" class="glinna-contact__link">{% trans "Zapomniałeś hasła? (kod jednorazowy 15 min)" %}</a>
         </p>
       {% endif %}
     </form>

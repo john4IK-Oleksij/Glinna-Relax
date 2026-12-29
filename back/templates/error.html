@@ -1,6 +1,6 @@
-{% load static %}
+{% load static i18n %}
 <!DOCTYPE html>
-<html lang="pl" class="glinna-html">
+<html lang="{{ LANGUAGE_CODE|default:'pl' }}" class="glinna-html">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
       <p class="glinna-error__code">{{ error_code|default:"404" }}</p>
       <h1 class="glinna-error__title">{{ error_title|default:"Zgubiłeś szlak w Puszczy Bukowej" }}</h1>
       <p class="glinna-error__desc">{{ error_desc|default:"Strona, której szukasz, nie istnieje lub została przeniesiona." }}</p>
-      <a href="/" class="glinna-btn glinna-btn--primary">Wróć na stronę główną</a>
+      <a href="{% url 'catalog:home' %}" class="glinna-btn glinna-btn--primary">{% trans "Wróć na stronę główną" %}</a>
     </div>
   </main>
 </body>

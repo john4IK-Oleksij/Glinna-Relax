@@ -1,0 +1,378 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "2 pokoje"
+msgstr "2 кімнати"
+
+msgid "30 km od Szczecina"
+msgstr "30 км від Щецина"
+
+msgid "Adres"
+msgstr "Адреса"
+
+msgid "Aktywnie nad wodą"
+msgstr "Активний відпочинок на воді"
+
+msgid "Anulować rezerwację?"
+msgstr "Скасувати бронювання?"
+
+msgid "Anuluj"
+msgstr "Скасувати"
+
+msgid "Anuluj rezerwację"
+msgstr "Скасувати бронювання"
+
+msgid "Atrakcje"
+msgstr "Розваги"
+
+msgid "Bezpośredni dostęp do jeziora Glinna, prywatny pomost, wypożyczalnia kajaków i katamaranów wodnych oraz świetne warunki do wędkowania."
+msgstr "Прямий вихід до озера Глінна, приватний пірс, прокат каяків і водних катамаранів, а також чудові умови для риболовлі."
+
+msgid "Blisko jeziora"
+msgstr "Поруч з озером"
+
+msgid "Brak aktywnych domków"
+msgstr "Немає активних будиночків"
+
+msgid "Brak rezerwacji w systemie."
+msgstr "У системі ще немає бронювань."
+
+msgid "Całoroczny relaks"
+msgstr "Цілорічний релакс"
+
+msgid "Czy na pewno chcesz anulować tę rezerwację? Termin zostanie zwolniony, a gość otrzyma powiadomienie email."
+msgstr "Ви впевнені, що хочете скасувати це бронювання? Дати будуть звільнені, а гість отримає сповіщення на email."
+
+msgid "Czy na pewno chcesz anulować tę rezerwację? Wybrany termin zostanie zwolniony. W sprawie zwrotu zadatku skontaktuj się z managerem kompleksu."
+msgstr "Ви впевнені, що хочете скасувати це бронювання? Обрані дати будуть звільнені. Щодо повернення завдатку зверніться до менеджера комплексу."
+
+msgid "Czy na pewno chcesz usunąć konto?"
+msgstr "Ви впевнені, що хочете видалити акаунт?"
+
+msgid "Dane logowania i profil"
+msgstr "Дані входу та профіль"
+
+msgid "Data przyjazdu"
+msgstr "Дата заїзду"
+
+msgid "Data wyjazdu"
+msgstr "Дата виїзду"
+
+msgid "Domek"
+msgstr "Будиночок"
+
+msgid "Domki"
+msgstr "Будиночки"
+
+msgid "Domki nad jeziorem"
+msgstr "Будиночки біля озера"
+
+msgid "Galeria"
+msgstr "Галерея"
+
+msgid "Galeria tła"
+msgstr "Фонова галерея"
+
+msgid "Gorąca kąpiel w drewnianej balii pod otwartym niebem w otoczeniu zieleni — idealny wieczorny relaks przez cały rok."
+msgstr "Гаряча купіль у дерев'яному чані просто неба в оточенні зелені — ідеальний вечірній релакс цілий рік."
+
+msgid "Gość (tylko odczyt)"
+msgstr "Гість (лише перегляд)"
+
+msgid "Hasło"
+msgstr "Пароль"
+
+msgid "Hydromasaż"
+msgstr "Гідромасаж"
+
+msgid "Imię i nazwisko"
+msgstr "Ім'я та прізвище"
+
+msgid "Interaktywna mapa ośrodka Glinna przy Puszczy Bukowej"
+msgstr "Інтерактивна карта комплексу Glinna біля Букової пущі"
+
+msgid "Jeszcze nie zarejestrowany?"
+msgstr "Ще не зареєстровані?"
+
+msgid "Jezioro, Kajaki & Katamarany"
+msgstr "Озеро, каяки та катамарани"
+
+msgid "Kajaki"
+msgstr "Каяки"
+
+msgid "Kameralna sauna beczkowa opalana drewnem tuż przy wodzie oraz klimatyczna strefa ogniska i grilla na długie wieczory z bliskimi."
+msgstr "Затишна сауна-бочка на дровах біля самої води та атмосферна зона вогнища й грилю для довгих вечорів із близькими."
+
+msgid "Kameralne domki z dwoma pokojami tuż nad jeziorem. Podgrzewana balia, sauna, ognisko na grill oraz kajaki i katamarany w otoczeniu ciszy lasu."
+msgstr "Затишні двокімнатні будиночки просто біля озера. Теплий чан, сауна, зона вогнища й грилю, а також каяки й катамарани в тиші лісу."
+
+msgid "Kameralne, dwupokojowe domki z tarasem, aneksem kuchennym i widokiem na zieleń. Idealne na rodzinny wypoczynek lub spokojny weekend we dwoje."
+msgstr "Затишні двокімнатні будиночки з терасою, мінікухнею та краєвидом на зелень. Ідеально для сімейного відпочинку або спокійних вихідних удвох."
+
+msgid "Katamarany"
+msgstr "Катамарани"
+
+msgid "Kliknij wybrany domek bezpośrednio na interaktywnej mapie terenu lub wybierz go z listy w formularzu."
+msgstr "Натисніть на обраний будиночок безпосередньо на інтерактивній карті території або виберіть його зі списку у формі."
+
+msgid "Kontakt"
+msgstr "Контакти"
+
+msgid "Kwota"
+msgstr "Сума"
+
+msgid "Liczba gości"
+msgstr "Кількість гостей"
+
+msgid "Login"
+msgstr "Логін"
+
+msgid "Mapa dojazdu"
+msgstr "Карта проїзду"
+
+msgid "Mapa terenu / Dodaj rezerwację telefoniczną"
+msgstr "Карта території / Додати телефонне бронювання"
+
+msgid "Mapa terenu i rezerwacja domku"
+msgstr "Карта території та бронювання будиночка"
+
+msgid "Masz już konto?"
+msgstr "Вже маєте акаунт?"
+
+msgid "Moje Konto"
+msgstr "Мій кабінет"
+
+msgid "Moje rezerwacje i historia"
+msgstr "Мої бронювання та історія"
+
+msgid "Na podany adres email wyślemy potwierdzenie rezerwacji i voucher PDF."
+msgstr "На вказаний email ми надішлемо підтвердження бронювання та PDF-ваучер."
+
+msgid "Następny slajd"
+msgstr "Наступний слайд"
+
+msgid "Nawigacja główna"
+msgstr "Головна навігація"
+
+msgid "Nie masz jeszcze żadnych rezerwacji."
+msgstr "У вас ще немає жодного бронювання."
+
+msgid "Nieprawidłowy login lub hasło. Spróbuj ponownie."
+msgstr "Невірний логін або пароль. Спробуйте ще раз."
+
+msgid "Nowe hasło"
+msgstr "Новий пароль"
+
+msgid "Obserwuj nas na Instagramie"
+msgstr "Підписуйтесь на наш Instagram"
+
+msgid "Oferta i atrakcje"
+msgstr "Пропозиція та розваги"
+
+msgid "Ognisko i Ciepło"
+msgstr "Вогнище та тепло"
+
+msgid "Ognisko i kociołek"
+msgstr "Вогнище та казанок"
+
+msgid "Ogród Dendrologiczny"
+msgstr "Дендрологічний сад"
+
+msgid "Okolica"
+msgstr "Околиці"
+
+msgid "Otwórz menu"
+msgstr "Відкрити меню"
+
+msgid "Panel Managera"
+msgstr "Панель менеджера"
+
+msgid "Pobierz voucher PDF"
+msgstr "Завантажити PDF-ваучер"
+
+msgid "Podaj swój email — wyślemy 6-cyfrowy kod jednorazowy ważny przez 15 minut."
+msgstr "Введіть свій email — ми надішлемо 6-значний одноразовий код, дійсний протягом 15 хвилин."
+
+msgid "Podgrzewana Balia w ogrodzie"
+msgstr "Теплий чан у саду"
+
+msgid "Podgrzewana balia"
+msgstr "Теплий чан"
+
+msgid "Pokaż lub ukryj hasło"
+msgstr "Показати або приховати пароль"
+
+msgid "Pomost i wędkarstwo"
+msgstr "Пірс та риболовля"
+
+msgid "Poprzedni slajd"
+msgstr "Попередній слайд"
+
+msgid "Potwierdź"
+msgstr "Підтвердити"
+
+msgid "Potwierdź + Voucher"
+msgstr "Підтвердити + Ваучер"
+
+msgid "Potwierdź działanie"
+msgstr "Підтвердіть дію"
+
+msgid "Prezentacja obiektu"
+msgstr "Презентація комплексу"
+
+msgid "Prosto z naszego Instagrama"
+msgstr "Прямо з нашого Instagram"
+
+msgid "Przełącz motyw"
+msgstr "Змінити тему"
+
+msgid "Puszcza Bukowa & Ogród Dendrologiczny"
+msgstr "Букова пуща та Дендрологічний сад"
+
+msgid "Rejestracja"
+msgstr "Реєстрація"
+
+msgid "Reset hasła (kod 15 min)"
+msgstr "Скидання пароля (код на 15 хв)"
+
+msgid "Rezerwacja"
+msgstr "Бронювання"
+
+msgid "Rezerwacja i Mapa Terenu"
+msgstr "Бронювання та карта території"
+
+msgid "Rezerwacja i dojazd"
+msgstr "Бронювання та проїзд"
+
+msgid "Rezerwacje i goście na terenie"
+msgstr "Бронювання та гості на території"
+
+msgid "Sauna beczkowa"
+msgstr "Сауна-бочка"
+
+msgid "Sprawdź dostępność"
+msgstr "Перевірити доступність"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Strefa Grill & Sauna nad jeziorem"
+msgstr "Зона грилю та сауна біля озера"
+
+msgid "Strefa Relaksu"
+msgstr "Зона релаксу"
+
+msgid "Strefa grillowa"
+msgstr "Зона грилю"
+
+msgid "Strona główna"
+msgstr "Головна сторінка"
+
+msgid "Szlaki leśne"
+msgstr "Лісові стежки"
+
+msgid "Szlaki piesze i rowerowe tuż za progiem, unikalny Ogród Dendrologiczny w Glinnej i zaledwie 30 minut drogi ze Szczecina."
+msgstr "Пішохідні та веломаршрути просто за порогом, унікальний Дендрологічний сад у Глінній і лише 30 хвилин їзди від Щецина."
+
+msgid "Taras i grill"
+msgstr "Тераса та гриль"
+
+msgid "Telefon"
+msgstr "Телефон"
+
+msgid "Termin"
+msgstr "Дати"
+
+msgid "Usuń konto (RODO)"
+msgstr "Видалити акаунт (GDPR)"
+
+msgid "Utwórz konto"
+msgstr "Створити акаунт"
+
+msgid "Wpisz 6-cyfrowy kod z wiadomości email oraz ustaw nowe hasło."
+msgstr "Введіть 6-значний код із листа та встановіть новий пароль."
+
+msgid "Wpisz kod jednorazowy"
+msgstr "Введіть одноразовий код"
+
+msgid "Wróć"
+msgstr "Назад"
+
+msgid "Wróć na stronę główną"
+msgstr "Повернутися на головну"
+
+msgid "Wszystkie Twoje dane osobowe zostaną trwale zanonimizowane (RODO), a Ty bezpowrotnie stracisz dostęp do konta i historii swoich rezerwacji. Czy na pewno chcesz kontynuować?"
+msgstr "Усі ваші персональні дані будуть безповоротно анонімізовані (GDPR), а ви назавжди втратите доступ до акаунту та історії бронювань. Ви впевнені, що хочете продовжити?"
+
+msgid "Wszystkie prawa zastrzeżone."
+msgstr "Усі права захищено."
+
+msgid "Wybierz domek"
+msgstr "Оберіть будиночок"
+
+msgid "Wybierz termin, kliknij wolny domek na mapie terenu lub wybierz go z listy poniżej."
+msgstr "Оберіть дати, натисніть на вільний будиночок на карті території або виберіть його зі списку нижче."
+
+msgid "Wybór języka"
+msgstr "Вибір мови"
+
+msgid "Wyślij kod jednorazowy"
+msgstr "Надіслати одноразовий код"
+
+msgid "Wyślij zapytanie o rezerwację"
+msgstr "Надіслати запит на бронювання"
+
+msgid "Zakwaterowanie"
+msgstr "Проживання"
+
+msgid "Zaloguj się"
+msgstr "Увійти"
+
+msgid "Zaloguj się, aby zarządzać swoimi rezerwacjami i pobrać voucher PDF."
+msgstr "Увійдіть, щоб керувати своїми бронюваннями та завантажити PDF-ваучер."
+
+msgid "Zamknij"
+msgstr "Закрити"
+
+msgid "Zapisz dane"
+msgstr "Зберегти дані"
+
+msgid "Zapisz nowe hasło"
+msgstr "Зберегти новий пароль"
+
+msgid "Zapomniałeś hasła?"
+msgstr "Забули пароль?"
+
+msgid "Zapomniałeś hasła? (kod jednorazowy 15 min)"
+msgstr "Забули пароль? (одноразовий код 15 хв)"
+
+msgid "Zarejestruj się"
+msgstr "Зареєструватися"
+
+msgid "Zarezerwuj pobyt"
+msgstr "Забронювати відпочинок"
+
+msgid "Zarezerwuj termin"
+msgstr "Забронювати дати"
+
+msgid "Zarezerwuj termin lub napisz do nas"
+msgstr "Забронюйте дати або напишіть нам"
+
+msgid "Zarządzanie rezerwacjami, mapa terenu oraz podgląd gości (tylko do odczytu)."
+msgstr "Керування бронюваннями, карта території та перегляд гостей (лише читання)."
+
+msgid "Zmiana hasła"
+msgstr "Зміна пароля"
+
+msgid "Zmień hasło"
+msgstr "Змінити пароль"
+
+msgid "doba"
+msgstr "доба"
+
+msgid "Żywa galeria"
+msgstr "Жива галерея"

@@ -1,49 +1,50 @@
 {% extends "base.html" %}
-{% block title %}Moje Konto — Glinna przy Puszczy Bukowej{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Moje Konto" %} — Glinna przy Puszczy Bukowej{% endblock %}
 {% block content %}
 <main class="glinna-detail">
   <div class="glinna-container">
-    <a href="{% url 'catalog:home' %}" class="glinna-detail__back">&larr; Strona główna</a>
+    <a href="{% url 'catalog:home' %}" class="glinna-detail__back">&larr; {% trans "Strona główna" %}</a>
     <h1 class="glinna-detail__title">{{ user.profile.display_label }}</h1>
 
     <section class="glinna-section">
-      <h2 class="glinna-section__title">Moje rezerwacje i historia</h2>
+      <h2 class="glinna-section__title">{% trans "Moje rezerwacje i historia" %}</h2>
       <div class="glinna-detail__cards">
         {% for res in reservations %}
           <article class="glinna-detail__card">
             <h3 class="glinna-detail__card-title">{{ res.reference_code }} — {{ res.cabin.name }}</h3>
             <p class="glinna-detail__card-text">
-              Termin: {{ res.check_in }} &rarr; {{ res.check_out }}<br>
-              Status: <strong>{{ res.get_status_display }}</strong><br>
-              Kwota: {{ res.total_price }} PLN
+              {% trans "Termin" %}: {{ res.check_in }} &rarr; {{ res.check_out }}<br>
+              {% trans "Status" %}: <strong>{{ res.get_status_display }}</strong><br>
+              {% trans "Kwota" %}: {{ res.total_price }} PLN
             </p>
             {% if res.status == "confirmed" or res.status == "completed" %}
-              <a href="{% url 'reservations:voucher' res.public_id %}" class="glinna-btn glinna-btn--primary glinna-btn--sm">Pobierz voucher PDF</a>
+              <a href="{% url 'reservations:voucher' res.public_id %}" class="glinna-btn glinna-btn--primary glinna-btn--sm">{% trans "Pobierz voucher PDF" %}</a>
             {% endif %}
             {% if res.status == "pending" or res.status == "confirmed" %}
-              <form method="post" action="{% url 'reservations:user_cancel' res.public_id %}" data-confirm-title="Anulować rezerwację {{ res.reference_code }}?" data-confirm-message="Czy na pewno chcesz anulować tę rezerwację? Wybrany termin zostanie zwolniony. W sprawie zwrotu zadatku skontaktuj się z managerem kompleksu.">
+              <form method="post" action="{% url 'reservations:user_cancel' res.public_id %}" data-confirm-title="{% trans 'Anulować rezerwację?' %}" data-confirm-message="{% trans 'Czy na pewno chcesz anulować tę rezerwację? Wybrany termin zostanie zwolniony. W sprawie zwrotu zadatku skontaktuj się z managerem kompleksu.' %}">
                 {% csrf_token %}
-                <button type="submit" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Anuluj rezerwację</button>
+                <button type="submit" class="glinna-btn glinna-btn--ghost glinna-btn--sm">{% trans "Anuluj rezerwację" %}</button>
               </form>
             {% endif %}
           </article>
         {% empty %}
-          <p class="glinna-detail__card-text">Nie masz jeszcze żadnych rezerwacji.</p>
+          <p class="glinna-detail__card-text">{% trans "Nie masz jeszcze żadnych rezerwacji." %}</p>
         {% endfor %}
       </div>
     </section>
 
     <section class="glinna-section">
-      <h2 class="glinna-section__title">Dane logowania i profil</h2>
+      <h2 class="glinna-section__title">{% trans "Dane logowania i profil" %}</h2>
       <form class="glinna-form" method="post" action="">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit" class="glinna-btn glinna-btn--primary">Zapisz dane</button>
+        <button type="submit" class="glinna-btn glinna-btn--primary">{% trans "Zapisz dane" %}</button>
       </form>
-      <a href="{% url 'accounts:password_change' %}" class="glinna-btn glinna-btn--ghost">Zmień hasło</a>
-      <form method="post" action="{% url 'accounts:gdpr_delete' %}" data-confirm-title="Czy na pewno chcesz usunąć konto?" data-confirm-message="Wszystkie Twoje dane osobowe zostaną trwale zanonimizowane (RODO), a Ty bezpowrotnie stracisz dostęp do konta i historii swoich rezerwacji. Czy na pewno chcesz kontynuować?">
+      <a href="{% url 'accounts:password_change' %}" class="glinna-btn glinna-btn--ghost">{% trans "Zmień hasło" %}</a>
+      <form method="post" action="{% url 'accounts:gdpr_delete' %}" data-confirm-title="{% trans 'Czy na pewno chcesz usunąć konto?' %}" data-confirm-message="{% trans 'Wszystkie Twoje dane osobowe zostaną trwale zanonimizowane (RODO), a Ty bezpowrotnie stracisz dostęp do konta i historii swoich rezerwacji. Czy na pewno chcesz kontynuować?' %}">
         {% csrf_token %}
-        <button type="submit" class="glinna-btn glinna-btn--ghost">Usuń konto (RODO)</button>
+        <button type="submit" class="glinna-btn glinna-btn--ghost">{% trans "Usuń konto (RODO)" %}</button>
       </form>
     </section>
   </div>

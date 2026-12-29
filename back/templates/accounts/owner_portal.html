@@ -1,39 +1,40 @@
 {% extends "base.html" %}
-{% block title %}Panel Managera — Glinna przy Puszczy Bukowej{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Panel Managera" %} — Glinna przy Puszczy Bukowej{% endblock %}
 {% block content %}
 <main class="glinna-detail">
   <div class="glinna-container">
-    <a href="{% url 'catalog:home' %}" class="glinna-detail__back">&larr; Strona główna</a>
+    <a href="{% url 'catalog:home' %}" class="glinna-detail__back">&larr; {% trans "Strona główna" %}</a>
     <h1 class="glinna-detail__title">{{ user.profile.display_label }}</h1>
-    <p class="glinna-detail__lead">Zarządzanie rezerwacjami, mapa terenu oraz podgląd gości (tylko do odczytu).</p>
-    <a href="{% url 'reservations:booking' %}" class="glinna-btn glinna-btn--primary">Mapa terenu / Dodaj rezerwację telefoniczną</a>
+    <p class="glinna-detail__lead">{% trans "Zarządzanie rezerwacjami, mapa terenu oraz podgląd gości (tylko do odczytu)." %}</p>
+    <a href="{% url 'reservations:booking' %}" class="glinna-btn glinna-btn--primary">{% trans "Mapa terenu / Dodaj rezerwację telefoniczną" %}</a>
 
     <section class="glinna-section">
-      <h2 class="glinna-section__title">Rezerwacje i goście na terenie</h2>
+      <h2 class="glinna-section__title">{% trans "Rezerwacje i goście na terenie" %}</h2>
       <div class="glinna-detail__cards">
         {% for res in reservations %}
           <article class="glinna-detail__card">
             <h3 class="glinna-detail__card-title">{{ res.reference_code }} — {{ res.cabin.name }}</h3>
             <p class="glinna-detail__card-text">
-              Gość (tylko odczyt): {{ res.guest_name }} | {{ res.guest_phone }} | {{ res.guest_email }}<br>
-              Termin: {{ res.check_in }} &rarr; {{ res.check_out }}<br>
-              Status: <strong>{{ res.get_status_display }}</strong>
+              {% trans "Gość (tylko odczyt)" %}: {{ res.guest_name }} | {{ res.guest_phone }} | {{ res.guest_email }}<br>
+              {% trans "Termin" %}: {{ res.check_in }} &rarr; {{ res.check_out }}<br>
+              {% trans "Status" %}: <strong>{{ res.get_status_display }}</strong>
             </p>
             {% if res.status == "pending" %}
               <form method="post" action="{% url 'reservations:owner_confirm' res.public_id %}">
                 {% csrf_token %}
-                <button type="submit" class="glinna-btn glinna-btn--primary glinna-btn--sm">Potwierdź + Voucher</button>
+                <button type="submit" class="glinna-btn glinna-btn--primary glinna-btn--sm">{% trans "Potwierdź + Voucher" %}</button>
               </form>
             {% endif %}
             {% if res.status == "pending" or res.status == "confirmed" %}
-              <form method="post" action="{% url 'reservations:owner_cancel' res.public_id %}" data-confirm-title="Anulować rezerwację {{ res.reference_code }}?" data-confirm-message="Czy na pewno chcesz anulować rezerwację gościa {{ res.guest_name }}? Termin zostanie zwolniony, a gość otrzyma powiadomienie email.">
+              <form method="post" action="{% url 'reservations:owner_cancel' res.public_id %}" data-confirm-title="{% trans 'Anulować rezerwację?' %}" data-confirm-message="{% trans 'Czy na pewno chcesz anulować tę rezerwację? Termin zostanie zwolniony, a gość otrzyma powiadomienie email.' %}">
                 {% csrf_token %}
-                <button type="submit" class="glinna-btn glinna-btn--ghost glinna-btn--sm">Anuluj</button>
+                <button type="submit" class="glinna-btn glinna-btn--ghost glinna-btn--sm">{% trans "Anuluj" %}</button>
               </form>
             {% endif %}
           </article>
         {% empty %}
-          <p class="glinna-detail__card-text">Brak rezerwacji w systemie.</p>
+          <p class="glinna-detail__card-text">{% trans "Brak rezerwacji w systemie." %}</p>
         {% endfor %}
       </div>
     </section>

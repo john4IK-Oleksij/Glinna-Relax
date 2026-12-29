@@ -128,3 +128,29 @@ def test_unified_error_middleware_renders_friendly_page_for_405(client: Client) 
     assert resp.status_code == 405
     assert resp.get("X-Glinna-Error-Rendered") == "1"
     assert "Ta akcja nie jest dostępna" in resp.content.decode("utf-8")
+
+
+@pytest.mark.django_db
+def test_i18n_multilingual_routes_and_switcher(client: Client) -> None:
+    resp_pl = client.get("/")
+    assert resp_pl.status_code == 200
+    html_pl = resp_pl.content.decode("utf-8")
+    assert "Zarezerwuj pobyt" in html_pl
+    assert "hl=pl" in html_pl
+
+    resp_de = client.get("/de/")
+    assert resp_de.status_code == 200
+    html_de = resp_de.content.decode("utf-8")
+    assert "Aufenthalt buchen" in html_de
+    assert "hl=de" in html_de
+
+    resp_uk = client.get("/uk/")
+    assert resp_uk.status_code == 200
+    html_uk = resp_uk.content.decode("utf-8")
+    assert "Забронювати відпочинок" in html_uk
+    assert "hl=uk" in html_uk
+
+    resp_switch = client.post("/i18n/setlang/", {"language": "de", "next": "/"})
+    assert resp_switch.status_code == 302
+    assert resp_switch.headers["Location"].startswith("/de/")
+

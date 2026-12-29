@@ -1,13 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Rezerwacja {{ reservation.reference_code }} — Glinna{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Rezerwacja" %} {{ reservation.reference_code }} — Glinna{% endblock %}
 {% block content %}
 <main class="glinna-detail">
   <div class="glinna-container">
-    <a href="{% url 'catalog:home' %}" class="glinna-detail__back">&larr; Wróć na stronę główną</a>
-    <h1 class="glinna-detail__title">Rezerwacja {{ reservation.reference_code }}</h1>
+    <a href="{% url 'catalog:home' %}" class="glinna-detail__back">&larr; {% trans "Wróć na stronę główną" %}</a>
+    <h1 class="glinna-detail__title">{% trans "Rezerwacja" %} {{ reservation.reference_code }}</h1>
     <p class="glinna-detail__lead">
-      Domek: {{ reservation.cabin.name }} | {{ reservation.check_in }} &rarr; {{ reservation.check_out }} |
-      Status: {{ reservation.get_status_display }} | Kwota: {{ reservation.total_price }} PLN
+      {% trans "Domek" %}: {{ reservation.cabin.name }} | {{ reservation.check_in }} &rarr; {{ reservation.check_out }} |
+      {% trans "Status" %}: {{ reservation.get_status_display }} | {% trans "Kwota" %}: {{ reservation.total_price }} PLN
     </p>
   </div>
 </main>
