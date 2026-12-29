@@ -31,7 +31,6 @@
         <div class="glinna-header__actions">
           <form method="post" action="{% url 'set_language' %}">
             {% csrf_token %}
-            <input type="hidden" name="next" value="{{ request.get_full_path }}">
             <select class="glinna-header__lang" name="language" aria-label="{% trans 'Wybór języka' %}" data-lang-select>
               <option value="pl"{% if LANGUAGE_CODE == "pl" %} selected{% endif %}>PL</option>
               <option value="de"{% if LANGUAGE_CODE == "de" %} selected{% endif %}>DE</option>

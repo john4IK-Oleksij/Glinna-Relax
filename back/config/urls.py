@@ -9,11 +9,11 @@ from django.contrib import admin
 from django.urls import include, path
 
 urlpatterns = [
-    path("i18n/", include("django.conf.urls.i18n")),
     path("backstage/", admin.site.urls),
 ]
 
 urlpatterns += i18n_patterns(
+    path("i18n/", include("django.conf.urls.i18n")),
     path("", include("catalog.urls")),
     path("", include("accounts.urls")),
     path("", include("reservations.urls")),

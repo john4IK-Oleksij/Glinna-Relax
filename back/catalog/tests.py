@@ -150,7 +150,15 @@ def test_i18n_multilingual_routes_and_switcher(client: Client) -> None:
     assert "Забронювати відпочинок" in html_uk
     assert "hl=uk" in html_uk
 
-    resp_switch = client.post("/i18n/setlang/", {"language": "de", "next": "/"})
+    resp_switch = client.post("/i18n/setlang/", {"language": "de"}, HTTP_REFERER="http://testserver/")
     assert resp_switch.status_code == 302
-    assert resp_switch.headers["Location"].startswith("/de/")
+    assert resp_switch.headers["Location"] == "http://testserver/de/"
+
+    resp_uk_to_pl = client.post("/uk/i18n/setlang/", {"language": "pl"}, HTTP_REFERER="http://testserver/uk/")
+    assert resp_uk_to_pl.status_code == 302
+    assert resp_uk_to_pl.headers["Location"] == "http://testserver/"
+
+    resp_uk_to_de = client.post("/uk/i18n/setlang/", {"language": "de"}, HTTP_REFERER="http://testserver/uk/")
+    assert resp_uk_to_de.status_code == 302
+    assert resp_uk_to_de.headers["Location"] == "http://testserver/de/"
 
