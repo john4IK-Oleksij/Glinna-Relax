@@ -301,4 +301,11 @@
       });
     });
   }
+  // 11. Language Switcher (submits Django /i18n/setlang/ form cleanly)
+  document.querySelectorAll("[data-lang-select]").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      const form = sel.closest("form");
+      if (form) form.submit();
+    });
+  });
 })();

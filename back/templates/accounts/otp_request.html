@@ -1,14 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Reset hasła (kod 15 min) — Glinna{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Reset hasła (kod 15 min)" %} — Glinna{% endblock %}
 {% block content %}
 <main class="glinna-auth">
   <div class="glinna-auth__box">
-    <h1 class="glinna-auth__title">Zapomniałeś hasła?</h1>
-    <p class="glinna-auth__subtitle">Podaj swój email — wyślemy 6-cyfrowy kod jednorazowy ważny przez 15 minut.</p>
+    <h1 class="glinna-auth__title">{% trans "Zapomniałeś hasła?" %}</h1>
+    <p class="glinna-auth__subtitle">{% trans "Podaj swój email — wyślemy 6-cyfrowy kod jednorazowy ważny przez 15 minut." %}</p>
     <form class="glinna-form" method="post" action="">
       {% csrf_token %}
       {{ form.as_p }}
-      <button type="submit" class="glinna-btn glinna-btn--primary">Wyślij kod jednorazowy</button>
+      <button type="submit" class="glinna-btn glinna-btn--primary">{% trans "Wyślij kod jednorazowy" %}</button>
     </form>
   </div>
 </main>

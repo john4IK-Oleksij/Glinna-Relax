@@ -1,0 +1,378 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "2 pokoje"
+msgstr "2 Zimmer"
+
+msgid "30 km od Szczecina"
+msgstr "30 km von Stettin"
+
+msgid "Adres"
+msgstr "Adresse"
+
+msgid "Aktywnie nad wodą"
+msgstr "Aktiv am Wasser"
+
+msgid "Anulować rezerwację?"
+msgstr "Reservierung stornieren?"
+
+msgid "Anuluj"
+msgstr "Stornieren"
+
+msgid "Anuluj rezerwację"
+msgstr "Reservierung stornieren"
+
+msgid "Atrakcje"
+msgstr "Attraktionen"
+
+msgid "Bezpośredni dostęp do jeziora Glinna, prywatny pomost, wypożyczalnia kajaków i katamaranów wodnych oraz świetne warunki do wędkowania."
+msgstr "Direkter Zugang zum Glinna-See, privater Steg, Kajak- und Katamaranverleih sowie hervorragende Angelbedingungen."
+
+msgid "Blisko jeziora"
+msgstr "Direkt am See"
+
+msgid "Brak aktywnych domków"
+msgstr "Keine aktiven Ferienhäuser"
+
+msgid "Brak rezerwacji w systemie."
+msgstr "Keine Reservierungen im System."
+
+msgid "Całoroczny relaks"
+msgstr "Ganzjährige Entspannung"
+
+msgid "Czy na pewno chcesz anulować tę rezerwację? Termin zostanie zwolniony, a gość otrzyma powiadomienie email."
+msgstr "Möchten Sie diese Reservierung wirklich stornieren? Der Termin wird freigegeben und der Gast erhält eine E-Mail-Benachrichtigung."
+
+msgid "Czy na pewno chcesz anulować tę rezerwację? Wybrany termin zostanie zwolniony. W sprawie zwrotu zadatku skontaktuj się z managerem kompleksu."
+msgstr "Möchten Sie diese Reservierung wirklich stornieren? Der gewählte Termin wird freigegeben. Für die Rückerstattung der Anzahlung kontaktieren Sie bitte den Manager."
+
+msgid "Czy na pewno chcesz usunąć konto?"
+msgstr "Möchten Sie Ihr Konto wirklich löschen?"
+
+msgid "Dane logowania i profil"
+msgstr "Zugangsdaten und Profil"
+
+msgid "Data przyjazdu"
+msgstr "Anreisedatum"
+
+msgid "Data wyjazdu"
+msgstr "Abreisedatum"
+
+msgid "Domek"
+msgstr "Ferienhaus"
+
+msgid "Domki"
+msgstr "Ferienhäuser"
+
+msgid "Domki nad jeziorem"
+msgstr "Ferienhäuser am See"
+
+msgid "Galeria"
+msgstr "Galerie"
+
+msgid "Galeria tła"
+msgstr "Hintergrundgalerie"
+
+msgid "Gorąca kąpiel w drewnianej balii pod otwartym niebem w otoczeniu zieleni — idealny wieczorny relaks przez cały rok."
+msgstr "Ein heißes Bad im hölzernen Badefass unter freiem Himmel im Grünen — perfekte Abendentspannung das ganze Jahr über."
+
+msgid "Gość (tylko odczyt)"
+msgstr "Gast (nur Lesen)"
+
+msgid "Hasło"
+msgstr "Passwort"
+
+msgid "Hydromasaż"
+msgstr "Hydromassage"
+
+msgid "Imię i nazwisko"
+msgstr "Vor- und Nachname"
+
+msgid "Interaktywna mapa ośrodka Glinna przy Puszczy Bukowej"
+msgstr "Interaktive Karte des Resorts Glinna am Buchwald"
+
+msgid "Jeszcze nie zarejestrowany?"
+msgstr "Noch nicht registriert?"
+
+msgid "Jezioro, Kajaki & Katamarany"
+msgstr "See, Kajaks & Katamarane"
+
+msgid "Kajaki"
+msgstr "Kajaks"
+
+msgid "Kameralna sauna beczkowa opalana drewnem tuż przy wodzie oraz klimatyczna strefa ogniska i grilla na długie wieczory z bliskimi."
+msgstr "Gemütliche holzbefeuerte Fasssauna direkt am Wasser sowie eine stimmungsvolle Lagerfeuer- und Grillzone für lange Abende."
+
+msgid "Kameralne domki z dwoma pokojami tuż nad jeziorem. Podgrzewana balia, sauna, ognisko na grill oraz kajaki i katamarany w otoczeniu ciszy lasu."
+msgstr "Gemütliche Zweizimmer-Ferienhäuser direkt am See. Beheiztes Badefass, Sauna, Grillplatz sowie Kajaks und Katamarane inmitten der Waldstille."
+
+msgid "Kameralne, dwupokojowe domki z tarasem, aneksem kuchennym i widokiem na zieleń. Idealne na rodzinny wypoczynek lub spokojny weekend we dwoje."
+msgstr "Gemütliche Zweizimmer-Ferienhäuser mit Terrasse, Küchenzeile und Blick ins Grüne. Ideal für den Familienurlaub oder ein ruhiges Wochenende zu zweit."
+
+msgid "Katamarany"
+msgstr "Katamarane"
+
+msgid "Kliknij wybrany domek bezpośrednio na interaktywnej mapie terenu lub wybierz go z listy w formularzu."
+msgstr "Klicken Sie das gewünschte Ferienhaus direkt auf der interaktiven Karte an oder wählen Sie es aus der Liste im Formular."
+
+msgid "Kontakt"
+msgstr "Kontakt"
+
+msgid "Kwota"
+msgstr "Betrag"
+
+msgid "Liczba gości"
+msgstr "Anzahl der Gäste"
+
+msgid "Login"
+msgstr "Benutzername"
+
+msgid "Mapa dojazdu"
+msgstr "Anfahrtskarte"
+
+msgid "Mapa terenu / Dodaj rezerwację telefoniczną"
+msgstr "Geländekarte / Telefonische Reservierung hinzufügen"
+
+msgid "Mapa terenu i rezerwacja domku"
+msgstr "Geländekarte & Hausreservierung"
+
+msgid "Masz już konto?"
+msgstr "Haben Sie bereits ein Konto?"
+
+msgid "Moje Konto"
+msgstr "Mein Konto"
+
+msgid "Moje rezerwacje i historia"
+msgstr "Meine Reservierungen & Verlauf"
+
+msgid "Na podany adres email wyślemy potwierdzenie rezerwacji i voucher PDF."
+msgstr "An diese E-Mail-Adresse senden wir die Reservierungsbestätigung und den PDF-Gutschein."
+
+msgid "Następny slajd"
+msgstr "Nächste Folie"
+
+msgid "Nawigacja główna"
+msgstr "Hauptnavigation"
+
+msgid "Nie masz jeszcze żadnych rezerwacji."
+msgstr "Sie haben noch keine Reservierungen."
+
+msgid "Nieprawidłowy login lub hasło. Spróbuj ponownie."
+msgstr "Ungültiger Benutzername oder falsches Passwort. Bitte versuchen Sie es erneut."
+
+msgid "Nowe hasło"
+msgstr "Neues Passwort"
+
+msgid "Obserwuj nas na Instagramie"
+msgstr "Folgen Sie uns auf Instagram"
+
+msgid "Oferta i atrakcje"
+msgstr "Angebot & Attraktionen"
+
+msgid "Ognisko i Ciepło"
+msgstr "Lagerfeuer & Wärme"
+
+msgid "Ognisko i kociołek"
+msgstr "Lagerfeuer & Kessel"
+
+msgid "Ogród Dendrologiczny"
+msgstr "Dendrologischer Garten"
+
+msgid "Okolica"
+msgstr "Umgebung"
+
+msgid "Otwórz menu"
+msgstr "Menü öffnen"
+
+msgid "Panel Managera"
+msgstr "Manager-Panel"
+
+msgid "Pobierz voucher PDF"
+msgstr "PDF-Gutschein herunterladen"
+
+msgid "Podaj swój email — wyślemy 6-cyfrowy kod jednorazowy ważny przez 15 minut."
+msgstr "Geben Sie Ihre E-Mail-Adresse ein — wir senden einen 6-stelligen Einmalcode (15 Min. gültig)."
+
+msgid "Podgrzewana Balia w ogrodzie"
+msgstr "Beheiztes Badefass im Garten"
+
+msgid "Podgrzewana balia"
+msgstr "Beheiztes Badefass"
+
+msgid "Pokaż lub ukryj hasło"
+msgstr "Passwort anzeigen oder verbergen"
+
+msgid "Pomost i wędkarstwo"
+msgstr "Steg & Angeln"
+
+msgid "Poprzedni slajd"
+msgstr "Vorherige Folie"
+
+msgid "Potwierdź"
+msgstr "Bestätigen"
+
+msgid "Potwierdź + Voucher"
+msgstr "Bestätigen + Gutschein"
+
+msgid "Potwierdź działanie"
+msgstr "Aktion bestätigen"
+
+msgid "Prezentacja obiektu"
+msgstr "Objektpräsentation"
+
+msgid "Prosto z naszego Instagrama"
+msgstr "Direkt von unserem Instagram"
+
+msgid "Przełącz motyw"
+msgstr "Design wechseln"
+
+msgid "Puszcza Bukowa & Ogród Dendrologiczny"
+msgstr "Buchwald & Dendrologischer Garten"
+
+msgid "Rejestracja"
+msgstr "Registrierung"
+
+msgid "Reset hasła (kod 15 min)"
+msgstr "Passwort zurücksetzen (15-Min-Code)"
+
+msgid "Rezerwacja"
+msgstr "Reservierung"
+
+msgid "Rezerwacja i Mapa Terenu"
+msgstr "Reservierung & Geländekarte"
+
+msgid "Rezerwacja i dojazd"
+msgstr "Reservierung & Anfahrt"
+
+msgid "Rezerwacje i goście na terenie"
+msgstr "Reservierungen & Gäste vor Ort"
+
+msgid "Sauna beczkowa"
+msgstr "Fasssauna"
+
+msgid "Sprawdź dostępność"
+msgstr "Verfügbarkeit prüfen"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Strefa Grill & Sauna nad jeziorem"
+msgstr "Grill- & Saunazone am See"
+
+msgid "Strefa Relaksu"
+msgstr "Entspannungszone"
+
+msgid "Strefa grillowa"
+msgstr "Grillzone"
+
+msgid "Strona główna"
+msgstr "Startseite"
+
+msgid "Szlaki leśne"
+msgstr "Waldwege"
+
+msgid "Szlaki piesze i rowerowe tuż za progiem, unikalny Ogród Dendrologiczny w Glinnej i zaledwie 30 minut drogi ze Szczecina."
+msgstr "Wander- und Radwege direkt vor der Tür, der einzigartige Dendrologische Garten in Glinna und nur 30 Minuten von Stettin entfernt."
+
+msgid "Taras i grill"
+msgstr "Terrasse & Grill"
+
+msgid "Telefon"
+msgstr "Telefon"
+
+msgid "Termin"
+msgstr "Zeitraum"
+
+msgid "Usuń konto (RODO)"
+msgstr "Konto löschen (DSGVO)"
+
+msgid "Utwórz konto"
+msgstr "Konto erstellen"
+
+msgid "Wpisz 6-cyfrowy kod z wiadomości email oraz ustaw nowe hasło."
+msgstr "Geben Sie den 6-stelligen Code aus der E-Mail ein und legen Sie ein neues Passwort fest."
+
+msgid "Wpisz kod jednorazowy"
+msgstr "Einmalcode eingeben"
+
+msgid "Wróć"
+msgstr "Zurück"
+
+msgid "Wróć na stronę główną"
+msgstr "Zurück zur Startseite"
+
+msgid "Wszystkie Twoje dane osobowe zostaną trwale zanonimizowane (RODO), a Ty bezpowrotnie stracisz dostęp do konta i historii swoich rezerwacji. Czy na pewno chcesz kontynuować?"
+msgstr "Alle Ihre personenbezogenen Daten werden dauerhaft anonymisiert (DSGVO) und Sie verlieren unwiderruflich den Zugang zu Ihrem Konto und Ihrer Reservierungshistorie. Möchten Sie wirklich fortfahren?"
+
+msgid "Wszystkie prawa zastrzeżone."
+msgstr "Alle Rechte vorbehalten."
+
+msgid "Wybierz domek"
+msgstr "Ferienhaus wählen"
+
+msgid "Wybierz termin, kliknij wolny domek na mapie terenu lub wybierz go z listy poniżej."
+msgstr "Wählen Sie den Zeitraum, klicken Sie ein freies Ferienhaus auf der Karte an oder wählen Sie es aus der Liste unten."
+
+msgid "Wybór języka"
+msgstr "Sprachauswahl"
+
+msgid "Wyślij kod jednorazowy"
+msgstr "Einmalcode senden"
+
+msgid "Wyślij zapytanie o rezerwację"
+msgstr "Reservierungsanfrage senden"
+
+msgid "Zakwaterowanie"
+msgstr "Unterkunft"
+
+msgid "Zaloguj się"
+msgstr "Anmelden"
+
+msgid "Zaloguj się, aby zarządzać swoimi rezerwacjami i pobrać voucher PDF."
+msgstr "Melden Sie sich an, um Ihre Reservierungen zu verwalten und den PDF-Gutschein herunterzuladen."
+
+msgid "Zamknij"
+msgstr "Schließen"
+
+msgid "Zapisz dane"
+msgstr "Daten speichern"
+
+msgid "Zapisz nowe hasło"
+msgstr "Neues Passwort speichern"
+
+msgid "Zapomniałeś hasła?"
+msgstr "Passwort vergessen?"
+
+msgid "Zapomniałeś hasła? (kod jednorazowy 15 min)"
+msgstr "Passwort vergessen? (Einmalcode 15 Min.)"
+
+msgid "Zarejestruj się"
+msgstr "Registrieren"
+
+msgid "Zarezerwuj pobyt"
+msgstr "Aufenthalt buchen"
+
+msgid "Zarezerwuj termin"
+msgstr "Termin reservieren"
+
+msgid "Zarezerwuj termin lub napisz do nas"
+msgstr "Termin reservieren oder uns schreiben"
+
+msgid "Zarządzanie rezerwacjami, mapa terenu oraz podgląd gości (tylko do odczytu)."
+msgstr "Reservierungsverwaltung, Geländekarte und Gästeübersicht (nur Lesen)."
+
+msgid "Zmiana hasła"
+msgstr "Passwort ändern"
+
+msgid "Zmień hasło"
+msgstr "Passwort ändern"
+
+msgid "doba"
+msgstr "Nacht"
+
+msgid "Żywa galeria"
+msgstr "Live-Galerie"

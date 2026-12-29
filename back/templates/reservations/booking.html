@@ -1,10 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Rezerwacja i Mapa Terenu — Glinna przy Puszczy Bukowej{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Rezerwacja i Mapa Terenu" %} — Glinna przy Puszczy Bukowej{% endblock %}
 {% block content %}
 <main class="glinna-detail">
   <div class="glinna-container">
-    <h1 class="glinna-detail__title">Mapa terenu i rezerwacja domku</h1>
-    <p class="glinna-detail__lead">Wybierz termin, kliknij wolny domek na mapie terenu lub wybierz go z listy poniżej.</p>
+    <h1 class="glinna-detail__title">{% trans "Mapa terenu i rezerwacja domku" %}</h1>
+    <p class="glinna-detail__lead">{% trans "Wybierz termin, kliknij wolny domek na mapie terenu lub wybierz go z listy poniżej." %}</p>
 
     {% if error_message %}
       <p class="glinna-form__status">{{ error_message }}</p>
@@ -12,7 +13,7 @@
 
     <!-- Interactive Territory Map (Lake Glinna left, open meadow center, 5 cabins right) -->
     <div class="glinna-territory-map" data-territory-map>
-      <svg class="glinna-territory-map__svg" viewBox="0 0 800 380" role="img" aria-label="Interaktywna mapa ośrodka Glinna przy Puszczy Bukowej">
+      <svg class="glinna-territory-map__svg" viewBox="0 0 800 380" role="img" aria-label="{% trans 'Interaktywna mapa ośrodka Glinna przy Puszczy Bukowej' %}">
         <rect width="800" height="380" fill="#16221B"/>
         <path d="M0 0 H255 Q215 190 165 380 H0 Z" fill="#1D4D66"/>
         <text x="48" y="175" fill="#F5EFE6" font-size="20">Jezioro Glinna</text>
@@ -39,35 +40,35 @@
       {% csrf_token %}
       <div class="glinna-form__row">
         <div class="glinna-form__group">
-          <label class="glinna-form__label" for="id_check_in">Data przyjazdu</label>
+          <label class="glinna-form__label" for="id_check_in">{% trans "Data przyjazdu" %}</label>
           <input class="glinna-form__input" type="date" id="id_check_in" name="check_in" required>
         </div>
         <div class="glinna-form__group">
-          <label class="glinna-form__label" for="id_check_out">Data wyjazdu</label>
+          <label class="glinna-form__label" for="id_check_out">{% trans "Data wyjazdu" %}</label>
           <input class="glinna-form__input" type="date" id="id_check_out" name="check_out" required>
         </div>
       </div>
       <div class="glinna-form__row">
         <div class="glinna-form__group">
-          <label class="glinna-form__label" for="id_cabin">Wybierz domek</label>
+          <label class="glinna-form__label" for="id_cabin">{% trans "Wybierz domek" %}</label>
           <select class="glinna-form__select" id="id_cabin" name="cabin" required>
             {% for cabin in cabins %}
-              <option value="{{ cabin.pk }}">{{ cabin.name }} ({{ cabin.base_price_per_night }} zł/doba)</option>
+              <option value="{{ cabin.pk }}">{{ cabin.name }} ({{ cabin.base_price_per_night }} zł/{% trans "doba" %})</option>
             {% endfor %}
           </select>
         </div>
         <div class="glinna-form__group">
-          <label class="glinna-form__label" for="id_guests_count">Liczba gości</label>
+          <label class="glinna-form__label" for="id_guests_count">{% trans "Liczba gości" %}</label>
           <input class="glinna-form__input" type="number" id="id_guests_count" name="guests_count" min="1" max="6" value="2" required>
         </div>
       </div>
       <div class="glinna-form__row">
         <div class="glinna-form__group">
-          <label class="glinna-form__label" for="id_guest_name">Imię i nazwisko</label>
+          <label class="glinna-form__label" for="id_guest_name">{% trans "Imię i nazwisko" %}</label>
           <input class="glinna-form__input" type="text" id="id_guest_name" name="guest_name" autocomplete="name" required>
         </div>
         <div class="glinna-form__group">
-          <label class="glinna-form__label" for="id_guest_phone">Telefon</label>
+          <label class="glinna-form__label" for="id_guest_phone">{% trans "Telefon" %}</label>
           <input class="glinna-form__input" type="tel" id="id_guest_phone" name="guest_phone" autocomplete="tel" required>
         </div>
       </div>
@@ -75,7 +76,7 @@
         <label class="glinna-form__label" for="id_guest_email">Email</label>
         <input class="glinna-form__input" type="email" id="id_guest_email" name="guest_email" autocomplete="email" required>
       </div>
-      <button type="submit" class="glinna-btn glinna-btn--primary">Zarezerwuj termin</button>
+      <button type="submit" class="glinna-btn glinna-btn--primary">{% trans "Zarezerwuj termin" %}</button>
     </form>
   </div>
 </main>
