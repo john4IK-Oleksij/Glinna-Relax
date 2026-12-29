@@ -310,19 +310,18 @@
   });
 
   // 12. Booking date auto-sync: selecting check-in sets check-out min & default value
-  [
-    ["booking-checkin", "booking-checkout"],
-    ["id_check_in", "id_check_out"],
-  ].forEach(([inId, outId]) => {
-    const checkInEl = document.getElementById(inId);
-    const checkOutEl = document.getElementById(outId);
-    if (!checkInEl || !checkOutEl) return;
-    checkInEl.addEventListener("change", () => {
+  document.querySelectorAll('input[name="check_in"]').forEach((checkInEl) => {
+    const form = checkInEl.closest("form");
+    const checkOutEl = form ? form.querySelector('input[name="check_out"]') : null;
+    if (!checkOutEl) return;
+    const syncDates = () => {
       if (!checkInEl.value) return;
       checkOutEl.min = checkInEl.value;
       if (!checkOutEl.value || checkOutEl.value < checkInEl.value) {
         checkOutEl.value = checkInEl.value;
       }
-    });
+    };
+    checkInEl.addEventListener("change", syncDates);
+    checkInEl.addEventListener("input", syncDates);
   });
 })();
