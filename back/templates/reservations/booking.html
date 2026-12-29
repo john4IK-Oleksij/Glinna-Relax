@@ -57,11 +57,11 @@
       <div class="glinna-form__row">
         <div class="glinna-form__group">
           <label class="glinna-form__label" for="id_check_in">{% trans "Data przyjazdu" %}</label>
-          <input class="glinna-form__input" type="date" id="id_check_in" name="check_in" required>
+          <input class="glinna-form__input" type="date" id="id_check_in" name="check_in" value="{{ draft.check_in|default:'' }}" required>
         </div>
         <div class="glinna-form__group">
           <label class="glinna-form__label" for="id_check_out">{% trans "Data wyjazdu" %}</label>
-          <input class="glinna-form__input" type="date" id="id_check_out" name="check_out" required>
+          <input class="glinna-form__input" type="date" id="id_check_out" name="check_out" value="{{ draft.check_out|default:'' }}" required>
         </div>
       </div>
       <div class="glinna-form__row">
@@ -69,28 +69,28 @@
           <label class="glinna-form__label" for="id_cabin">{% trans "Wybierz domek" %}</label>
           <select class="glinna-form__select" id="id_cabin" name="cabin" required>
             {% for cabin in cabins %}
-              <option value="{{ cabin.pk }}">{{ cabin.name }} ({{ cabin.base_price_per_night }} zł/{% trans "doba" %})</option>
+              <option value="{{ cabin.pk }}"{% if draft.cabin == cabin.pk|stringformat:"s" %} selected{% endif %}>{{ cabin.name }} ({{ cabin.base_price_per_night }} zł/{% trans "doba" %})</option>
             {% endfor %}
           </select>
         </div>
         <div class="glinna-form__group">
           <label class="glinna-form__label" for="id_guests_count">{% trans "Liczba gości" %}</label>
-          <input class="glinna-form__input" type="number" id="id_guests_count" name="guests_count" min="1" max="6" value="2" required>
+          <input class="glinna-form__input" type="number" id="id_guests_count" name="guests_count" min="1" max="6" value="{{ draft.guests_count|default:'2' }}" required>
         </div>
       </div>
       <div class="glinna-form__row">
         <div class="glinna-form__group">
           <label class="glinna-form__label" for="id_guest_name">{% trans "Imię i nazwisko" %}</label>
-          <input class="glinna-form__input" type="text" id="id_guest_name" name="guest_name" autocomplete="name" required>
+          <input class="glinna-form__input" type="text" id="id_guest_name" name="guest_name" autocomplete="name" value="{{ draft.guest_name|default:user.get_full_name|default:'' }}" required>
         </div>
         <div class="glinna-form__group">
           <label class="glinna-form__label" for="id_guest_phone">{% trans "Telefon" %}</label>
-          <input class="glinna-form__input" type="tel" id="id_guest_phone" name="guest_phone" autocomplete="tel" required>
+          <input class="glinna-form__input" type="tel" id="id_guest_phone" name="guest_phone" autocomplete="tel" value="{{ draft.guest_phone|default:'' }}" required>
         </div>
       </div>
       <div class="glinna-form__group">
         <label class="glinna-form__label" for="id_guest_email">Email</label>
-        <input class="glinna-form__input" type="email" id="id_guest_email" name="guest_email" autocomplete="email" required>
+        <input class="glinna-form__input" type="email" id="id_guest_email" name="guest_email" autocomplete="email" value="{{ draft.guest_email|default:user.email|default:'' }}" required>
       </div>
       <button type="submit" class="glinna-btn glinna-btn--primary">{% trans "Zarezerwuj termin" %}</button>
     </form>

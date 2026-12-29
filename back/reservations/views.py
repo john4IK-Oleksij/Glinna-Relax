@@ -96,6 +96,9 @@ class BookingPageView(View):
                 "check_in": request.POST.get("check_in", ""),
                 "check_out": request.POST.get("check_out", ""),
                 "guests_count": request.POST.get("guests_count", "2"),
+                "guest_name": request.POST.get("guest_name", ""),
+                "guest_phone": request.POST.get("guest_phone", ""),
+                "guest_email": request.POST.get("guest_email", ""),
             }
             messages.info(
                 request,
