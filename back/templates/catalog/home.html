@@ -97,7 +97,7 @@
       <div class="glinna-container glinna-hero__inner">
         <div class="glinna-hero__content">
           <span class="glinna-hero__eyebrow">{{ site_settings.hero_eyebrow|default:"Natura 2000 • Jezioro Glinna" }}</span>
-          <h1 class="glinna-hero__title">{{ site_settings.hero_title|default:"Glinna przy Puszczy Bukowej" }}</h1>
+          <h1 class="glinna-hero__title">{% if site_settings.hero_title %}{{ site_settings.hero_title }}{% else %}{% trans "Glinna przy Puszczy Bukowej" %}{% endif %}</h1>
           <p class="glinna-hero__desc">
             {% if site_settings.hero_description %}{{ site_settings.hero_description }}{% else %}{% trans "Kameralne domki z dwoma pokojami tuż nad jeziorem. Podgrzewana balia, sauna, ognisko na grill oraz kajaki i katamarany w otoczeniu ciszy lasu." %}{% endif %}
           </p>
@@ -141,19 +141,18 @@
               <span class="glinna-stack__tag">{% trans "Zakwaterowanie" %}</span>
             </div>
             <h2 class="glinna-stack__heading">
-              <a href="{% url 'reservations:booking' %}" class="glinna-stack__title-link">
+              <a href="#rezerwacja" class="glinna-stack__title-link">
                 {% trans "Domki nad jeziorem" %} <span class="glinna-stack__arrow" aria-hidden="true">&rarr;</span>
               </a>
             </h2>
             <p class="glinna-stack__desc">
-              {% trans "Kameralne, dwupokojowe domki z tarasem, aneksem kuchennym i widokiem na zieleń. Idealne na rodzinny wypoczynek lub spokojny weekend we dwoje." %}
+              {% trans "Kameralne, dwupokojowe domki z tarasem, aneksem kuchennym i widokiem na zieleń. Idealne na rodzinny wypoczynek lub spokojny weekend we dwoje. Rano obudzi Cię śpiew ptaków, a prywatny taras pozwoli cieszyć się kawą w otoczeniu natury." %}
             </p>
             <ul class="glinna-stack__features">
               <li class="glinna-stack__feature">{% trans "2 pokoje" %}</li>
               <li class="glinna-stack__feature">{% trans "Taras i grill" %}</li>
               <li class="glinna-stack__feature">{% trans "Blisko jeziora" %}</li>
             </ul>
-            <a href="{% url 'reservations:booking' %}" class="glinna-btn glinna-btn--ghost">{% trans "Sprawdź dostępność" %}</a>
           </div>
           <div class="glinna-stack__media glinna-zoom-scroll">
             <img class="glinna-stack__img" src="{% static 'img/gallery/Nocny ogród z ogniskiem i domkiem.webp' %}" alt="{% trans 'Domki nad jeziorem' %}">
@@ -174,7 +173,7 @@
               </a>
             </h2>
             <p class="glinna-stack__desc">
-              {% trans "Gorąca kąpiel w drewnianej balii pod otwartym niebem w otoczeniu zieleni — idealny wieczorny relaks przez cały rok." %}
+              {% trans "Gorąca kąpiel w drewnianej balii pod otwartym niebem w otoczeniu zieleni — idealny wieczorny relaks przez cały rok. Ciepła woda z hydromasażem i blask wieczornych lampionów pozwalają w pełni odpocząć od codziennego zgiełku." %}
             </p>
             <ul class="glinna-stack__features">
               <li class="glinna-stack__feature">{% trans "Podgrzewana balia" %}</li>
@@ -201,7 +200,7 @@
               </a>
             </h2>
             <p class="glinna-stack__desc">
-              {% trans "Kameralna sauna beczkowa opalana drewnem tuż przy wodzie oraz klimatyczna strefa ogniska i grilla na długie wieczory z bliskimi." %}
+              {% trans "Kameralna sauna beczkowa opalana drewnem tuż przy wodzie oraz klimatyczna strefa ogniska i grilla na długie wieczory z bliskimi. Po rozgrzewającym seansie w saunie możesz od razu schłodzić się nad brzegiem jeziora i usiąść przy płonącym ogniu." %}
             </p>
             <ul class="glinna-stack__features">
               <li class="glinna-stack__feature">{% trans "Sauna beczkowa" %}</li>
@@ -228,7 +227,7 @@
               </a>
             </h2>
             <p class="glinna-stack__desc">
-              {% trans "Bezpośredni dostęp do jeziora Glinna, prywatny pomost, wypożyczalnia kajaków i katamaranów wodnych oraz świetne warunki do wędkowania." %}
+              {% trans "Bezpośredni dostęp do jeziora Glinna, prywatny pomost, wypożyczalnia kajaków i katamaranów wodnych oraz świetne warunki do wędkowania. Spokojna tafla wody zachęca zarówno do porannych wypraw kajakowych, jak i leniwego odpoczynku na pomoście." %}
             </p>
             <ul class="glinna-stack__features">
               <li class="glinna-stack__feature">{% trans "Kajaki" %}</li>
@@ -255,7 +254,7 @@
               </a>
             </h2>
             <p class="glinna-stack__desc">
-              {% trans "Szlaki piesze i rowerowe tuż za progiem, unikalny Ogród Dendrologiczny w Glinnej i zaledwie 30 minut drogi ze Szczecina." %}
+              {% trans "Szlaki piesze i rowerowe tuż za progiem, unikalny Ogród Dendrologiczny w Glinnej i zaledwie 30 minut drogi ze Szczecina. To idealna baza wypadowa dla miłośników dzikiej przyrody, fotografii oraz aktywnego odkrywania Puszczy Bukowej." %}
             </p>
             <ul class="glinna-stack__features">
               <li class="glinna-stack__feature">{% trans "Szlaki leśne" %}</li>

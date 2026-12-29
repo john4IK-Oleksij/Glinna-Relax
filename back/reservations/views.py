@@ -30,6 +30,7 @@ from .payments import (
 from .services import (
     CabinUnavailableError,
     InvalidReservationError,
+    build_reservation_email_content,
     cancel_reservation,
     cancel_reservation_by_user,
     confirm_reservation,
@@ -138,18 +139,12 @@ class BookingPageView(View):
         request.session.pop("pending_booking", None)
         from .mailer import enqueue_reservation_email, process_pending_emails
 
+        subject, body = build_reservation_email_content(reservation, "pending")
         enqueue_reservation_email(
             reservation=reservation,
             recipient_email=reservation.guest_email,
-            subject=f"Wstępne potwierdzenie rezerwacji {reservation.reference_code} — Glinna",
-            body=(
-                f"Dzień dobry {reservation.guest_name},\n\n"
-                f"Otrzymaliśmy Twoją rezerwację domku {reservation.cabin.name} "
-                f"({reservation.check_in} -> {reservation.check_out}).\n"
-                f"Status: Oczekuje na potwierdzenie przez managera.\n"
-                f"W załączniku przesyłamy wstępny voucher PDF.\n\n"
-                f"Do zobaczenia w Glinnej przy Puszczy Bukowej!"
-            ),
+            subject=subject,
+            body=body,
             attach_voucher=True,
         )
         process_pending_emails(limit=5)

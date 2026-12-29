@@ -29,8 +29,8 @@ msgstr "Скасувати бронювання"
 msgid "Atrakcje"
 msgstr "Розваги"
 
-msgid "Bezpośredni dostęp do jeziora Glinna, prywatny pomost, wypożyczalnia kajaków i katamaranów wodnych oraz świetne warunki do wędkowania."
-msgstr "Прямий вихід до озера Глінна, приватний пірс, прокат каяків і водних катамаранів, а також чудові умови для риболовлі."
+msgid "Bezpośredni dostęp do jeziora Glinna, prywatny pomost, wypożyczalnia kajaków i katamaranów wodnych oraz świetne warunki do wędkowania. Spokojna tafla wody zachęca zarówno do porannych wypraw kajakowych, jak i leniwego odpoczynku na pomoście."
+msgstr "Прямий вихід до озера Глінна, приватний пірс, прокат каяків і водних катамаранів, а також чудові умови для риболовлі. Спокійна гладь води запрошує як на ранкові прогулянки на каяках, так і на неспішний відпочинок на пірсі."
 
 msgid "Blisko jeziora"
 msgstr "Поруч з озером"
@@ -77,8 +77,11 @@ msgstr "Галерея"
 msgid "Galeria tła"
 msgstr "Фонова галерея"
 
-msgid "Gorąca kąpiel w drewnianej balii pod otwartym niebem w otoczeniu zieleni — idealny wieczorny relaks przez cały rok."
-msgstr "Гаряча купіль у дерев'яному чані просто неба в оточенні зелені — ідеальний вечірній релакс цілий рік."
+msgid "Glinna przy Puszczy Bukowej"
+msgstr "Glinna біля Букової пущі"
+
+msgid "Gorąca kąpiel w drewnianej balii pod otwartym niebem w otoczeniu zieleni — idealny wieczorny relaks przez cały rok. Ciepła woda z hydromasażem i blask wieczornych lampionów pozwalają w pełni odpocząć od codziennego zgiełku."
+msgstr "Гаряча купіль у дерев'яному чані просто неба в оточенні зелені — ідеальний вечірній релакс цілий рік. Тепла вода з гідромасажем і м'яке світло вечірніх ліхтарів дають змогу повністю відпочити від щоденної метушні."
 
 msgid "Gość (tylko odczyt)"
 msgstr "Гість (лише перегляд)"
@@ -104,14 +107,14 @@ msgstr "Озеро, каяки та катамарани"
 msgid "Kajaki"
 msgstr "Каяки"
 
-msgid "Kameralna sauna beczkowa opalana drewnem tuż przy wodzie oraz klimatyczna strefa ogniska i grilla na długie wieczory z bliskimi."
-msgstr "Затишна сауна-бочка на дровах біля самої води та атмосферна зона вогнища й грилю для довгих вечорів із близькими."
+msgid "Kameralna sauna beczkowa opalana drewnem tuż przy wodzie oraz klimatyczna strefa ogniska i grilla na długie wieczory z bliskimi. Po rozgrzewającym seansie w saunie możesz od razu schłodzić się nad brzegiem jeziora i usiąść przy płonącym ogniu."
+msgstr "Затишна сауна-бочка на дровах біля самої води та атмосферна зона вогнища й грилю для довгих вечорів із близькими. Після гарячого сеансу в сауні можна одразу освіжитися біля озера та відпочити біля живого вогню."
 
 msgid "Kameralne domki z dwoma pokojami tuż nad jeziorem. Podgrzewana balia, sauna, ognisko na grill oraz kajaki i katamarany w otoczeniu ciszy lasu."
 msgstr "Затишні двокімнатні будиночки просто біля озера. Теплий чан, сауна, зона вогнища й грилю, а також каяки й катамарани в тиші лісу."
 
-msgid "Kameralne, dwupokojowe domki z tarasem, aneksem kuchennym i widokiem na zieleń. Idealne na rodzinny wypoczynek lub spokojny weekend we dwoje."
-msgstr "Затишні двокімнатні будиночки з терасою, мінікухнею та краєвидом на зелень. Ідеально для сімейного відпочинку або спокійних вихідних удвох."
+msgid "Kameralne, dwupokojowe domki z tarasem, aneksem kuchennym i widokiem na zieleń. Idealne na rodzinny wypoczynek lub spokojny weekend we dwoje. Rano obudzi Cię śpiew ptaków, a prywatny taras pozwoli cieszyć się kawą w otoczeniu natury."
+msgstr "Затишні двокімнатні будиночки з терасою, мінікухнею та краєвидом на зелень. Ідеально для сімейного відпочинку або спокійних вихідних удвох. Зранку вас розбудить спів птахів, а приватна тераса подарує каву в оточенні природи."
 
 msgid "Katamarany"
 msgstr "Катамарани"
@@ -275,8 +278,8 @@ msgstr "Головна сторінка"
 msgid "Szlaki leśne"
 msgstr "Лісові стежки"
 
-msgid "Szlaki piesze i rowerowe tuż za progiem, unikalny Ogród Dendrologiczny w Glinnej i zaledwie 30 minut drogi ze Szczecina."
-msgstr "Пішохідні та веломаршрути просто за порогом, унікальний Дендрологічний сад у Глінній і лише 30 хвилин їзди від Щецина."
+msgid "Szlaki piesze i rowerowe tuż za progiem, unikalny Ogród Dendrologiczny w Glinnej i zaledwie 30 minut drogi ze Szczecina. To idealna baza wypadowa dla miłośników dzikiej przyrody, fotografii oraz aktywnego odkrywania Puszczy Bukowej."
+msgstr "Пішохідні та веломаршрути просто за порогом, унікальний Дендрологічний сад у Глінній і лише 30 хвилин їзди від Щецина. Це ідеальна база для поціновувачів дикої природи, фотографії та активного дослідження Букової пущі."
 
 msgid "Taras i grill"
 msgstr "Тераса та гриль"
