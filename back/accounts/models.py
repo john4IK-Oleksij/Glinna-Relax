@@ -88,6 +88,8 @@ class UserProfile(models.Model):
 class PasswordResetOTP(models.Model):
     """Single-use 6-digit password reset OTP valid for 15 minutes (stored hashed)."""
 
+    MAX_ATTEMPTS = 5
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -95,6 +97,7 @@ class PasswordResetOTP(models.Model):
     )
     code_hash = models.CharField(max_length=64)
     expires_at = models.DateTimeField()
+    failed_attempts = models.PositiveSmallIntegerField(default=0)
     is_used = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -114,7 +117,21 @@ class PasswordResetOTP(models.Model):
         )
         return otp, raw_code
 
+    def record_failed_attempt(self) -> None:
+        """Atomically increments failed_attempts and invalidates OTP at MAX_ATTEMPTS."""
+        PasswordResetOTP.objects.filter(pk=self.pk).update(
+            failed_attempts=models.F("failed_attempts") + 1
+        )
+        self.refresh_from_db(fields=["failed_attempts", "is_used"])
+        if self.failed_attempts >= self.MAX_ATTEMPTS and not self.is_used:
+            self.is_used = True
+            self.save(update_fields=["is_used"])
+
     def is_valid(self, raw_code: str) -> bool:
-        if self.is_used or timezone.now() > self.expires_at:
+        if (
+            self.is_used
+            or self.failed_attempts >= self.MAX_ATTEMPTS
+            or timezone.now() > self.expires_at
+        ):
             return False
         return secrets.compare_digest(self.code_hash, self.hash_code(raw_code.strip()))

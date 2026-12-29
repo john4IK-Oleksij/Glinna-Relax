@@ -7,7 +7,9 @@ from typing import Any
 from django.contrib import messages
 from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView
+from django.core.exceptions import ValidationError
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
@@ -162,12 +164,22 @@ class PasswordResetOTPVerifyView(FormView):
             else None
         )
         if not user or not otp or not otp.is_valid(code):
+            if otp and not otp.is_used:
+                otp.record_failed_attempt()
             messages.error(self.request, "Kod jest nieprawidłowy lub wygasł (limit 15 minut).")
+            return self.form_invalid(form)
+
+        new_password = form.cleaned_data["new_password1"]
+        try:
+            validate_password(new_password, user=user)
+        except ValidationError as exc:
+            for err in exc.messages:
+                form.add_error("new_password1", err)
             return self.form_invalid(form)
 
         otp.is_used = True
         otp.save(update_fields=["is_used"])
-        user.set_password(form.cleaned_data["new_password1"])
+        user.set_password(new_password)
         user.save(update_fields=["password"])
         messages.success(self.request, "Hasło zostało zmienione. Możesz się zalogować.")
         return super().form_valid(form)
