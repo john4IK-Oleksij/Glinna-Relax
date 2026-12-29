@@ -306,8 +306,9 @@ class StripeWebhookView(View):
         except (ValueError, stripe.SignatureVerificationError):
             return HttpResponse("Invalid Stripe signature.", status=400)
 
-        if event.get("type") == "checkout.session.completed":
-            session_data = event.get("data", {}).get("object", {})
+        event_dict = event.to_dict() if hasattr(event, "to_dict") else dict(event)
+        if event_dict.get("type") == "checkout.session.completed":
+            session_data = event_dict.get("data", {}).get("object", {})
             handle_stripe_checkout_completed(session_data)
 
         return HttpResponse(status=200)

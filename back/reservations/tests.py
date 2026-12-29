@@ -224,17 +224,35 @@ def test_owner_confirm_queues_pdf_voucher_email_and_voucher_idor(
 def test_stripe_webhook_signature_and_idempotency(
     client: Client,
     settings: object,
-    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import stripe
+    import hashlib
+    import hmac
+    import json
+    import time
 
     from reservations.models import EmailOutbox
 
-    settings.STRIPE_WEBHOOK_SECRET = secrets.token_hex(16)  # type: ignore[attr-defined]
+    webhook_secret = f"whsec_{secrets.token_hex(16)}"
+    settings.STRIPE_WEBHOOK_SECRET = webhook_secret  # type: ignore[attr-defined]
     webhook_url = reverse("reservations:stripe_webhook")
 
-    # Missing signature -> 400
+    def _sign(payload_bytes: bytes) -> str:
+        ts = str(int(time.time()))
+        signed = f"{ts}.{payload_bytes.decode('utf-8')}".encode()
+        sig = hmac.new(webhook_secret.encode("utf-8"), signed, hashlib.sha256).hexdigest()
+        return f"t={ts},v1={sig}"
+
+    # Missing or forged signature -> 400
     assert client.post(webhook_url, data=b"{}", content_type="application/json").status_code == 400
+    assert (
+        client.post(
+            webhook_url,
+            data=b"{}",
+            content_type="application/json",
+            HTTP_STRIPE_SIGNATURE="t=1,v1=forged",
+        ).status_code
+        == 400
+    )
 
     cabin = Cabin.objects.create(
         slug="domek-stripe",
@@ -252,23 +270,56 @@ def test_stripe_webhook_signature_and_idempotency(
         guest_phone="+48500999000",
     )
 
-    fake_event = {
-        "type": "checkout.session.completed",
-        "data": {
-            "object": {
-                "id": "cs_test_12345",
-                "client_reference_id": str(res.public_id),
-            }
-        },
-    }
-    monkeypatch.setattr(stripe.Webhook, "construct_event", lambda **kwargs: fake_event)
+    # Unpaid or wrong-amount webhook must NOT confirm reservation
+    unpaid_payload = json.dumps(
+        {
+            "id": "evt_unpaid",
+            "type": "checkout.session.completed",
+            "data": {
+                "object": {
+                    "id": "cs_unpaid",
+                    "client_reference_id": str(res.public_id),
+                    "payment_status": "unpaid",
+                    "currency": "pln",
+                    "amount_total": int(res.deposit_amount * 100),
+                }
+            },
+        }
+    ).encode("utf-8")
+    resp_unpaid = client.post(
+        webhook_url,
+        data=unpaid_payload,
+        content_type="application/json",
+        HTTP_STRIPE_SIGNATURE=_sign(unpaid_payload),
+    )
+    assert resp_unpaid.status_code == 200
+    res.refresh_from_db()
+    assert res.status == Reservation.Status.PENDING
+    assert res.payment_status == Reservation.PaymentStatus.UNPAID
 
-    # First verified webhook confirms reservation and queues 1 PDF voucher email
+    # Real HMAC-SHA256 verified paid webhook confirms reservation & queues 1 PDF voucher email
+    paid_payload = json.dumps(
+        {
+            "id": "evt_paid",
+            "type": "checkout.session.completed",
+            "data": {
+                "object": {
+                    "id": "cs_paid_12345",
+                    "client_reference_id": str(res.public_id),
+                    "payment_status": "paid",
+                    "currency": "pln",
+                    "amount_total": int(res.deposit_amount * 100),
+                }
+            },
+        }
+    ).encode("utf-8")
+    sig_header = _sign(paid_payload)
+
     resp1 = client.post(
         webhook_url,
-        data=b"{}",
+        data=paid_payload,
         content_type="application/json",
-        HTTP_STRIPE_SIGNATURE="t=1,v1=valid",
+        HTTP_STRIPE_SIGNATURE=sig_header,
     )
     assert resp1.status_code == 200
     res.refresh_from_db()
@@ -279,9 +330,9 @@ def test_stripe_webhook_signature_and_idempotency(
     # Replay / duplicate webhook is idempotent — still only 1 email queued
     resp2 = client.post(
         webhook_url,
-        data=b"{}",
+        data=paid_payload,
         content_type="application/json",
-        HTTP_STRIPE_SIGNATURE="t=1,v1=valid",
+        HTTP_STRIPE_SIGNATURE=sig_header,
     )
     assert resp2.status_code == 200
     assert EmailOutbox.objects.filter(reservation=res, attach_voucher=True).count() == 1

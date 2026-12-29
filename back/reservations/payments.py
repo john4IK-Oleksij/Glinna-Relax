@@ -82,6 +82,17 @@ def handle_stripe_checkout_completed(session_data: dict[str, Any]) -> bool:
     }:
         return False
 
+    # Security invariants: verify actual payment status, currency, amount, and active status
+    if session_data.get("payment_status") != "paid":
+        return False
+    if str(session_data.get("currency", "")).lower() != "pln":
+        return False
+    expected_grosze = int(res.deposit_amount * 100)
+    if session_data.get("amount_total") != expected_grosze:
+        return False
+    if res.status != Reservation.Status.PENDING:
+        return False
+
     res.payment_status = Reservation.PaymentStatus.DEPOSIT_PAID
     res.status = Reservation.Status.CONFIRMED
     res.expires_at = None
