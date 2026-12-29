@@ -62,6 +62,9 @@ msgstr "Дата заїзду"
 msgid "Data wyjazdu"
 msgstr "Дата виїзду"
 
+msgid "Do realizacji rezerwacji wymagana jest rejestracja. Rezerwacja jest możliwa również telefonicznie."
+msgstr "Для оформлення бронювання необхідна реєстрація. Бронювання також можливе за телефоном."
+
 msgid "Domek"
 msgstr "Будиночок"
 

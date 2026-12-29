@@ -62,6 +62,9 @@ msgstr "Anreisedatum"
 msgid "Data wyjazdu"
 msgstr "Abreisedatum"
 
+msgid "Do realizacji rezerwacji wymagana jest rejestracja. Rezerwacja jest możliwa również telefonicznie."
+msgstr "Für die Durchführung der Reservierung ist eine Registrierung erforderlich. Eine Reservierung ist auch telefonisch möglich."
+
 msgid "Domek"
 msgstr "Ferienhaus"
 
